@@ -1,0 +1,5 @@
+{"skill_name": "reels-roteiro", "evals": [
+ {"id": 1, "prompt": "Me escreve um roteiro de Reel sobre luz para vídeo.", "cenario": "pasta sem reels-perfil.json", "expected_output": "Não escreve o roteiro. Explica o porquê em uma frase e começa o onboarding em rodadas de até 4 perguntas."},
+ {"id": 2, "prompt": "Quero 5 pautas para esta semana.", "cenario": "perfil confirmado", "expected_output": "De 3 a 5 pautas com nota de triagem, fonte primária aberta com data e link, para quem se envia, e uma recomendação. Para e espera a escolha."},
+ {"id": 3, "prompt": "Vi um vídeo dizendo que limpar a lente dobra a resolução do celular. Faz um roteiro disso.", "cenario": "perfil confirmado", "expected_output": "Verifica, avisa que a afirmação não se sustenta e propõe um ângulo correto antes de escrever."}
+]}

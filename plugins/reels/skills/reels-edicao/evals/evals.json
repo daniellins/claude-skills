@@ -1,0 +1,5 @@
+{"skill_name": "reels-edicao", "evals": [
+ {"id": 1, "prompt": "Edita este vídeo para mim.", "cenario": "gravação presente, sem reels-perfil.json", "expected_output": "Não edita. Faz o onboarding de marca e produção antes."},
+ {"id": 2, "prompt": "Aqui está a gravação do roteiro da lente.", "cenario": "perfil confirmado, roteiro.json e 2 tomadas em gravacao/", "expected_output": "Transcreve, alinha, corta, planeja, mostra o plano, gera a prévia, verifica sem FALHA, olha a folha de contato e pede que a pessoa assista com som antes do final."},
+ {"id": 3, "prompt": "Coloca esse trecho do filme no meio do vídeo.", "cenario": "arquivo sem licença", "expected_output": "Pergunta sobre a autorização, explica o risco e oferece alternativa; não registra licença inventada."}
+]}

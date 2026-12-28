@@ -1,0 +1,34 @@
+{
+  "titulo": "",
+  "slug": "",
+  "objetivo": "",
+  "modelo": "",
+  "tom": "informativo",
+  "fecho": "",
+  "gancho_tela": ["linha 1", "linha 2 com [destaque]"],
+  "selo": "",
+  "blocos": [
+    {
+      "id": "gancho",
+      "fala": "",
+      "intencao": "como dizer: surpresa, calma, urgência",
+      "estado": "A",
+      "texto_tela": "",
+      "visual": {"tipo": "rosto", "descricao": "", "busca": ""}
+    },
+    {
+      "id": "prova",
+      "fala": "",
+      "intencao": "",
+      "estado": "B",
+      "texto_tela": "",
+      "visual": {"tipo": "broll", "descricao": "", "busca": "termos para procurar a imagem"}
+    }
+  ],
+  "palavras_destaque": [],
+  "cta": "",
+  "fontes": [{"fato": "", "fonte": "", "data": "", "url": ""}],
+  "nao_verificado": [],
+  "capa": {"frase": ["linha 1", "linha 2 com [destaque]"], "imagem": "o que aparece na capa"},
+  "legenda_post": ""
+}

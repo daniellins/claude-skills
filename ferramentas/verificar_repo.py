@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Confere o repositório antes de publicar: privacidade, cópias iguais, links, escrita e manifestos."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+SK = RAIZ / "plugins" / "reels" / "skills"
+TEXTO = {".md", ".py", ".json", ".html", ".txt", ".yml"}
+
+
+def arquivos():
+    """o que está ou entraria no git"""
+    r = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=RAIZ, capture_output=True, text=True, check=True).stdout
+    return [RAIZ / x for x in r.splitlines() if (RAIZ / x).is_file()]
+
+
+def main():
+    erros, fs = [], arquivos()
+    lista = RAIZ / "ferramentas" / "termos-privados.txt"
+    termos = [t.strip() for t in lista.read_text(encoding="utf-8").splitlines() if t.strip()] if lista.exists() else []
+    for f in fs:
+        rel = f.relative_to(RAIZ)
+        if f.suffix not in TEXTO:
+            continue
+        s = f.read_text(encoding="utf-8")
+        for t in termos:
+            if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", s, re.I):
+                erros.append(f"{rel}: termo privado '{t}'")
+        if re.search(r"/Users/[a-z]|/home/[a-z]|C:\\\\Users", s):
+            erros.append(f"{rel}: caminho de um computador específico")
+        if re.search(r"[\w.+-]+@(?:gmail|hotmail|outlook|yahoo)\.\w+", s):
+            erros.append(f"{rel}: e-mail pessoal")
+        if re.search(r"(sk-[A-Za-z0-9]{20}|gh[pousr]_[A-Za-z0-9]{20}|AKIA[A-Z0-9]{16})", s):
+            erros.append(f"{rel}: parece chave de acesso")
+        if "\u2014" in s:
+            erros.append(f"{rel}: travessão")
+    a, b = (SK / k / "scripts" / "perfil.py" for k in ("reels-roteiro", "reels-edicao"))
+    if a.read_bytes() != b.read_bytes():
+        erros.append("perfil.py está diferente nas duas skills: copie um sobre o outro")
+    a, b = (SK / k / "assets" / "exemplo" / "roteiro.json" for k in ("reels-roteiro", "reels-edicao"))
+    if a.read_bytes() != b.read_bytes():
+        erros.append("o roteiro de exemplo está diferente nas duas skills")
+    for sk in SK.iterdir():
+        md = sk / "SKILL.md"
+        if not md.exists():
+            continue
+        s = md.read_text(encoding="utf-8")
+        cab = re.match(r"---\nname: ([\w-]+)\ndescription: \"(.+)\"\n---\n", s)
+        if not cab or cab[1] != sk.name or len(cab[2]) > 1024:
+            erros.append(f"{sk.name}: cabeçalho do SKILL.md inválido ou descrição com mais de 1024 caracteres")
+        todos = "\n".join(p.read_text(encoding="utf-8") for p in [md, *sk.glob("references/*.md")])
+        for c in set(re.findall(r"`((?:references|assets)/[\w./-]+)`", todos)):
+            if not (sk / c).exists():
+                erros.append(f"{sk.name}: cita {c}, que não existe")
+        for c in set(re.findall(r"<skill>/scripts/([\w]+\.py)", todos)):
+            if not (sk / "scripts" / c).exists():
+                erros.append(f"{sk.name}: cita scripts/{c}, que não existe")
+        for p in sk.glob("references/*.md"):
+            if p.name not in s:
+                erros.append(f"{sk.name}: references/{p.name} não é citado no SKILL.md")
+    for j in [f for f in fs if f.suffix == ".json"]:
+        try:
+            json.loads(j.read_text(encoding="utf-8"))
+        except ValueError as e:
+            erros.append(f"{j.relative_to(RAIZ)}: JSON inválido ({e})")
+    print("\n".join(erros) if erros else f"ok: {len(fs)} arquivos, {len(termos)} termos privados procurados")
+    sys.exit(bool(erros))
+
+
+if __name__ == "__main__":
+    main()

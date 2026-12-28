@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cenas de motion</title>
+<!--
+  Cenas prontas, na marca de quem usa. Quem chama é scripts/cenas.py:
+    iniciar(tipo, dados, marca, alto)   monta a cena; alto = tela cheia (1080x1920), senão metade de cima (1080x960)
+    render(t, dur)                      desenha o instante t. O mesmo t dá sempre a mesma imagem (sem relógio nem sorteio)
+  Todo item com "t" (segundos desde o começo do plano) entra nesse instante: montar.py calcula o t pela palavra falada.
+-->
+<style>
+:root { --fundo:#14141A; --texto:#fff; --dest:#FFC247; --sobre:#14141A; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; overflow:hidden; background:var(--fundo); }
+body { font-family:"Marca",sans-serif; color:var(--texto); }
+#palco { position:relative; width:1080px; height:960px; overflow:hidden; background:var(--fundo); }
+body.alto #palco { height:1920px; }
+#luz,#luz2 { position:absolute; width:1300px; height:1300px; border-radius:50%; filter:blur(40px); opacity:.26;
+  background:radial-gradient(circle,var(--dest) 0%,transparent 62%); }
+#luz2 { opacity:.13; }
+#pontos { position:absolute; inset:-60px; opacity:.10; background-image:radial-gradient(var(--texto) 2px,transparent 2.6px); background-size:60px 60px; }
+#camera { position:absolute; inset:0; transform-origin:50% 50%; }
+/* área útil: acima da legenda (y 1010 na divisão, y 1450 em tela cheia) e fora da coluna de botões */
+#area { position:absolute; left:70px; right:70px; top:56px; bottom:120px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:30px; text-align:center; }
+body.alto #area { top:250px; bottom:580px; right:110px; left:110px; gap:44px; }
+.el { will-change:transform,opacity; }
+.d { color:var(--dest); }
+.titulo { font-size:74px; line-height:1.04; }
+.alto .titulo { font-size:92px; }
+.frase { font-size:120px; line-height:1.02; }
+.alto .frase { font-size:140px; }
+.apoio { font-family:"Texto",sans-serif; font-weight:600; font-size:38px; line-height:1.25; opacity:.86; }
+.fonte { font-family:"Texto",sans-serif; font-weight:500; font-size:29px; opacity:.72; }
+.itens { width:100%; display:flex; flex-direction:column; gap:22px; }
+.item { display:flex; align-items:center; gap:26px; text-align:left; font-size:52px; line-height:1.08; padding:20px 30px;
+  border-radius:28px; background:color-mix(in srgb,var(--texto) 9%,transparent); border:2px solid color-mix(in srgb,var(--texto) 16%,transparent); }
+.alto .item { font-size:60px; padding:28px 34px; }
+.num { flex:none; width:72px; height:72px; border-radius:50%; background:var(--dest); color:var(--sobre); display:flex; align-items:center; justify-content:center; font-size:44px; }
+.ponto { width:34px; height:34px; }
+.seta { width:8px; height:34px; border-radius:4px; background:var(--dest); transform-origin:50% 0; margin:-12px auto; }
+.valor { font-size:300px; line-height:.95; color:var(--dest); white-space:nowrap; }
+.lados { width:100%; display:flex; gap:28px; align-items:stretch; }
+.lado { flex:1; border-radius:34px; padding:36px 28px; background:color-mix(in srgb,var(--texto) 8%,transparent); border:4px solid color-mix(in srgb,var(--texto) 18%,transparent); }
+.lado.bom { border-color:var(--dest); }
+.lado h2 { font-size:54px; line-height:1.04; font-weight:inherit; margin-bottom:20px; }
+.lado p { font-family:"Texto",sans-serif; font-weight:600; font-size:36px; line-height:1.24; margin-top:14px; }
+.cartaz { border-radius:36px; padding:46px 50px; background:color-mix(in srgb,var(--texto) 9%,transparent); border-left:12px solid var(--dest); text-align:left; }
+.cartaz .q { font-size:62px; line-height:1.12; }
+.alto .cartaz .q { font-size:72px; }
+#cartao { width:900px; border-radius:46px; background:#fff; color:#15151a; padding:52px 48px; display:flex; align-items:center; gap:40px; text-align:left; }
+#avatar { flex:none; width:232px; height:232px; border-radius:50%; border:9px solid var(--dest); background:var(--fundo) center/cover; color:var(--texto); display:flex; align-items:center; justify-content:center; font-size:130px; }
+#arroba { font-size:62px; line-height:1.05; white-space:nowrap; }
+#promessa { font-family:"Texto",sans-serif; font-weight:600; font-size:36px; color:#5c5c66; margin:6px 0 22px; line-height:1.2; }
+#botao { display:inline-block; min-width:300px; text-align:center; border-radius:20px; padding:16px 36px; font-family:"Texto",sans-serif; font-weight:700; font-size:42px; }
+#cursor { position:absolute; width:70px; height:90px; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div id="luz"></div><div id="luz2"></div><div id="pontos"></div>
+  <div id="camera"><div id="area"></div></div>
+</div>
+<script>
+"use strict";
+let ALTO = false, TIPO = "", D = {}, ANIM = [], VIVO = [];
+const $ = s => document.querySelector(s);
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sai = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * lim(x));             // entrada rápida que assenta, sem quicar
+const suave = x => { x = lim(x); return x * x * (3 - 2 * x); };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rico = s => esc(s).replace(/\[([^\]]+)\]/g, '<span class="d">$1</span>');
+function novo(html, classe, pai) { const e = document.createElement("div"); e.className = "el " + classe; e.innerHTML = html; (pai || $("#area")).appendChild(e); return e; }
+/* entra: aparece em t vindo de baixo */
+function entra(e, t, dur = .5, dy = 46) { ANIM.push(x => { const k = sai((x - t) / dur); e.style.opacity = lim((x - t) / .16); e.style.transform = `translateY(${(1 - k) * dy}px) scale(${.96 + .04 * k})`; }); }
+/* espera: o item já aparece apagado, com o texto escondido, e acende quando é falado (a tela nunca fica vazia) */
+function acende(e, t, i) { const alvo = [...e.children]; ANIM.push(x => { const k = sai((x - t) / .45), a = lim((x - .05 - i * .06) / .2); e.style.opacity = a * (.3 + .7 * lim((x - t) / .15)); e.style.transform = `scale(${1 + .05 * k * (1 - k) * 4})`;
+  alvo.forEach(c => { if (!c.classList.contains("num")) { c.style.opacity = lim((x - t) / .12); c.style.transform = `translateX(${(1 - k) * 40}px)`; } }); }); }
+const quando = (o, i, base = .15, passo = .55) => (o && typeof o === "object" && typeof o.t === "number") ? o.t : base + i * passo;
+const texto = o => typeof o === "object" ? o.texto : o;
+/* diminui a letra até caber */
+function cabe(e, larg, alt) { let f = parseFloat(getComputedStyle(e).fontSize); while (f > 22 && (e.scrollWidth > larg || e.offsetHeight > alt)) { f -= 2; e.style.fontSize = f + "px"; } }
+
+const CENAS = {
+  frase(d) {
+    (d.linhas || []).forEach((l, i) => { const e = novo(rico(texto(l)), "frase"); cabe(e, 900, 420); entra(e, quando(l, i, .05, .28)); });
+    if (d.apoio) entra(novo(rico(texto(d.apoio)), "apoio"), quando(d.apoio, (d.linhas || []).length, .3, .3));
+  },
+  lista(d) {
+    if (d.titulo) entra(novo(rico(d.titulo), "titulo"), .05);
+    const c = novo("", "itens");
+    const n = d.numeros !== false;
+    (d.itens || []).forEach((it, i) => acende(novo((n ? `<span class="num">${i + 1}</span>` : '<span class="num ponto"></span>') + `<span>${rico(texto(it))}</span>`, "item", c), quando(it, i, .5), i));
+  },
+  passos(d) {
+    if (d.titulo) entra(novo(rico(d.titulo), "titulo"), .05);
+    const c = novo("", "itens");
+    (d.itens || []).forEach((it, i) => {
+      const t = quando(it, i, .5);
+      if (i) { const s = novo("", "seta", c); ANIM.push(x => { s.style.transform = `scaleY(${suave((x - t + .3) / .3)})`; }); }
+      const e = novo(`<span>${rico(texto(it))}</span>`, "item", c); e.style.justifyContent = "center"; e.style.textAlign = "center"; acende(e, t, i);
+    });
+  },
+  numero(d) {
+    const t = quando(d, 0, .1), casas = d.casas || 0;
+    const f = v => (d.prefixo || "") + v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }) + (d.sufixo || "");
+    const e = novo(esc(f(d.valor)), "valor"); cabe(e, 900, 400); e.style.fontVariantNumeric = "tabular-nums";
+    ANIM.push(x => { const k = sai((x - t) / 1.1); e.textContent = f(d.valor * k); e.style.opacity = lim((x - t) / .15); });
+    if (d.rotulo) entra(novo(rico(texto(d.rotulo)), "titulo"), quando(d.rotulo, 0, t + .5));
+    if (d.fonte) entra(novo(esc(d.fonte), "fonte"), t + .9);
+  },
+  comparacao(d) {
+    if (d.titulo) entra(novo(rico(d.titulo), "titulo"), .05);
+    const c = novo("", "lados");
+    (d.lados || []).forEach((l, i) => {
+      const e = novo(`<h2>${rico(l.titulo)}</h2>` + (l.itens || []).map(x => `<p>${rico(texto(x))}</p>`).join(""), "lado" + (d.destaque === i ? " bom" : ""), c);
+      entra(e, quando(l, i, .4, .7));
+    });
+    if (d.fonte) entra(novo(esc(d.fonte), "fonte"), .9);
+  },
+  citacao(d) {
+    const e = novo(`<div class="q">“${rico(d.texto)}”</div>`, "cartaz"); cabe(e.firstChild, 840, ALTO ? 760 : 480); entra(e, quando(d, 0, .05));
+    entra(novo(esc([d.autor, d.fonte].filter(Boolean).join(" · ")), "fonte"), quando(d, 0, .05) + .4);
+  },
+  cartao(d) {
+    const c = novo("", ""); c.id = "cartao";
+    c.innerHTML = `<div id="avatar"></div><div><div id="arroba">${esc(d.arroba)}</div><div id="promessa">${esc(d.promessa || "")}</div><div id="botao"></div></div>`;
+    if (d.avatar) $("#avatar").style.backgroundImage = `url("${d.avatar}")`; else $("#avatar").textContent = (d.nome || d.arroba.replace("@", ""))[0].toUpperCase();
+    cabe($("#arroba"), 520, 90);
+    entra(c, .05, .5, 240);
+    const cur = novo('<svg viewBox="0 0 46 74" width="70" height="90"><path d="M0 0L0 62L15 48L26 74L37 69L26 44L46 44Z" fill="#fff" stroke="#000" stroke-width="4"/></svg>', "", $("#camera")); cur.id = "cursor";
+    const clique = d.clique || 1.55, b = $("#botao"), p = b.getBoundingClientRect(), px = p.left + p.width * .6, py = p.top + p.height * .55;
+    ANIM.push(x => {
+      const ok = x >= clique; b.textContent = ok ? "Seguindo" : "Seguir"; b.style.background = ok ? "#dcdce2" : "#0095f6"; b.style.color = ok ? "#222" : "#fff";
+      b.style.transform = `scale(${1 - .08 * lim(1 - Math.abs(x - clique) / .1)})`;
+      const k = suave((x - .4) / (clique - .55)); cur.style.opacity = lim((x - .35) / .15);
+      cur.style.left = (1000 + (px - 1000) * k) + "px"; cur.style.top = (py + 420 * (1 - k)) + "px";
+    });
+  },
+};
+
+function iniciar(tipo, dados, marca, alto) {
+  if (!CENAS[tipo]) throw new Error("cena desconhecida: " + tipo + " (use " + Object.keys(CENAS).join(", ") + ")");
+  ALTO = alto; TIPO = tipo; D = dados; document.body.classList.toggle("alto", alto);
+  const r = document.documentElement.style;
+  r.setProperty("--fundo", marca.fundo); r.setProperty("--texto", marca.texto); r.setProperty("--dest", marca.destaque); r.setProperty("--sobre", marca.sobre);
+  CENAS[tipo](dados);
+  /* se o conjunto passou da área útil, reduz tudo junto */
+  const a = $("#area"), alt = a.clientHeight, usado = [...a.children].reduce((s, e) => s + e.offsetHeight, 0) + (a.children.length - 1) * 40;
+  if (usado > alt) a.style.zoom = (alt / usado).toFixed(3);
+}
+
+function render(t, dur) {
+  const h = ALTO ? 1920 : 960;
+  $("#luz").style.transform = `translate(${-300 + 90 * Math.sin(t * .5)}px,${-520 + 60 * Math.cos(t * .4)}px)`;
+  $("#luz2").style.transform = `translate(${260 + 80 * Math.cos(t * .45)}px,${h - 700 + 60 * Math.sin(t * .6)}px)`;
+  $("#pontos").style.transform = `translate(${-t * 7 % 60}px,${-t * 5 % 60}px)`;
+  $("#camera").style.transform = `scale(${1 + .025 * suave(t / Math.max(dur, 1))})`;
+  for (const f of ANIM) f(t);
+}
+</script>
+</body>
+</html>

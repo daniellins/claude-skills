@@ -1,0 +1,8 @@
+numpy
+scipy
+opencv-python<5
+Pillow
+faster-whisper
+playwright
+yt-dlp
+pymupdf

@@ -1,0 +1,14 @@
+{
+  "name": "claude-skills",
+  "description": "Skills em português para o Claude Code",
+  "owner": {
+    "name": "daniellins"
+  },
+  "plugins": [
+    {
+      "name": "reels",
+      "source": "./plugins/reels",
+      "description": "Duas skills: reels-roteiro (pesquisa, pauta e roteiro) e reels-edicao (da gravação ao MP4 final). Com onboarding do perfil de quem usa."
+    }
+  ]
+}

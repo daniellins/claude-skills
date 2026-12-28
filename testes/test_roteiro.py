@@ -1,0 +1,117 @@
+"""Onboarding e roteiro: só biblioteca padrão, roda em segundos."""
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+SK = RAIZ / "plugins" / "reels" / "skills" / "reels-roteiro"
+PERFIL, ROTEIRO = SK / "scripts" / "perfil.py", SK / "scripts" / "roteiro.py"
+EXEMPLO = json.loads((SK / "assets" / "exemplo" / "roteiro.json").read_text(encoding="utf-8"))
+RESPOSTAS = {
+    "identidade.nome": "Ana Exemplo", "identidade.arroba": "@perfil_exemplo", "identidade.autoridade": "12 anos filmando com celular",
+    "objetivo.principal": "alcance", "objetivo.meta": "3 pedidos por semana", "publico.quem": "Dona de confeitaria", "publico.nivel": "iniciante",
+    "publico.dores": '["vídeo escuro", "travo na câmera", "sem ideia"]', "conteudo.nicho": "vídeo com celular", "conteudo.pilares": '["luz", "áudio", "roteiro"]',
+    "conteudo.diferencial": "sem comprar nada", "voz.tom": "amiga no balcão", "producao.gravacao": "celular na frontal",
+    "marca.cor_destaque": "#FFC247", "regras.escrita": '["sem travessão"]', "conteudo.proibidos": '["política"]'}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.d = Path(t.name)
+
+    def roda(self, *a):
+        amb = {k: v for k, v in os.environ.items() if k != "REELS_PERFIL"}
+        r = subprocess.run([sys.executable, *map(str, a)], cwd=self.d, capture_output=True, text=True, encoding="utf-8", env={**amb, "PYTHONIOENCODING": "utf-8"})
+        return r.returncode, r.stdout + r.stderr
+
+    def preencher(self, pular=()):
+        self.roda(PERFIL, "iniciar", "--pasta", ".")
+        for k, v in RESPOSTAS.items():
+            if k not in pular:
+                c, s = self.roda(PERFIL, "gravar", k, v)
+                self.assertEqual(c, 0, s)
+
+
+class Onboarding(Base):
+    def test_bloqueia_sem_perfil_nas_duas_skills(self):
+        for s in ("roteiro", "edicao"):
+            c, saida = self.roda(PERFIL, "checar", "--skill", s)
+            self.assertEqual(c, 1)
+            self.assertIn("ONBOARDING", saida)
+
+    def test_bloqueia_com_campo_faltando(self):
+        self.preencher(pular=("publico.quem",))
+        c, s = self.roda(PERFIL, "checar", "--skill", "roteiro")
+        self.assertEqual(c, 1)
+        self.assertIn("publico.quem", s)
+
+    def test_so_libera_depois_da_confirmacao(self):
+        self.preencher()
+        self.assertEqual(self.roda(PERFIL, "checar", "--skill", "roteiro")[0], 1)
+        self.assertEqual(self.roda(PERFIL, "confirmar")[0], 0)
+        for s in ("roteiro", "edicao"):
+            self.assertEqual(self.roda(PERFIL, "checar", "--skill", s)[0], 0)
+
+    def test_recusa_valor_invalido(self):
+        self.roda(PERFIL, "iniciar", "--pasta", ".")
+        for campo, valor in (("marca.cor_destaque", "amarelo"), ("objetivo.principal", "fama"), ("campo.inexistente", "x")):
+            self.assertNotEqual(self.roda(PERFIL, "gravar", campo, valor)[0], 0, campo)
+
+    def test_iniciar_nao_apaga_perfil(self):
+        self.preencher()
+        antes = (self.d / "reels-perfil.json").read_bytes()
+        self.roda(PERFIL, "iniciar", "--pasta", ".")
+        self.assertEqual(antes, (self.d / "reels-perfil.json").read_bytes())
+
+
+class Roteiro(Base):
+    def setUp(self):
+        super().setUp()
+        self.preencher()
+        self.roda(PERFIL, "confirmar")
+
+    def confere(self, muda=lambda r: None, cmd="conferir"):
+        r = copy.deepcopy(EXEMPLO)
+        muda(r)
+        p = self.d / "pecas" / "x"
+        p.mkdir(parents=True, exist_ok=True)
+        (p / "roteiro.json").write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+        return self.roda(ROTEIRO, cmd, p / "roteiro.json")
+
+    def test_exemplo_passa_e_exporta(self):
+        c, s = self.confere(cmd="exportar")
+        self.assertEqual(c, 0, s)
+        for n in ("roteiro.md", "teleprompter.txt", "guia-de-gravacao.md", "legenda.txt"):
+            self.assertTrue((self.d / "pecas" / "x" / n).stat().st_size > 50, n)
+
+    def test_modelo_vazio_reprova(self):
+        self.roda(ROTEIRO, "novo", "pecas/y")
+        self.assertEqual(self.roda(ROTEIRO, "conferir", "pecas/y/roteiro.json")[0], 1)
+
+    def test_reprova_erros(self):
+        def fala(t):
+            return lambda r: r["blocos"][0].update(fala=t)
+        casos = {"saudação": fala("Oi, gente, tudo bem?"), "travessão": fala("A lente \u2014 suja."), "nunca diz": fala("Isso muda tudo na gravação."),
+                 "proibido": fala("A política do seu bairro."), "teto": fala("palavra " * 400), "estado": lambda r: r["blocos"][1].update(estado="Z"),
+                 "fonte sem data": lambda r: r.update(fontes=[dict(fato="x", fonte="y", data="", url="z")]),
+                 "ids": lambda r: r["blocos"][1].update(id="gancho"), "título longo": lambda r: r.update(gancho_tela=["um dois três quatro cinco", "seis sete oito nove"])}
+        for nome, m in casos.items():
+            with self.subTest(nome):
+                self.assertEqual(self.confere(m)[0], 1)
+
+
+class Repositorio(unittest.TestCase):
+    def test_verificador(self):
+        r = subprocess.run([sys.executable, RAIZ / "ferramentas" / "verificar_repo.py"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

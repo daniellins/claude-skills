@@ -1,0 +1,120 @@
+{
+  "titulo": {
+    "linhas": [
+      "Seu vídeo sai",
+      "[embaçado]?"
+    ],
+    "selo": "",
+    "segundos": 3.0
+  },
+  "trilha": "calma",
+  "fecho": "cartao",
+  "palavras_destaque": [
+    "embaçado",
+    "gordura",
+    "pano",
+    "janela",
+    "teste"
+  ],
+  "planos": [
+    {
+      "bloco": "gancho",
+      "estado": "A",
+      "zoom": 1.0
+    },
+    {
+      "bloco": "gancho",
+      "em": "Calma",
+      "estado": "A",
+      "zoom": 1.12
+    },
+    {
+      "bloco": "causa",
+      "estado": "B",
+      "fonte": {
+        "tipo": "cena",
+        "cena": "lista",
+        "dados": {
+          "titulo": "Onde a lente [suja]",
+          "numeros": false,
+          "itens": [
+            {
+              "texto": "Bolso",
+              "em": "bolso"
+            },
+            {
+              "texto": "Bolsa",
+              "em": "bolsa"
+            },
+            {
+              "texto": "Mão",
+              "em": "mão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bloco": "causa",
+      "em": "A lente fica",
+      "estado": "A",
+      "zoom": 1.0
+    },
+    {
+      "bloco": "passos",
+      "estado": "C",
+      "fonte": {
+        "tipo": "cena",
+        "cena": "passos",
+        "dados": {
+          "titulo": "Faz assim",
+          "itens": [
+            {
+              "texto": "[Pano] macio e seco",
+              "em": "pano"
+            },
+            {
+              "texto": "Olhe contra a [janela]",
+              "em": "olha"
+            },
+            {
+              "texto": "Dez segundos de [teste]",
+              "em": "dez"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bloco": "prova",
+      "estado": "B",
+      "fonte": {
+        "tipo": "cena",
+        "cena": "comparacao",
+        "dados": {
+          "titulo": "Compare",
+          "destaque": 1,
+          "lados": [
+            {
+              "titulo": "Ontem",
+              "itens": [
+                "luz espalhada"
+              ]
+            },
+            {
+              "titulo": "Hoje",
+              "itens": [
+                "contorno firme"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bloco": "fecho",
+      "estado": "A",
+      "zoom": 1.0
+    }
+  ]
+}

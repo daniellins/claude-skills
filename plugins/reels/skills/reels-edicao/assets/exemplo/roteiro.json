@@ -1,0 +1,92 @@
+{
+  "titulo": "Vídeo embaçado: a lente suja (exemplo fictício)",
+  "slug": "lente-suja",
+  "objetivo": "alcance",
+  "modelo": "9. Uma dica",
+  "tom": "informativo",
+  "fecho": "cartao",
+  "gancho_tela": [
+    "Seu vídeo sai",
+    "[embaçado]?"
+  ],
+  "selo": "",
+  "blocos": [
+    {
+      "id": "gancho",
+      "fala": "Seu vídeo sai embaçado e você acha que precisa de um celular novo. Calma, quase sempre é outra coisa.",
+      "estado": "A",
+      "texto_tela": "",
+      "visual": {
+        "tipo": "rosto",
+        "descricao": "",
+        "busca": ""
+      },
+      "intencao": "preocupada, depois aliviada em 'calma'"
+    },
+    {
+      "id": "causa",
+      "fala": "O celular vive no bolso, na bolsa e na sua mão. A lente fica com gordura, e a luz se espalha na imagem.",
+      "estado": "B",
+      "texto_tela": "bolso; bolsa; mão",
+      "visual": {
+        "tipo": "cena",
+        "descricao": "lista de onde a lente suja",
+        "busca": ""
+      },
+      "intencao": "tranquila, mostrando o celular"
+    },
+    {
+      "id": "passos",
+      "fala": "Faz assim: passa um pano macio e seco na lente, depois olha contra a janela e grava dez segundos de teste.",
+      "estado": "C",
+      "texto_tela": "pano macio; janela; teste",
+      "visual": {
+        "tipo": "cena",
+        "descricao": "os três passos",
+        "busca": ""
+      },
+      "intencao": "prática, uma pausa entre os passos"
+    },
+    {
+      "id": "prova",
+      "fala": "Compara com o vídeo de ontem. A diferença aparece na hora.",
+      "estado": "B",
+      "texto_tela": "",
+      "visual": {
+        "tipo": "broll",
+        "descricao": "lente de celular de perto",
+        "busca": "smartphone camera lens"
+      },
+      "intencao": "animada"
+    },
+    {
+      "id": "fecho",
+      "fala": "Manda para aquela amiga que grava tudo com a lente engordurada.",
+      "estado": "A",
+      "texto_tela": "",
+      "visual": {
+        "tipo": "rosto",
+        "descricao": "",
+        "busca": ""
+      },
+      "intencao": "sorrindo, cúmplice"
+    }
+  ],
+  "palavras_destaque": [
+    "embaçado",
+    "gordura",
+    "pano",
+    "janela",
+    "teste"
+  ],
+  "cta": "Manda para a amiga que grava com a lente engordurada.",
+  "fontes": [],
+  "capa": {
+    "frase": [
+      "Seu vídeo sai",
+      "[embaçado]?"
+    ],
+    "imagem": "rosto e lente"
+  },
+  "legenda_post": "Vídeo embaçado no celular? Antes de trocar de aparelho, limpe a lente.\n\n→ pano macio e seco\n→ olhe contra a janela\n→ grave dez segundos de teste\n\nSe continuar embaçado depois disso, aí sim pode ser foco ou lente riscada.\n\nManda para aquela amiga que grava com a lente engordurada.\n\n#videocomcelular #gravacao #dicadevideo"
+}

@@ -1,0 +1,47 @@
+# Plano de edição (plano.json)
+
+```json
+{
+  "titulo": {"linhas": ["Seu vídeo sai", "[embaçado]?"], "selo": "", "segundos": 3.0},
+  "trilha": "calma",
+  "fecho": "cartao",
+  "palavras_destaque": ["gordura", "pano"],
+  "planos": [
+    {"bloco": "gancho", "estado": "A", "zoom": 1.0},
+    {"bloco": "gancho", "em": "Calma", "estado": "A", "zoom": 1.12},
+    {"bloco": "causa", "estado": "B", "fonte": {"tipo": "broll", "arquivo": "broll/causa-lente.mp4", "ini": 2.0}},
+    {"bloco": "passos", "estado": "C", "fonte": {"tipo": "cena", "cena": "passos", "dados": {"itens": [{"texto": "Pano seco", "em": "pano"}]}}}
+  ]
+}
+```
+
+| Campo do plano | O que faz |
+|---|---|
+| `bloco` | id do bloco no roteiro. O 1º plano do bloco começa junto com ele |
+| `em` | palavra ou trecho falado em que o plano entra. Obrigatório do 2º plano do bloco em diante |
+| `ajuste` | adianta ou atrasa em segundos (`-0.2`) |
+| `estado` | **A** rosto cheio, **B** imagem em cima e rosto embaixo, **C** só imagem |
+| `zoom` | aproximação do rosto, de 1.0 a cerca de 1.25 |
+| `alternar` | `false` desliga a troca automática de zoom nas emendas |
+| `fonte` | obrigatória em B e C: `cena`, `broll` ou `documento` |
+
+Em `fonte`: `ini` é o segundo inicial do vídeo de apoio; `foco` é o ponto de interesse, `[x, y]` de 0 a 1; `credito` troca o texto do crédito registrado. No topo do plano, `"fundo_trocado": true` usa o resultado do `fundo.py`.
+
+## Ritmo
+- Abra em A. O título já está na tela no quadro 0 e some antes da primeira imagem.
+- Troca a cada 2 a 3 s nos primeiros 10 s, e a cada 2 a 5 s depois. O mínimo é 0,6 s, e na prática 1,2 s.
+- Cada troca tem motivo: muda o assunto, mostra o que foi dito ou dá ênfase. Imagem que só enfeita, tire.
+- A imagem entra **na palavra** que ela ilustra, não no começo da frase.
+- Onde há emenda de fala, prefira trocar de plano no mesmo ponto. O `montar.py` já encosta a troca na emenda próxima e alterna o zoom nas que sobram.
+- Volte ao rosto nas frases de opinião, emoção e CTA.
+- Nada de transição enfeitada. Corte seco.
+
+## Imagem certa para cada momento
+1. **Real primeiro:** a coisa, o lugar, a tela, o documento.
+2. **Cena de motion** para lista, passos, número, comparação, citação.
+3. Banco de imagem genérico (pessoa sorrindo no computador) quase nunca ajuda.
+
+Texto da tela rotula o que a fala explica. Até 7 palavras por item.
+
+## Destaques
+`palavras_destaque` ganham a cor da marca na legenda. Uma a cada 1 ou 2 frases: se tudo é destaque, nada é.

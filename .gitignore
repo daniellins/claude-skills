@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# dados de quem usa: nunca entram no repositório
+reels-perfil.json
+aprendizados.md
+pecas/
+backlog/
+marca/
+.env*
+# termos pessoais que o verificador procura (lista local)
+ferramentas/termos-privados.txt

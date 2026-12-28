@@ -1,0 +1,7 @@
+# só para fundo.py (troca de fundo): cerca de 2 GB com os modelos
+torch>=2.5
+torchvision
+transformers>=4.57,<5
+timm
+einops
+kornia
