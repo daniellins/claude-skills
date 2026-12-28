@@ -281,15 +281,6 @@
 
       <div class="workflow-step"><div class="step-number">5</div><div class="step-content">
         <h4>Instale as skills de Reels</h4>
-        <details><summary>O repositório ainda é privado? Comece por aqui</summary><div>
-          <p>Enquanto o repositório for privado, só instala quem foi convidado. Aceite o convite que chegou no seu e-mail do GitHub e conecte a sua conta:</p>
-          <div class="code" data-so="mac"><span class="onde">No terminal do Mac</span><pre>brew install gh</pre></div>
-          <div class="code" data-so="win"><span class="onde">No PowerShell</span><pre>winget install --id GitHub.cli -e --source winget</pre></div>
-          <div class="code" data-so="linux"><span class="onde">No terminal do Linux</span><pre>sudo apt install gh</pre></div>
-          <p>Feche e abra o terminal e rode:</p>
-          <div class="code"><span class="onde">No terminal</span><pre>gh auth login</pre></div>
-          <p>Escolha <strong>GitHub.com</strong>, <strong>HTTPS</strong>, responda <strong>Yes</strong> quando ele perguntar sobre autenticar o Git e entre pelo navegador. Depois, siga com os dois comandos abaixo.</p>
-        </div></details>
         <p>São dois comandos, um por vez:</p>
         <div class="code"><span class="onde">No terminal, fora do Claude</span><pre>claude plugin marketplace add daniellins/claude-skills</pre></div>
         <div class="code"><span class="onde">No terminal, fora do Claude</span><pre>claude plugin install reels@claude-skills</pre></div>
@@ -725,7 +716,7 @@ Copy-Item -Recurse -Force "$HOME\.reels-skills\plugins\reels\skills\*" .agents\s
     <details><summary>O terminal diz que não encontrou o comando claude</summary><div><p>Feche todas as janelas do terminal e abra uma nova. Se continuar, siga a <a href="https://code.claude.com/docs/en/troubleshoot-install">página oficial de solução de problemas</a> (em inglês).</p></div></details>
     <details data-so="mac"><summary>O Mac diz que não encontrou o comando brew</summary><div><p>Faltou o final da instalação do Homebrew. Rode a instalação de novo, procure o trecho <strong>Next steps</strong> e cole as linhas que ele mostrar.</p></div></details>
     <details data-so="win"><summary>O Windows diz que não reconhece o winget</summary><div><p>Abra a Microsoft Store, procure <strong>Instalador de Aplicativo</strong> e atualize. Se não puder, baixe o <a href="https://git-scm.com/install/windows">Git</a> e o <a href="https://www.python.org/downloads/">Python 3.12</a> pelos sites oficiais.</p></div></details>
-    <details><summary>O repositório não foi encontrado</summary><div><p>Se ele ainda for privado, você precisa do convite e da sua conta do GitHub conectada. Veja o quadro do item 5, no <a href="#passo-1">passo 1</a>.</p></div></details>
+    <details><summary>O repositório não foi encontrado</summary><div><p>Confira se o nome está escrito assim: <span class="mono">daniellins/claude-skills</span>. Se estiver, veja se a internet funciona e se a rede da empresa não bloqueia o GitHub.</p></div></details>
     <details><summary>A instalação parou no meio</summary><div><p>Rode de novo: o que já foi baixado é aproveitado. Rede de empresa pode bloquear os downloads. Tente em casa ou pela internet do celular.</p></div></details>
 
     <h3>No uso</h3>

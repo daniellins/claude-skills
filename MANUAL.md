@@ -42,8 +42,6 @@ claude plugin install reels@claude-skills
 
 **Deve acontecer.** Cada linha termina com uma confirmação. Para conferir, rode `claude plugin list` e procure `reels@claude-skills`.
 
-> Enquanto o repositório for privado, só instala quem tem acesso a ele e está com a conta do GitHub conectada no computador.
-
 **Para atualizar depois:**
 
 ```
@@ -301,7 +299,7 @@ No **GitHub Copilot**, troque `.agents` por `.github`. Copie sempre as três ski
 | O que aconteceu | O que fazer |
 |---|---|
 | `/reels:` não aparece no Claude Code | feche e abra o Claude Code; confira com `claude plugin list` |
-| O repositório não foi encontrado na instalação | falta acesso ao repositório, ou a conta do GitHub não está conectada neste computador |
+| O repositório não foi encontrado na instalação | confira o nome, `daniellins/claude-skills`, e se a rede não bloqueia o GitHub |
 | Ele diz que o onboarding está incompleto | é a proteção funcionando: responda às perguntas que faltam |
 | Ele não acha o perfil | abra o Claude Code dentro da pasta `meus-reels` |
 | Falta um programa | `/reels:reels-preparar Vê o que está pendente e resolve.` |
