@@ -22,6 +22,7 @@ Mostre o resultado em três grupos, em linguagem comum: **pronto**, **pendente**
 | `--fundo` | trocar o fundo da gravação. Mais uns 2 GB |
 | `--presenca` | medir olhar, gesto e tom na gravação |
 | `--capcut` | abrir a edição como projeto no CapCut |
+| `--3d` | pessoas com movimento real nas cenas 3D. Baixa 230 MB, guarda 22 MB |
 | `--tudo` | todos acima. Cerca de 5 GB |
 
 2. **Peça autorização** dizendo o que será baixado, o tamanho e que fica em `~/.reels-kit`.

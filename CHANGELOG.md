@@ -2,6 +2,15 @@
 
 As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## 0.4.0, 28/12/2026
+
+- **Novo:** três estilos de animação, **padrão**, **3D simples** e **3D premium**. A cada Reel com motion, a skill sugere um, com o motivo e o tempo estimado, e só para de perguntar se você salvar a preferência.
+- **Novo:** cenas 3D realistas com pessoas, campo de futebol, bola, luz de refletor, foco e desfoque de câmera. O 3D premium soma roupa que se mexe, luz do ambiente com sombra, pele mais viva e grama mais densa.
+- **Novo:** chute, arremesso, marcação e freada com movimento captado de pessoas reais, e rostos juvenis com expressão. Os modelos são um opcional (`--3d`): baixam 230 MB e guardam 22 MB.
+- **Novo:** o tempo de render de cada estilo é medido no seu computador e aparece na pergunta seguinte.
+- **Vídeo começado na versão anterior:** ao montar de novo, a skill pergunta o estilo uma vez. O perfil antigo continua valendo.
+- **Ainda não testado:** cenas 3D no Windows e no Linux.
+
 ## Contribuições, 28/12/2026
 
 - Modelo de pull request, e guia de contribuição e formulários também em inglês.
