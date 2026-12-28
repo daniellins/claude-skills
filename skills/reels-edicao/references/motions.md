@@ -2,11 +2,12 @@
 
 O motor é o **Remotion**: React, quadro a quadro, com ícones Lucide, 3D (Three.js), Lottie, efeitos de placa de vídeo e desfoque de movimento. Tudo sai com as cores e a fonte do perfil, e o som das cenas já entra na mixagem.
 
-Há três níveis. Suba de nível quando a ideia pedir:
+Há quatro níveis. Suba de nível quando a ideia pedir:
 
 1. **Cena pronta:** rápida, para lista, número, passos, comparação.
 2. **Cena visual:** ícone 3D, esquema, imagem, vídeo ou Lottie no centro, com 1 a 3 palavras.
 3. **Cena própria** em TSX: um cenário com ação e câmera, feito para aquela fala. É o que separa um vídeo marcante de um slide. Faça pelo menos uma por vídeo, no momento mais importante.
+4. **Cena 3D realista** com `@kit/3d`: objeto, lugar ou pessoa em ação, com luz, foco e movimento de câmera de cinema. Só quando ver a coisa acontecendo explica melhor que um desenho. Leia `references/3d-realista.md` antes.
 
 ## Âncoras
 Em `dados`, qualquer campo `em` (ou que termine em `Em`) aceita a **palavra falada** ou o segundo, contado do início do plano. `[palavra]` entre colchetes recebe a cor de destaque. `icone` usa o nome do Lucide em inglês (`Camera`, `Sun`, `Timer`).
@@ -55,7 +56,7 @@ Sem `--alto`, mostra o formato do plano B. Sem `dados`, mostra o exemplo da cena
 ## Cena própria
 Crie `<peca>/cenas/nome.tsx` com `export default` e use `{"tipo": "cena", "tsx": "cenas/nome.tsx", "dados": {"panoEm": "pano"}}`. Estude `assets/exemplo/cenas/lente.tsx`: a câmera mergulha na lente, o pano passa na palavra "pano" e a sujeira some.
 
-`import {...} from '@kit'` traz: `tema`, `rgba`, `mistura`, `MOV`, `useEntrada`, `useProgresso`, `FundoVivo`, `Camera`, `Som`, `Titulo`, `Sobretitulo`, `Icone`, `Numero`, `Cabe`, `Rico`, `Borrao`, `CenaPro`, `CenaVisual` e `mundo` (câmera com chaves e paralaxe: `mundo.Mundo`, `mundo.Plano`, `mundo.Frase`, `mundo.Recorte`). `@kit/25d/...` traz o sistema 2.5D. Também dá para importar de `remotion`, `@remotion/*`, `three`, `@react-three/fiber` e `lucide-react`.
+`import {...} from '@kit'` traz: `tema`, `rgba`, `mistura`, `MOV`, `useEntrada`, `useProgresso`, `FundoVivo`, `Camera`, `Som`, `Titulo`, `Sobretitulo`, `Icone`, `Numero`, `Cabe`, `Rico`, `Borrao`, `CenaPro`, `CenaVisual` e `mundo` (câmera com chaves e paralaxe: `mundo.Mundo`, `mundo.Plano`, `mundo.Frase`, `mundo.Recorte`). `@kit/25d/...` traz o sistema 2.5D e `@kit/3d`, o 3D realista. Também dá para importar de `remotion`, `@remotion/*`, `three`, `@react-three/fiber` e `lucide-react`.
 
 1. Escreva em uma frase o que **acontece**: "o pano passa e o brilho aparece". Se a frase for "aparece um texto", use uma cena pronta.
 2. Desenhe em SVG ou use recortes PNG com fundo transparente em `broll/`.

@@ -88,6 +88,7 @@ Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizado
 | `references/receber-material.md` | ao receber gravação ou roteiro |
 | `references/plano-de-edicao.md` | ao editar o `plano.json` |
 | `references/motions.md` | ao criar ou ajustar cenas |
+| `references/3d-realista.md` | antes de qualquer cena 3D com objeto, lugar ou pessoa em ação |
 | `references/broll-e-direitos.md` | ao buscar imagem, vídeo ou print |
 | `references/narracao-e-capcut.md` | reel sem rosto, voz sintética, terminar no CapCut |
 | `references/25d-depth-system.md` | antes de qualquer cena 2.5D |
@@ -95,4 +96,4 @@ Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizado
 | `references/25d-text-and-reveals.md` | texto de impacto e revelações |
 | `references/25d-game-techniques.md` | isométrico, Mode 7, raycasting, sprites |
 | `references/problemas.md` | quando algo falha ou a pessoa reclama |
-| `assets/exemplo/` | roteiro, plano e cena própria (`cenas/lente.tsx`) fictícios completos |
+| `assets/exemplo/` | roteiro, plano e cena própria (`cenas/lente.tsx` e, em 3D, `cenas/lente3d.tsx`) fictícios completos |
