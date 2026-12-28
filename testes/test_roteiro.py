@@ -171,6 +171,7 @@ class Composicao(unittest.TestCase):
         resumo, avisos = self.ler([(0, 5, dict(estado="A")), (5, 12, acao), (12, 16, doc), (16, 20, texto)], fontes=fonte)
         self.assertEqual(avisos, [])
         self.assertIn("documento 4 s", resumo)
+        self.assertIn("rosto cheio 5 s, tela dividida 4 s, imagem cheia 11 s", resumo)
 
     def test_video_so_de_rosto_curto_nao_reclama(self):
         self.assertEqual(self.ler([(0, 14, dict(estado="A"))])[1], [])

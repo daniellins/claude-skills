@@ -2,6 +2,12 @@
 
 As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## 0.5.1, 28/12/2026
+
+- **Mudou:** o tempo de rosto, de tela dividida e de imagem cheia sai do roteiro, do objetivo do vídeo e do momento do perfil, e não da animação. A tabela do plano mostra os segundos de cada formato, sem meta.
+- **Corrigido:** o verificador acusava boca fora de sincronia em plano curto com o rosto quase parado. Agora ele tira a dúvida comparando as imagens.
+- **Corrigido:** cena que lia a cor da marca no topo do arquivo saía com a cor padrão. O validador passa a apontar.
+
 ## 0.5.0, 28/12/2026
 
 - **Mudou:** o motion já sai caprichado na primeira versão, em qualquer estilo. A skill ganhou um padrão de qualidade próprio (`qualidade.md`): a forma depende do conteúdo, o acabamento não. Antes de mostrar, ela mesma revê a cena e conserta os pontos fracos.

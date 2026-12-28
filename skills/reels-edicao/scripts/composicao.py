@@ -39,4 +39,7 @@ def ler(planos, fps, fontes=(), sem_rosto=False, busca=True):
         avisos.append("o roteiro cita fonte com link e nenhum plano mostra o documento. Cabe a página, com o trecho grifado na hora da fala?")
     if sem_rosto and total > 20 and real > total * 0.8:
         avisos.append("quase tudo é imagem pronta. Alguma ideia ficaria mais clara desenhada?")
-    return ", ".join(f"{k} {v:.0f} s" for k, v in sorted(seg.items(), key=lambda x: -x[1])), avisos
+    # como a tela foi dividida: quem julga é o roteiro e o objetivo, não a conta de segundos
+    tela = {n: sum((p["q1"] - p["q0"]) / fps for p in planos if p["estado"] == e and p["bloco"] != "(fecho)") for e, n in (("A", "rosto cheio"), ("B", "tela dividida"), ("C", "imagem cheia"))}
+    resumo_tela = "tela: " + ", ".join(f"{n} {v:.0f} s" for n, v in tela.items() if v)
+    return resumo_tela + ". Conteúdo: " + ", ".join(f"{k} {v:.0f} s" for k, v in sorted(seg.items(), key=lambda x: -x[1])), avisos

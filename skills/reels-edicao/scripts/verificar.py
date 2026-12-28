@@ -25,6 +25,17 @@ def igual(p):
     return str(NUMEROS.get(n, "para" if n == "pra" else n))
 
 
+def mesmo_quadro(q, r, p, reg):
+    """Plano curto com rosto quase parado engana a medida de movimento. Tira a dúvida pela imagem: o quadro certo é o que mais se parece?"""
+    import cv2
+    pontos = np.linspace(p["q0"] + 3, min(p["q1"] - 3, len(r) - 14), 6).astype(int)
+    molde = lambda n: q[n][reg.start + 8:reg.stop - 8, 38:98]
+    nota = lambda n, d, z: cv2.matchTemplate(cv2.resize(r[n + d], None, fx=z, fy=z, interpolation=cv2.INTER_AREA if z < 1 else cv2.INTER_LINEAR), molde(n), cv2.TM_CCOEFF_NORMED).max()
+    z = max(np.arange(0.9, 1.42, 0.02), key=lambda z: nota(pontos[2], 0, z))
+    n = {d: np.mean([nota(k, d, z) for k in pontos if k + d >= 0]) for d in (-12, -8, -5, -3, -2, 0, 2, 3, 5, 8, 12)}
+    return bool(n[0] > 0.95 and n[0] >= max(n.values()) - 1e-6)
+
+
 def main():
     a = argumentos(__doc__, [("--arquivo", {}), ("--sem-transcricao", dict(action="store_true")), ("--modelo", dict(default="medium"))])
     pc = Peca(a.peca)
@@ -78,7 +89,7 @@ def main():
                 c[at] = np.corrcoef(x_, y_)[0, 1] if y_.std() > 1e-6 and x_.std() > 1e-6 else 0
         vistos += 1
         melhor = max(c, key=c.get)
-        if c[melhor] < 0.4 or (abs(melhor) > 1 and c[melhor] - c.get(0, 0) > 0.05):
+        if (c[melhor] < 0.4 or (abs(melhor) > 1 and c[melhor] - c.get(0, 0) > 0.05)) and not mesmo_quadro(q, r, p, reg):
             fora.append(f"{p['q0'] / FPS:.1f} s")
     ok(not fora, "boca e voz", (f"no mesmo quadro em {vistos} planos de rosto" if vistos else "sem plano de rosto") if not fora else "movimento não confere nos planos de " + ", ".join(fora) + ": assista a esses pontos")
     # quadro solto: a imagem salta e volta logo em seguida

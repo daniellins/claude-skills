@@ -72,7 +72,7 @@ node <skill>/scripts/validar_cena.mjs <peca>/cenas
 ```
 
 - **Tudo é função do quadro:** nada de `Math.random`, `Date`, `setTimeout`, transição ou animação de CSS. Sorteio só com `random(semente)`.
-- **Marca, texto, fundo e interface usam o `tema`:** `escuro` (fundo), `claro` (texto), `destaque`, `sobre` (texto em cima do destaque), `apoio` e `painel`. Nada de cor de marca escrita à mão. Coisa do mundo real (pele, céu, água, madeira, roupa) tem a cor dela. Teste com fundo claro se a marca for clara.
+- **Marca, texto, fundo e interface usam o `tema`:** `escuro` (fundo), `claro` (texto), `destaque`, `sobre` (texto em cima do destaque), `apoio` e `painel`. Nada de cor de marca escrita à mão. Leia o `tema` dentro do componente: numa constante no topo do arquivo, a marca ainda não carregou. Coisa do mundo real (pele, céu, água, madeira, roupa) tem a cor dela. Teste com fundo claro se a marca for clara.
 - Funcione nos dois tamanhos: `useVideoConfig().height` é 1920 em C e 960 em B.
 - Fora da área útil fica só fundo: y de 250 a 1340 em C, de 140 a 860 em B. O aplicativo cobre o topo. Com título, os objetos começam abaixo dele: perto de y 260 em B e de y 420 em C. Vale também durante o voo e o zoom.
 - Imagem com `<Img src={staticFile(...)}>`: passe o caminho do arquivo da peça em `dados`, que ele chega pronto para o `staticFile`.

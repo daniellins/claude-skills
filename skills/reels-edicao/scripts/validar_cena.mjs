@@ -62,6 +62,11 @@ for (const file of args.flatMap(collect)) {
       if (r.re.test(line)) findings.push({ ...r, line: i + 1, text: trimmed.slice(0, 100) });
     }
   });
+  // No topo do arquivo a marca ainda não carregou: `tema` ali devolve a cor padrão, não a da pessoa.
+  lines.forEach((line, i) => {
+    if (/^(export\s+)?(const|let|var)\s[^=]+=(?!.*=>).*\btema\.\w/.test(line))
+      findings.push({ level: "erro", line: i + 1, msg: "`tema` lido no topo do arquivo pega a cor padrão, não a da marca: leia dentro do componente", text: line.trim().slice(0, 100) });
+  });
   // Cena com Stage25D deve ter pelo menos 3 camadas de profundidade.
   const stages = (src.match(/<Stage25D\b/g) || []).length;
   const layers = (src.match(/<DepthLayer\b/g) || []).length;

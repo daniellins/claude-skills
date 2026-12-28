@@ -33,13 +33,37 @@
 
 Em `fonte`: `ini` é o segundo inicial do vídeo de apoio; `foco` é o ponto de interesse, `[x, y]` de 0 a 1; `credito` troca o texto do crédito registrado; `grifosEm` diz em que palavra cada trecho do documento é marcado. No topo do plano, `"fundo_trocado": true` usa o resultado do `fundo.py`, e `trilha` também aceita o caminho de um arquivo da peça (música própria, licenciada ou gerada).
 
+## Quem ocupa a tela: o roteiro decide
+Rosto cheio, tela dividida e imagem cheia não têm cota. Uma animação bonita não é motivo para ela ficar mais tempo, e rosto demais não é defeito. Para cada bloco, responda nesta ordem:
+
+1. **O que este trecho precisa causar?** Entender, acreditar, sentir, lembrar ou agir.
+2. **Quem faz isso melhor aqui?** A pessoa, a coisa mostrada, ou as duas ao mesmo tempo.
+3. **O que o objetivo do vídeo pede?** Está em `objetivo`, no roteiro, e em `objetivo.principal`, no perfil.
+4. **O que o perfil precisa agora?** Quem ainda não é conhecido precisa que lembrem do rosto. Quem já é pode ceder mais tela.
+
+| O trecho... | Costuma pedir |
+|---|---|
+| dá opinião, confessa, conta o que viveu, convida | rosto cheio |
+| explica e depende da confiança em quem fala | tela dividida |
+| tem reação ou gesto que prova o que é dito | rosto, mesmo que haja cena pronta |
+| mostra ação, processo ou história com começo e fim | imagem cheia |
+| é a frase que a pessoa vai repetir ou mandar para alguém | quem a deixar mais fácil de lembrar |
+
+| Objetivo | Para onde pende, se houver empate |
+|---|---|
+| alcance | a cena que se entende sem som e dá vontade de mandar para alguém |
+| salvamento, lista | o passo a passo legível, que vale rever |
+| conversa, autoridade | o rosto, nas frases de posição, e a prova na tela dividida |
+| vendas | a prova e a pessoa que responde por ela |
+
+São pontos de partida, não promessa de resultado: confira com os números do próprio perfil e registre em `aprendizados.md` o que funcionou. Na Parada 1, diga em uma frase por que a tela ficou dividida assim. O `montar.py --tabela` mostra os segundos de cada formato para você conferir a escolha, não para bater uma meta.
+
 ## Ritmo
 - Abra em A. O título já está na tela no quadro 0 e some antes da primeira imagem.
 - Troca a cada 2 a 3 s nos primeiros 10 s, e a cada 2 a 5 s depois. O mínimo é 0,6 s, e na prática 1,2 s.
 - Cada troca tem motivo: muda o assunto, mostra o que foi dito ou dá ênfase. Imagem que só enfeita, tire.
 - A imagem entra **na palavra** que ela ilustra, não no começo da frase.
 - Onde há emenda de fala, prefira trocar de plano no mesmo ponto. O `montar.py` já encosta a troca na emenda próxima e alterna o zoom nas que sobram.
-- Volte ao rosto nas frases de opinião, emoção e CTA.
 - Nada de transição enfeitada. Corte seco.
 
 ## Imagem certa para cada momento

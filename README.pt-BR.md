@@ -1,7 +1,7 @@
 # reels-kit
 
 [![testes](https://github.com/daniellins/reels-kit/actions/workflows/testes.yml/badge.svg)](https://github.com/daniellins/reels-kit/actions/workflows/testes.yml)
-[![versão](https://img.shields.io/badge/vers%C3%A3o-0.5.0%20beta-f59e0b)](CHANGELOG.md)
+[![versão](https://img.shields.io/badge/vers%C3%A3o-0.5.1%20beta-f59e0b)](CHANGELOG.md)
 [![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-6366f1)](https://agentskills.io)
 

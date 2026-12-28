@@ -16,6 +16,8 @@ Nada aqui é receita de estilo. Uma frase forte num fundo limpo pode ser a melho
 | enumera coisas curtas, para a pessoa anotar | lista ou passos, prontos ou desenhados |
 | opina, confessa, convida | o **rosto**. Sem motion |
 
+**O roteiro manda na tela.** O tempo de rosto, de tela dividida e de imagem cheia sai do que cada trecho precisa causar, do objetivo do vídeo e do momento do perfil, nunca da animação que ficou bonita: `references/plano-de-edicao.md`.
+
 Misture. Vídeo só com desenho cansa, e vídeo só com banco de imagem não tem voz própria. Para cada bloco pergunte primeiro: **existe a coisa real para mostrar?** Se existe e cabe, ela entra, sozinha ou junto com o motion. Se não existe, desenhe. Nem todo Reel precisa dos dois.
 
 ## Antes do código: a folha da cena
