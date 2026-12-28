@@ -1,0 +1,90 @@
+{
+  "titulo": "Suas fotos têm uma cópia só (exemplo fictício)",
+  "slug": "copia-de-seguranca",
+  "objetivo": "alcance",
+  "modelo": "9. Uma dica",
+  "tom": "informativo",
+  "fecho": "cartao",
+  "gancho_tela": [
+    "Suas fotos estão",
+    "por [um fio]"
+  ],
+  "selo": "",
+  "blocos": [
+    {
+      "id": "gancho",
+      "fala": "Todas as fotos da sua família estão num lugar só: o seu celular.",
+      "estado": "A",
+      "texto_tela": "",
+      "visual": {
+        "tipo": "rosto",
+        "descricao": "",
+        "busca": ""
+      },
+      "intencao": ""
+    },
+    {
+      "id": "risco",
+      "fala": "Ele cai na água, quebra ou some no ônibus, e as fotos vão junto.",
+      "estado": "C",
+      "texto_tela": "",
+      "visual": {
+        "tipo": "cena",
+        "descricao": "o celular cai na piscina, trinca na calçada e vai embora no ônibus, puxando as fotos por um fio",
+        "busca": ""
+      },
+      "intencao": ""
+    },
+    {
+      "id": "solucao",
+      "fala": "Faz o seguinte: uma cópia fica no celular, outra vai para a nuvem e a terceira num HD, dentro da gaveta.",
+      "estado": "B",
+      "texto_tela": "",
+      "visual": {
+        "tipo": "cena",
+        "descricao": "uma foto vira três: volta ao celular, sobe para a nuvem e entra no HD da gaveta",
+        "busca": ""
+      },
+      "intencao": ""
+    },
+    {
+      "id": "porque",
+      "fala": "Se um falhar, os outros dois seguram.",
+      "estado": "B",
+      "texto_tela": "",
+      "visual": {
+        "tipo": "cena",
+        "descricao": "o porta-retrato perde um dos três cabos e os outros dois seguram",
+        "busca": ""
+      },
+      "intencao": ""
+    },
+    {
+      "id": "fecho",
+      "fala": "Marca aquela pessoa que nunca fez cópia de nada.",
+      "estado": "A",
+      "texto_tela": "",
+      "visual": {
+        "tipo": "rosto",
+        "descricao": "",
+        "busca": ""
+      },
+      "intencao": ""
+    }
+  ],
+  "palavras_destaque": [
+    "cópia",
+    "nuvem",
+    "gaveta"
+  ],
+  "cta": "Marca aquela pessoa que nunca fez cópia de nada.",
+  "fontes": [],
+  "capa": {
+    "frase": [
+      "Suas fotos",
+      "por [um fio]"
+    ],
+    "imagem": "rosto e fotos presas num fio"
+  },
+  "legenda_post": "Todas as suas fotos estão num lugar só?\n\n→ uma cópia no celular\n→ outra na nuvem\n→ a terceira num HD, na gaveta\n\nSe um falhar, os outros dois seguram.\n\nMarca aquela pessoa que nunca fez cópia de nada.\n\n#fotos #backup #dicadecelular"
+}

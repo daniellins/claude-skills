@@ -1,0 +1,77 @@
+{
+  "animacao": "padrao",
+  "titulo": {
+    "linhas": [
+      "Suas fotos estão",
+      "por [um fio]"
+    ],
+    "selo": "",
+    "segundos": 3.0
+  },
+  "trilha": "calma",
+  "fecho": "cartao",
+  "palavras_destaque": [
+    "cópia",
+    "nuvem",
+    "gaveta"
+  ],
+  "grafia": {},
+  "planos": [
+    {
+      "bloco": "gancho",
+      "estado": "A",
+      "zoom": 1.0
+    },
+    {
+      "bloco": "risco",
+      "estado": "C",
+      "fonte": {
+        "tipo": "cena",
+        "tsx": "cenas/risco.tsx",
+        "dados": {
+          "aguaEm": "água",
+          "quebraEm": "quebra",
+          "someEm": "some",
+          "onibusEm": "ônibus",
+          "fotosEm": "fotos",
+          "juntoEm": "junto"
+        }
+      }
+    },
+    {
+      "bloco": "solucao",
+      "estado": "B",
+      "fonte": {
+        "tipo": "cena",
+        "tsx": "cenas/solucao.tsx",
+        "dados": {
+          "copiaEm": "cópia",
+          "celularEm": "celular",
+          "outraEm": "outra",
+          "nuvemEm": "nuvem",
+          "terceiraEm": "terceira",
+          "hdEm": "HD",
+          "gavetaEm": "gaveta"
+        }
+      }
+    },
+    {
+      "bloco": "porque",
+      "estado": "B",
+      "fonte": {
+        "tipo": "cena",
+        "tsx": "cenas/porque.tsx",
+        "dados": {
+          "falhaEm": "falhar",
+          "outrosEm": "outros",
+          "seguraEm": "seguram"
+        }
+      }
+    },
+    {
+      "bloco": "fecho",
+      "estado": "A",
+      "zoom": 1.12
+    }
+  ]
+}

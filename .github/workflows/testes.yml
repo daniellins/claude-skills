@@ -47,3 +47,4 @@ jobs:
           cp -r skills/reels-edicao/assets/motions/src ~/.reels-kit/motions/src
           cd ~/.reels-kit/motions && npx tsc --noEmit -p .
       - run: node skills/reels-edicao/scripts/validar_cena.mjs skills/reels-edicao/assets/exemplo/cenas
+      - run: node skills/reels-edicao/scripts/validar_cena.mjs skills/reels-edicao/assets/exemplo-fotos/cenas

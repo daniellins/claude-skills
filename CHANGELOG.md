@@ -11,6 +11,9 @@ As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https:/
 - **Novo:** `motion.py --tira` mostra vários quadros da cena numa imagem só, para julgar o movimento.
 - **Novo:** a tabela do plano mostra quanto do vídeo é rosto, desenho, texto e material real, e pergunta quando algo parece esquecido.
 - **Mudou:** o exemplo tem três cenas novas, no lugar das listas prontas. Cena provisória do rascunho não vai mais para o vídeo final.
+- **Novo:** segundo exemplo completo (`exemplo-fotos`), com outro tema e outra linguagem visual.
+- **Novo:** `motion.py --video` gera uma cena só, para mostrar antes de montar.
+- **Ainda não testado:** as cenas novas no Windows e no Linux.
 
 ## 0.4.0, 28/12/2026
 

@@ -104,3 +104,4 @@ Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizado
 | `references/25d-game-techniques.md` | isométrico, Mode 7, raycasting, sprites |
 | `references/problemas.md` | quando algo falha ou a pessoa reclama |
 | `assets/exemplo/` | roteiro, plano e cenas próprias fictícios completos (`cenas/lente3d.tsx` é a versão em 3D) |
+| `assets/exemplo-fotos/` | segundo exemplo completo, com outro tema e outra linguagem visual: cenários inteiros, uma ação por palavra |

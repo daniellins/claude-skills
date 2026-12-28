@@ -56,4 +56,9 @@ Se a coluna do meio só tem "aparece o texto", falta ideia: qual objeto faz isso
 
 O `montar.py --tabela` lê a composição do vídeo e pergunta quando algo parece esquecido: só texto, nenhum material real, fonte citada sem documento. São perguntas, não proibições. Se a escolha foi consciente, siga.
 
-O desenho completo é o do exemplo em `assets/exemplo/cenas/`: `suja.tsx` (três lugares, uma câmera), `passos.tsx` (três passos numa ação só), `compare.tsx` (antes e depois na mesma imagem) e `lente.tsx` (mergulho no detalhe). Estude **como** foram feitas. O tema, o objeto e a composição do seu Reel são outros: não repita o celular, a divisa nem a ordem delas.
+Há dois exemplos completos, diferentes de propósito: a mesma qualidade com outra forma.
+
+- `assets/exemplo-fotos/cenas/`: `risco.tsx` (piscina, calçada e ônibus, um cenário por verbo), `solucao.tsx` (uma foto vira três) e `porque.tsx` (um cabo solta, dois seguram). Um fio costura as três.
+- `assets/exemplo/cenas/`: `suja.tsx` (três lugares, uma câmera), `passos.tsx` (três passos numa ação só), `compare.tsx` (antes e depois na mesma imagem) e `lente.tsx` (mergulho no detalhe).
+
+Estude **como** foram feitas. O tema, o objeto e a composição do seu Reel são outros: não repita o celular, a divisa, o fio nem a ordem delas.
