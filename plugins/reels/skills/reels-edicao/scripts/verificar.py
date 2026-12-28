@@ -58,7 +58,7 @@ def main():
         a0, a1 = p["q0"] + 1, min(p["q1"] - 2, len(m) - 13)
         if p["estado"] == "C" or a1 - a0 < 25:
             continue
-        reg = slice(140, 240) if p["estado"] == "B" else slice(40, 160)              # longe da legenda, que também se mexe
+        reg = slice(140, 240) if p["estado"] == "B" else slice(60, 140)              # longe da legenda e do selo com o nome, que também se mexem
         x_ = np.abs(np.diff(q[a0:a1 + 1, reg], axis=0)).mean(axis=(1, 2))
         x_ = np.minimum(x_, np.percentile(x_, 95))
         c = {}

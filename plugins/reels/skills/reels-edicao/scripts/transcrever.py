@@ -14,7 +14,13 @@ def transcrever(wav, modelo="medium", idioma="pt"):
     try:
         import mlx_whisper
         repo = {"large-v3": "whisper-large-v3-mlx"}.get(modelo, f"whisper-{modelo}-mlx")
-        r = mlx_whisper.transcribe(str(wav), path_or_hf_repo=f"mlx-community/{repo}", language=idioma, word_timestamps=True,
+        from huggingface_hub import snapshot_download
+        try:                                 # modelo já baixado: não consulta a internet, que pode travar numa rede ruim
+            local = snapshot_download(f"mlx-community/{repo}", local_files_only=True)
+        except Exception:
+            print("baixando o modelo de voz (só na primeira vez)", flush=True)
+            local = snapshot_download(f"mlx-community/{repo}")
+        r = mlx_whisper.transcribe(str(wav), path_or_hf_repo=local, language=idioma, word_timestamps=True,
                                    condition_on_previous_text=False)
         return [dict(p=w["word"].strip(), ini=round(float(w["start"]), 3), fim=round(float(w["end"]), 3))
                 for s in r["segments"] for w in s.get("words", [])]
