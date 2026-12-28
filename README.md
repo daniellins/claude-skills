@@ -1,6 +1,6 @@
 # claude-skills
 
-Skills em português para o [Claude Code](https://claude.com/claude-code).
+Skills em português para o [Claude Code](https://claude.com/claude-code), criadas por **[Daniel Lins da Silva](https://github.com/daniellins)**.
 
 ## Plugin `reels`: do tema ao vídeo pronto
 
@@ -34,6 +34,10 @@ Depois, abra uma pasta para os seus vídeos e peça, por exemplo:
 - "Quero começar a gravar Reels sobre o meu trabalho."
 - "Me dá 5 pautas para esta semana."
 - "Está aqui a gravação do roteiro da lente. Edita para mim."
+
+### Em outro programa
+
+As skills seguem o [formato aberto Agent Skills](https://agentskills.io). O roteiro também funciona no Claude do navegador e no Cowork. Codex, Cursor, Antigravity e GitHub Copilot leem o mesmo formato, mas as skills ainda não foram testadas neles. Veja [como instalar em cada um](MANUAL.md#usar-fora-do-claude-code).
 
 ## O que a edição precisa
 
@@ -73,6 +77,10 @@ python3 ferramentas/verificar_repo.py
 ```
 
 `verificar_repo.py` também procura termos pessoais listados em `ferramentas/termos-privados.txt`, um por linha. Esse arquivo é local e não vai para o repositório.
+
+## Autor
+
+Criado e mantido por **Daniel Lins da Silva** ([@daniellins](https://github.com/daniellins)). Encontrou um problema? Abra uma [issue](https://github.com/daniellins/claude-skills/issues).
 
 ## Licença
 

@@ -1,5 +1,7 @@
 # Manual: do tema ao Reel pronto
 
+Criado por [Daniel Lins da Silva](https://github.com/daniellins).
+
 Este manual leva você da instalação ao vídeo publicado. **Nunca usou o Claude Code ou o terminal?** Baixe o [manual em HTML](reels-manual.html) e abra no navegador: ele explica cada clique, com botões de copiar.
 
 Siga na ordem na primeira vez. Depois, use só a [folha rápida](#folha-rápida) do final.
@@ -263,6 +265,36 @@ O passo a passo de cada rede, com os nomes dos botões, está no [manual em HTML
 | Só uma revisão de roteiro | *"Revisa este roteiro que eu escrevi."* |
 
 A troca de fundo é a etapa mais demorada: pode passar de uma hora. Serviço pago só roda depois que você autoriza aquele gasto.
+
+## Usar fora do Claude Code
+
+As skills seguem o [formato aberto Agent Skills](https://agentskills.io). Só o Claude Code no terminal já foi testado; o resto segue a documentação de cada programa:
+
+| Onde | Roteiro | Edição |
+|---|---|---|
+| Aplicativo do Claude (aba Code, em modo Local) e VS Code | sim | sim: a instalação do passo 1 já vale |
+| Claude no navegador, no chat ou no Cowork | sim | não: precisa das ferramentas do seu computador |
+| Codex, Cursor, Antigravity e GitHub Copilot | compatível, ainda sem teste | compatível, ainda sem teste |
+
+**Claude no navegador, no chat ou no Cowork.** Em [claude.ai/customize](https://claude.ai/customize), abra Plugins, *Add*, *Add marketplace*, *Add from a repository*, escreva `daniellins/claude-skills` e adicione o plugin **reels**. A execução de código precisa estar ligada. No final do onboarding, baixe o `reels-perfil.json` e anexe em cada conversa nova do chat.
+
+**Codex, Cursor e Antigravity.** Dentro da sua pasta de trabalho, no Mac ou no Linux:
+
+```
+git clone --depth 1 https://github.com/daniellins/claude-skills.git ~/.reels-skills
+mkdir -p .agents/skills
+cp -R ~/.reels-skills/plugins/reels/skills/* .agents/skills/
+```
+
+No Windows (PowerShell):
+
+```
+git clone --depth 1 https://github.com/daniellins/claude-skills.git "$HOME\.reels-skills"
+New-Item -ItemType Directory -Force .agents\skills
+Copy-Item -Recurse -Force "$HOME\.reels-skills\plugins\reels\skills\*" .agents\skills\
+```
+
+No **GitHub Copilot**, troque `.agents` por `.github`. Copie sempre as três skills juntas. No lugar de `/reels:reels-roteiro`, escreva `$reels-roteiro` no Codex e `/reels-roteiro` nos outros.
 
 ## Se algo der errado
 

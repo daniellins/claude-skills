@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manual do Reels: do tema ao vídeo publicado</title>
+<meta name="author" content="Daniel Lins da Silva">
 <meta name="description" content="Passo a passo para quem nunca usou o Claude Code: preparar o computador, criar o perfil, roteirizar, gravar, editar e publicar.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
@@ -175,9 +176,10 @@
     <h1>Do tema ao Reel<br><span class="gradient">publicado</span></h1>
     <p class="hero-subtitle">Você escolhe o assunto e grava com o celular. O Claude pesquisa, escreve o roteiro, corta, coloca legenda, animações e trilha. Você não precisa saber programar nem editar vídeo.</p>
     <div class="hero-meta">
-      <div><span class="label">Para quem</span><span class="value">Quem nunca usou o Claude Code</span></div>
+      <div><span class="label">Para quem</span><span class="value">Iniciantes</span></div>
       <div><span class="label">Funciona em</span><span class="value">Mac, Windows e Linux</span></div>
       <div><span class="label">Versão</span><span class="value">0.2.3 · Dezembro 2026</span></div>
+      <div><span class="label">Criado por</span><span class="value">Daniel Lins da Silva</span></div>
     </div>
   </div>
 </header>
@@ -189,7 +191,7 @@
   <div class="container">
     <div class="section-number">Antes de começar</div>
     <h2>Como este manual funciona</h2>
-    <p class="section-lead">Siga na ordem, de cima para baixo. Escolha o seu computador na barra do topo, e o manual mostra só o que serve para ele.</p>
+    <p class="section-lead">Siga na ordem, de cima para baixo. Escolha o seu computador na barra do topo, e o manual mostra só o que serve para ele. Prefere outro programa em vez do Claude Code? Veja <a href="#outros">Usar em outro programa</a>.</p>
 
     <div class="rolar"><table>
       <thead><tr><th>Passo</th><th>O que acontece</th><th>Quando</th></tr></thead>
@@ -642,6 +644,76 @@ claude</pre></div></div></div>
   </div>
 </section>
 
+<!-- ===== OUTROS PROGRAMAS ===== -->
+<section class="section" id="outros">
+  <div class="container">
+    <div class="section-number">Alternativas</div>
+    <h2>Usar em outro programa</h2>
+    <p class="section-lead">Este manual usa o Claude Code no terminal, o único lugar em que as skills já foram testadas. Elas seguem um <a href="https://agentskills.io">formato aberto</a>, que outros programas também leem.</p>
+
+    <div class="rolar"><table>
+      <thead><tr><th>Onde</th><th>Roteiro</th><th>Edição do vídeo</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#outros-code">Aplicativo do Claude, aba Code, ou VS Code</a></td><td>Sim</td><td>Sim</td></tr>
+        <tr><td><a href="#outros-chat">Claude no navegador, no chat do aplicativo ou no Cowork</a></td><td>Sim</td><td><strong>Não</strong></td></tr>
+        <tr><td><a href="#outros-agentes">Codex, Cursor, Antigravity ou GitHub Copilot</a></td><td>Compatível</td><td>Compatível</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Sim</strong> e <strong>não</strong> seguem a documentação do Claude. <strong>Compatível</strong> quer dizer que o programa lê o mesmo formato e trabalha no seu computador, mas o resultado pode mudar, porque o modelo de IA pode ser outro.</p>
+
+    <h3 id="outros-code">Aplicativo do Claude (aba Code) ou VS Code</h3>
+    <p>É o mesmo Claude Code, sem a janela do terminal. O que você instalou no <a href="#passo-1">passo 1</a> já vale para os dois. No aplicativo, abra a aba <strong>Code</strong>, escolha rodar no seu computador (<strong>Local</strong>) e abra a sua pasta de vídeos. Os pedidos deste manual são os mesmos.</p>
+
+    <h3 id="outros-chat">Claude no navegador, no chat ou no Cowork</h3>
+    <p>Serve para pauta e roteiro. A edição não funciona ali, porque precisa das ferramentas instaladas no seu computador.</p>
+    <ol>
+      <li>Nas configurações do Claude, deixe ligada a <strong>execução de código e criação de arquivos</strong>.</li>
+      <li>Abra <a href="https://claude.ai/customize">claude.ai/customize</a> e vá em <strong>Plugins</strong>.</li>
+      <li>Clique em <strong>Add</strong>, em <strong>Add marketplace</strong> e em <strong>Add from a repository</strong>. Escreva <span class="mono">daniellins/claude-skills</span>.</li>
+      <li>Adicione o plugin <strong>reels</strong> e peça: "Quero criar o meu perfil de Reels."</li>
+      <li>No final, peça para baixar o <span class="mono">reels-perfil.json</span> e guarde. No chat, <strong>anexe esse arquivo em cada conversa nova</strong>, para não responder tudo de novo.</li>
+    </ol>
+    <p>Para editar depois no computador, baixe também o <span class="mono">roteiro.json</span> da peça.</p>
+
+    <h3 id="outros-agentes">Codex, Cursor, Antigravity ou GitHub Copilot</h3>
+    <p>Esses programas leem as skills de uma pasta dentro da sua pasta de trabalho. Você precisa do Git, instalado no <a href="#passo-1">passo 1</a>.</p>
+    <div class="workflow">
+      <div class="workflow-step"><div class="step-number">1</div><div class="step-content">
+        <h4>Entre na sua pasta de vídeos</h4>
+        <p>Use o comando <span class="mono">cd</span> do <a href="#passo-2">passo 2</a>.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">2</div><div class="step-content">
+        <h4>Baixe e copie as três skills</h4>
+        <div class="code" data-so="mac linux"><span class="onde">No terminal, dentro da sua pasta</span><pre>git clone --depth 1 https://github.com/daniellins/claude-skills.git ~/.reels-skills
+mkdir -p .agents/skills
+cp -R ~/.reels-skills/plugins/reels/skills/* .agents/skills/</pre></div>
+        <div class="code" data-so="win"><span class="onde">No PowerShell, dentro da sua pasta</span><pre>git clone --depth 1 https://github.com/daniellins/claude-skills.git "$HOME\.reels-skills"
+New-Item -ItemType Directory -Force .agents\skills
+Copy-Item -Recurse -Force "$HOME\.reels-skills\plugins\reels\skills\*" .agents\skills\</pre></div>
+        <p>No <strong>GitHub Copilot</strong>, troque <span class="mono">.agents</span> por <span class="mono">.github</span> nas duas últimas linhas. Copie sempre as três skills juntas, porque uma usa arquivos da outra.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
+        <h4>Abra o programa nessa pasta e chame a skill</h4>
+        <p>Os pedidos deste manual continuam valendo. Só muda o começo:</p>
+        <div class="rolar"><table>
+          <thead><tr><th>Programa</th><th>No lugar de <span class="mono">/reels:reels-roteiro</span>, escreva</th></tr></thead>
+          <tbody>
+            <tr><td>Codex</td><td><span class="mono">$reels-roteiro</span></td></tr>
+            <tr><td>Cursor, Antigravity e GitHub Copilot</td><td><span class="mono">/reels-roteiro</span></td></tr>
+          </tbody>
+        </table></div>
+        <p>Vale o mesmo para <span class="mono">reels-preparar</span> e <span class="mono">reels-edicao</span>. Se o atalho não aparecer, peça por escrito: "Usa a skill reels-roteiro."</p>
+      </div></div>
+    </div>
+    <p>Para atualizar, baixe a versão nova e copie de novo:</p>
+    <div class="code" data-so="mac linux"><span class="onde">No terminal, dentro da sua pasta</span><pre>git -C ~/.reels-skills pull
+cp -R ~/.reels-skills/plugins/reels/skills/* .agents/skills/</pre></div>
+    <div class="code" data-so="win"><span class="onde">No PowerShell, dentro da sua pasta</span><pre>git -C "$HOME\.reels-skills" pull
+Copy-Item -Recurse -Force "$HOME\.reels-skills\plugins\reels\skills\*" .agents\skills\</pre></div>
+    <p>O preço e o plano de cada programa são os dele. A conta do Claude só é necessária para usar o Claude.</p>
+  </div>
+</section>
+
 <!-- ===== AJUDA ===== -->
 <section class="section" id="ajuda">
   <div class="container">
@@ -677,6 +749,7 @@ claude</pre></div></div></div>
 <footer class="footer">
   <div class="container">
     <p><strong>Manual do plugin reels</strong> · versão 0.2.3<br>
+    Skills e manual criados por <a href="https://github.com/daniellins">Daniel Lins da Silva</a><br><br>
     Botões das redes sociais conferidos em 28/12/2026 nas centrais de ajuda do
     <a href="https://help.instagram.com/225190788256708/?cms_platform=iphone-app&amp;locale=pt_BR">Instagram</a>, do
     <a href="https://support.tiktok.com/pt_BR/using-tiktok/creating-videos/making-a-post">TikTok</a> e do

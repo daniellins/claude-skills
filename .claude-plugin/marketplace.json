@@ -2,7 +2,7 @@
   "name": "claude-skills",
   "description": "Skills em português para o Claude Code",
   "owner": {
-    "name": "daniellins"
+    "name": "Daniel Lins da Silva"
   },
   "plugins": [
     {

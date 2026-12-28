@@ -8,6 +8,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 SK = RAIZ / "plugins" / "reels" / "skills"
+AUTOR = "Daniel Lins da Silva"      # a autoria só aparece nestes arquivos; dentro das skills, nenhuma menção
+CREDITO = {"README.md", "MANUAL.md", "reels-manual.html", ".claude-plugin/marketplace.json", "plugins/reels/.claude-plugin/plugin.json",
+           "ferramentas/verificar_repo.py"}
 TEXTO = {".md", ".py", ".json", ".html", ".txt", ".yml", ".ts", ".tsx", ".mjs"}
 
 
@@ -26,8 +29,9 @@ def main():
         if f.suffix not in TEXTO:
             continue
         s = f.read_text(encoding="utf-8")
+        privado = s.replace(AUTOR, "") if rel.as_posix() in CREDITO else s
         for t in termos:
-            if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", s, re.I):
+            if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", privado, re.I):
                 erros.append(f"{rel}: termo privado '{t}'")
         if re.search(r"/Users/[a-z]|/home/[a-z]|C:\\\\Users", s):
             erros.append(f"{rel}: caminho de um computador específico")
