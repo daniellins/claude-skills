@@ -66,6 +66,13 @@ def main():
         for p in sk.glob("references/*.md"):
             if p.name not in s:
                 erros.append(f"{sk.name}: references/{p.name} não é citado no SKILL.md")
+    man = (RAIZ / "MANUAL.md").read_text(encoding="utf-8")
+    for c in set(re.findall(r"/reels:([\w-]+)", man)):
+        if not (SK / c / "SKILL.md").exists():
+            erros.append(f"MANUAL.md: cita a skill {c}, que não existe")
+    titulos = {re.sub(r"[^\w\s-]", "", x.lower()).strip().replace(" ", "-") for x in re.findall(r"^#+ (.+)$", man, re.M)}
+    for c in set(re.findall(r"\]\(#([^)]+)\)", man)) - titulos:
+        erros.append(f"MANUAL.md: link para #{c}, que não existe")
     for j in [f for f in fs if f.suffix == ".json"]:
         try:
             json.loads(j.read_text(encoding="utf-8"))

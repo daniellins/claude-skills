@@ -57,6 +57,7 @@ Quando a pessoa trouxer os números, compare com a linha de base dela e registre
 
 ## Regras que valem sempre
 
+- **Fique na pasta de trabalho.** Não procure vídeo, marca ou dado da pessoa em outras pastas do computador. Faltou algo? Pergunte onde está.
 - **Fato tem fonte e data.** Todo número, citação ou notícia foi lido na página de origem. O resumo da busca é pista. O que não fechar vai para `nao_verificado` e fica fora da fala.
 - **Nada inventado sobre a pessoa:** história, cliente, resultado ou credencial só se estiver no perfil ou se ela contar.
 - **O gancho cumpre o que promete.** Sem alarme que a fonte não sustenta.

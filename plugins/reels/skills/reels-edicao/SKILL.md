@@ -13,7 +13,7 @@ Recebe `roteiro.json` e os vídeos em `gravacao/`. Entrega `saida/<slug>.mp4`, `
 
 1. **Perfil:** `python3 <skill>/scripts/perfil.py checar --skill edicao`. Saiu com 1? Faça o onboarding de `references/onboarding.md` antes de qualquer edição, mesmo com pressa. Não preencha por suposição.
 2. **Computador:** `python3 <skill>/scripts/ambiente.py`. Se houver pendência, siga a skill `reels-preparar`: explica, pede autorização, instala e testa. O script informa qual Python usar: chame-o de `<py>` nas etapas abaixo.
-3. **Material:** `references/receber-material.md`. Sem `roteiro.json`, monte um a partir do texto da pessoa ou da transcrição e peça que ela confirme.
+3. **Material:** `references/receber-material.md`. Sem vídeo em `gravacao/`, diga a pasta exata onde a pessoa deve colocar. Sem `roteiro.json`, monte um a partir do texto da pessoa ou da transcrição e peça que ela confirme.
 
 Leia também o `aprendizados.md` ao lado do perfil.
 
@@ -70,6 +70,7 @@ Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizado
 
 ## Regras que valem sempre
 
+- **Fique na pasta de trabalho.** Não procure vídeo, marca ou dado da pessoa em outras pastas do computador. Faltou algo? Pergunte onde está.
 - **Nunca altere nem apague os originais** de `gravacao/`. O que é gerado fica em `trabalho/` e `saida/`.
 - **Nunca mude o sentido da fala** com corte ou emenda. Não junte metades de frases diferentes para criar uma que não foi dita.
 - **Só edite gravação de quem autorizou.** Nada de trocar rosto, corpo, voz ou lugar para enganar. Trocar o fundo por cenário neutro pode; simular presença num lugar ou evento real, não.

@@ -12,9 +12,11 @@ Skills em português para o [Claude Code](https://claude.com/claude-code).
 
 Roteiro e edição se ligam por um arquivo, o `roteiro.json`. Dá para usar só uma delas.
 
-**O primeiro uso é um onboarding.** Antes de qualquer roteiro ou edição, o Claude levanta quem você é, seu objetivo, público, jeito de falar e marca, e pede a sua confirmação. Leva cerca de 10 minutos, uma vez só. O perfil fica em `reels-perfil.json`, na sua pasta de trabalho, e não sai do seu computador por conta da skill.
+**O primeiro uso é um onboarding.** Antes de qualquer roteiro ou edição, o Claude levanta quem você é, seu objetivo, público, jeito de falar e marca, e pede a sua confirmação. Leva de 10 a 15 minutos, uma vez só. O perfil fica em `reels-perfil.json`, na sua pasta de trabalho, e não sai do seu computador por conta da skill.
 
 ## Instalar
+
+**Primeira vez? Siga o [manual passo a passo](MANUAL.md)**, da instalação ao vídeo publicado.
 
 No Claude Code:
 

@@ -16,6 +16,8 @@ O perfil (`reels-perfil.json`) fica na pasta de trabalho da pessoa, não na skil
 | 3. Você | por que ouvir você, tom, expressões, o que nunca diria, 3 amostras da sua fala | define a voz |
 | 4. Formato e produção | duração, quantos por semana, como grava, fecho; as quatro cores da marca (sem padrão: ela escolhe), trilha e imagens, se for editar também | define o que é viável |
 
+   **Vai editar também?** Pergunte logo no começo. Se sim, rode também `perfil.py perguntas --skill edicao` e faça a rodada da marca aqui mesmo, seguindo `references/onboarding.md` da skill vizinha `reels-edicao`: ela ajuda a tirar as cores do logo, sugere paletas e mostra a prévia. No fim, `checar` com as duas skills.
+
 5. **Grave cada resposta** com `perfil.py gravar campo "valor"`. Listas vão em JSON: `'["a", "b", "c"]'`.
 6. **Mostre o perfil inteiro** (`perfil.py mostrar`), inclusive os valores padrão que ela não escolheu, e peça a confirmação.
 7. **Só depois do "sim" dela,** rode `perfil.py confirmar` e `checar` de novo.
