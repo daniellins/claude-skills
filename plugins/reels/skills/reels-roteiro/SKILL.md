@@ -43,13 +43,13 @@ Leia `references/pesquisa-e-pauta.md`.
 3. Capa, CTA e legenda do post: `references/legenda-cta-capa.md`.
 4. `python3 <skill>/scripts/roteiro.py conferir pecas/.../roteiro.json`. Corrija todo erro e avalie cada aviso.
 5. Faça a revisão de conteúdo de `references/revisao.md`. A conferência automática não julga se o roteiro é bom.
-6. `python3 <skill>/scripts/roteiro.py exportar pecas/.../roteiro.json` gera `roteiro.md`, `teleprompter.txt`, `guia-de-gravacao.md` e `legenda.txt`.
+6. `python3 <skill>/scripts/roteiro.py exportar pecas/.../roteiro.json` gera `roteiro.md`, `teleprompter.txt`, `guia-de-gravacao.md`, `legenda.txt` e a pasta `gravacao/`.
 
 **Parada 2:** mostre a fala completa, os 3 ganchos, a tabela de blocos, os fatos com fonte e o que ficou sem verificar. Só siga com a aprovação. Mudou algo? Edite o `roteiro.json` e exporte de novo; nunca edite os arquivos gerados.
 
 ## 4. Gravação
 
-Entregue o guia e o teleprompter, com as orientações de `references/gravacao.md`. Peça o teste de 10 segundos antes da gravação completa. Os vídeos vão para `pecas/.../gravacao/`, e a skill `reels-edicao` segue daí.
+Entregue o guia e o teleprompter, com as orientações de `references/gravacao.md`. Peça o teste de 10 segundos antes da gravação completa. Os vídeos vão para `pecas/.../gravacao/` (ofereça abrir essa pasta para a pessoa), e a skill `reels-edicao` segue daí.
 
 ## 5. Depois de publicar
 

@@ -70,6 +70,16 @@ def main():
     for c in set(re.findall(r"/reels:([\w-]+)", man)):
         if not (SK / c / "SKILL.md").exists():
             erros.append(f"MANUAL.md: cita a skill {c}, que não existe")
+    pag = (RAIZ / "reels-manual.html").read_text(encoding="utf-8")
+    pedidos = lambda s: set(re.findall(r"(?:^\s*|`)((?:/reels:[\w-]+|claude plugin (?:marketplace|install|update)) [^`\n]+?)\s*(?:`|$)", s, re.M))
+    a, b = pedidos(re.sub(r"</?pre>", "\n", pag)), pedidos(man)
+    for c in a ^ b:
+        erros.append(f"{'MANUAL.md' if c in a else 'reels-manual.html'}: falta o comando que está no outro manual: {c}")
+    for c in set(re.findall(r'href="#([\w-]+)"', pag)) - set(re.findall(r'id="([^"]+)"', pag)):
+        erros.append(f"reels-manual.html: link para #{c}, que não existe")
+    v = json.loads((RAIZ / "plugins/reels/.claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+    if set(re.findall(r"\b\d+\.\d+\.\d+\b", pag)) != {v}:
+        erros.append(f"reels-manual.html: a versão citada não é a do plugin ({v})")
     titulos = {re.sub(r"[^\w\s-]", "", x.lower()).strip().replace(" ", "-") for x in re.findall(r"^#+ (.+)$", man, re.M)}
     for c in set(re.findall(r"\]\(#([^)]+)\)", man)) - titulos:
         erros.append(f"MANUAL.md: link para #{c}, que não existe")

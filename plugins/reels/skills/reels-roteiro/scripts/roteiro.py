@@ -192,6 +192,7 @@ def main():
         sys.exit("\nReprovado: corrija os erros antes de mostrar o roteiro.")
     if cmd == "exportar":
         exportar(r, perfil, alvo.parent)
+        (alvo.parent / "gravacao").mkdir(exist_ok=True)               # onde a pessoa põe os vídeos
         print("gerados: roteiro.md, teleprompter.txt, guia-de-gravacao.md, legenda.txt em", alvo.parent)
     else:
         print("Aprovado na conferência automática. Falta a revisão de conteúdo (references/revisao.md).")

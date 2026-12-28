@@ -1,6 +1,8 @@
 # Manual: do tema ao Reel pronto
 
-Este manual leva você da instalação ao vídeo publicado. Siga na ordem na primeira vez. Depois, use só a [folha rápida](#folha-rápida) do final.
+Este manual leva você da instalação ao vídeo publicado. **Nunca usou o Claude Code ou o terminal?** Baixe o [manual em HTML](reels-manual.html) e abra no navegador: ele explica cada clique, com botões de copiar.
+
+Siga na ordem na primeira vez. Depois, use só a [folha rápida](#folha-rápida) do final.
 
 Cada passo diz o que **você faz** e o que **deve acontecer**. Se algo não acontecer como descrito, veja [Se algo der errado](#se-algo-der-errado).
 
@@ -18,7 +20,7 @@ Cada passo diz o que **você faz** e o que **deve acontecer**. Se algo não acon
 
 Você precisa de:
 
-- **Claude Code** instalado e com a sua conta conectada: [claude.com/claude-code](https://claude.com/claude-code)
+- **Claude Code** instalado e com a sua conta conectada (o plano grátis do Claude não dá acesso): [claude.com/claude-code](https://claude.com/claude-code)
 - **Mac, Windows ou Linux** com pelo menos 5 GB livres (10 GB, se quiser todos os opcionais)
 - **Um celular** para gravar
 - Internet na instalação e na pesquisa de pauta
@@ -49,6 +51,14 @@ claude plugin update reels@claude-skills
 
 Se o Claude Code estiver aberto, feche e abra de novo depois de instalar ou atualizar.
 
+**Onde cada coisa fica.** Os comandos acima funcionam em qualquer pasta, e nada é instalado junto dos seus vídeos:
+
+| O quê | Onde fica |
+|---|---|
+| As skills | `.claude`, pasta oculta na sua pasta de usuário |
+| As ferramentas de edição | `.reels-kit`, outra pasta oculta, criada no passo 2 |
+| Os seus vídeos e o seu perfil | a pasta que você cria no passo 2, onde preferir |
+
 ## 2. Preparar o computador
 
 **Você faz.** Crie uma pasta só para os seus vídeos e abra o Claude Code dentro dela:
@@ -59,7 +69,7 @@ cd meus-reels
 claude
 ```
 
-Use sempre essa mesma pasta: é nela que ficam o seu perfil e todas as peças. Depois, escreva para o Claude:
+Crie onde preferir, de preferência fora de pastas sincronizadas com a nuvem. Use sempre essa mesma pasta: é nela que ficam o seu perfil e todas as peças. Depois, escreva para o Claude:
 
 ```
 /reels:reels-preparar Confere o meu computador e instala o que falta.
@@ -231,6 +241,10 @@ Quem publica é você. Antes, confira:
 - [ ] O texto do post tem as fontes e os créditos das imagens
 - [ ] Marquei o rótulo de IA ou de publicidade, se for o caso
 - [ ] Quem aparece no vídeo autorizou
+
+O passo a passo de cada rede, com os nomes dos botões, está no [manual em HTML](reels-manual.html).
+
+**Rótulo de IA.** Instagram, TikTok e YouTube pedem o rótulo quando a IA criou ou alterou bastante algo que parece real: voz artificial, imagem ou vídeo realista gerado. Cortes, legendas e animações não pedem.
 
 **Depois de alguns dias,** traga os números. É assim que as próximas pautas melhoram:
 

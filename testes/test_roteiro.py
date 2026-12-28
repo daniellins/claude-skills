@@ -108,6 +108,7 @@ class Roteiro(Base):
         self.assertEqual(c, 0, s)
         for n in ("roteiro.md", "teleprompter.txt", "guia-de-gravacao.md", "legenda.txt"):
             self.assertTrue((self.d / "pecas" / "x" / n).stat().st_size > 50, n)
+        self.assertTrue((self.d / "pecas" / "x" / "gravacao").is_dir())
 
     def test_modelo_vazio_reprova(self):
         self.roda(ROTEIRO, "novo", "pecas/y")
