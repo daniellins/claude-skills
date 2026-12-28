@@ -35,6 +35,10 @@ class Peca:
     def cfg(self, campo, padrao=None):
         return pf.ler(self.perfil, campo, padrao)
 
+    def cor(self, nome):
+        """cor da marca em #RRGGBB: fundo, texto, destaque ou texto_destaque. Sem padrão: quem define é a pessoa, no onboarding"""
+        return self.cfg(f"marca.cor_{nome}") or sys.exit(f"falta marca.cor_{nome} no perfil. As cores são definidas no onboarding: references/onboarding.md")
+
     def json(self, nome, dica=""):
         p = self.trab / nome
         if not p.exists():

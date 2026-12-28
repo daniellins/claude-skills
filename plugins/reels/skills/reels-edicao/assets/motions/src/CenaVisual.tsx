@@ -25,7 +25,7 @@ export type CenaVisualProps = {sobretitulo?: string; sobretituloEm?: number; tit
   visual: Visual; fundo?: string; som?: boolean};
 
 const caixaDe = (height: number, comTitulo: boolean) => (height >= 1500 ? {w: 960, h: 820, topo: 520, titulo: 290}
-  : comTitulo ? {w: 940, h: 560, topo: 290, titulo: 40} : {w: 960, h: 800, topo: 50, titulo: 40});  // área do visual
+  : comTitulo ? {w: 940, h: 490, topo: 370, titulo: 140} : {w: 960, h: 720, topo: 140, titulo: 140});  // área do visual
 const CaixaCtx = React.createContext(caixaDe(1920, true));
 const fonte = (src: string) => (/^https?:/.test(src) ? src : staticFile(src));
 
@@ -35,7 +35,7 @@ const Moldura: React.FC<{em: number; children: React.ReactNode}> = ({em, childre
   const e = useEntrada(em, MOV.principal, 40);
   return (
     <div style={{...e, width: CAIXA.w, height: CAIXA.h, borderRadius: 36, overflow: 'hidden', position: 'relative',
-      boxShadow: `0 ${30 * t}px ${80 * t}px rgba(0,0,0,0.55)`, border: `2px solid ${rgba(tema.ouro, 0.35)}`}}>
+      boxShadow: `0 ${30 * t}px ${80 * t}px rgba(0,0,0,0.55)`, border: `2px solid ${rgba(tema.destaque, 0.35)}`}}>
       {children}
     </div>
   );
@@ -93,9 +93,9 @@ const Icone3D: React.FC<{icone: keyof typeof icons; em: number; cor: string}> = 
   return (
     <ThreeCanvas width={CAIXA.w} height={CAIXA.h} camera={{position: [0, 0, 46], fov: 35}}>
       <ambientLight intensity={0.55} />
-      <directionalLight position={[8, 12, 20]} intensity={2.2} color="#FFF3DC" />
-      <directionalLight position={[-14, -6, 8]} intensity={0.9} color={tema.terracota} />
-      <pointLight position={[0, 0, 30]} intensity={180} color="#FFD48A" />
+      <directionalLight position={[8, 12, 20]} intensity={2.2} color="#FFFFFF" />
+      <directionalLight position={[-14, -6, 8]} intensity={0.9} color={tema.apoio} />
+      <pointLight position={[0, 0, 30]} intensity={180} color="#FFFFFF" />
       <group scale={0.0001 + t} rotation={[0.18 + Math.sin(frame / 55) * 0.08, giro, 0]}>
         {geos.map((g, i) => (
           <mesh key={i} geometry={g}>
@@ -107,7 +107,7 @@ const Icone3D: React.FC<{icone: keyof typeof icons; em: number; cor: string}> = 
   );
 };
 
-// Esquema: nós empilhados com setas que se desenham. O nó `destaque` fica em ouro.
+// Esquema: nós empilhados com setas que se desenham. O nó `destaque` fica em realce.
 const Esquema: React.FC<{nos: {texto: string; icone?: keyof typeof icons; em: number}[]; destaque?: number}> = ({nos, destaque}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -117,22 +117,22 @@ const Esquema: React.FC<{nos: {texto: string; icone?: keyof typeof icons; em: nu
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0}}>
       {nos.map((n, i) => {
         const e = useEntrada(n.em, MOV.principal, 30);
-        const ouro = destaque === i;
+        const realce = destaque === i;
         const seta = i < nos.length - 1 ? interpolate(frame, [(nos[i + 1].em - 0.35) * fps, (nos[i + 1].em - 0.05) * fps], [0, 1],
           {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: MOV.move}) : 0;
         return (
           <React.Fragment key={i}>
             <div style={{...e, display: 'flex', alignItems: 'center', gap: 22, minWidth: 560, justifyContent: 'center',
-              background: ouro ? tema.ouro : rgba(tema.painel, 0.95), color: ouro ? tema.sobre : tema.claro,
-              border: `3px solid ${ouro ? tema.ouro : rgba(tema.ouro, 0.6)}`, borderRadius: 28, padding: '26px 44px',
+              background: realce ? tema.destaque : rgba(tema.painel, 0.95), color: realce ? tema.sobre : tema.claro,
+              border: `3px solid ${realce ? tema.destaque : rgba(tema.destaque, 0.6)}`, borderRadius: 28, padding: '26px 44px',
               fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: 54, boxShadow: '0 18px 40px rgba(0,0,0,0.45)'}}>
-              <Icone nome={n.icone} em={n.em} tamanho={58} cor={ouro ? tema.sobre : tema.ouro} />{n.texto}
+              <Icone nome={n.icone} em={n.em} tamanho={58} cor={realce ? tema.sobre : tema.destaque} />{n.texto}
             </div>
             {i < nos.length - 1 && (
               <svg width={60} height={alto} viewBox={`0 0 60 ${alto}`} style={{overflow: 'visible'}}>
-                <line x1={30} y1={8} x2={30} y2={alto - 14} stroke={tema.ouro} strokeWidth={6} strokeLinecap="round"
+                <line x1={30} y1={8} x2={30} y2={alto - 14} stroke={tema.destaque} strokeWidth={6} strokeLinecap="round"
                   strokeDasharray={alto} strokeDashoffset={alto * (1 - seta)} />
-                <path d={`M14 ${alto - 30} L30 ${alto - 10} L46 ${alto - 30}`} fill="none" stroke={tema.ouro} strokeWidth={6}
+                <path d={`M14 ${alto - 30} L30 ${alto - 10} L46 ${alto - 30}`} fill="none" stroke={tema.destaque} strokeWidth={6}
                   strokeLinecap="round" strokeLinejoin="round" opacity={seta > 0.9 ? 1 : 0} />
               </svg>
             )}
@@ -157,7 +157,7 @@ export const CenaVisual: React.FC<CenaVisualProps> = ({sobretitulo, sobretituloE
           <LottieArquivo src={visual.src} loop={visual.loop} velocidade={visual.velocidade} />
         </Sequence>
       );
-      case 'icone3d': return <Icone3D icone={visual.icone} em={em} cor={visual.cor ?? tema.ouro} />;
+      case 'icone3d': return <Icone3D icone={visual.icone} em={em} cor={visual.cor ?? tema.destaque} />;
       case 'esquema': return <Esquema nos={visual.nos} destaque={visual.destaque} />;
       case 'numero': return <Numero tipo="numero" texto={visual.texto} rotulo={visual.rotulo} em={em} />;
     }

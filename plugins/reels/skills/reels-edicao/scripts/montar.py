@@ -224,8 +224,8 @@ def paginas(pal, ps):
 
 def legenda(pc, plano, ps, pal, fim, cortes):
     arq_f, fam = fonte_marca(pc, pc.trab / "fontes")
-    fundo, texto = ass_cor(pc.cfg("marca.cor_fundo", "#14141A")), ass_cor(pc.cfg("marca.cor_texto", "#FFFFFF"))
-    dest, sobre = ass_cor(pc.cfg("marca.cor_destaque", "#FFC247")), ass_cor(pc.cfg("marca.cor_texto_destaque", "#14141A"))
+    fundo, texto = ass_cor(pc.cor("fundo")), ass_cor(pc.cor("texto"))
+    dest, sobre = ass_cor(pc.cor("destaque")), ass_cor(pc.cor("texto_destaque"))
     chaves = {norm(x) for y in plano.get("palavras_destaque", []) for x in y.split()}
     limpa = lambda s: s.replace("\\", "").replace("{", "(").replace("}", ")")
     # tamanhos em pixels de letra: o ASS conta a altura da linha, que muda de fonte para fonte

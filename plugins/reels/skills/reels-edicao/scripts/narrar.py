@@ -51,7 +51,7 @@ def main():
         else:
             sys.exit("diga de onde vem a voz: --audio arquivo, --voz eleven ou --voz say")
         filtro = ("highpass=f=80,afftdn=nf=-25," if a.limpar else "") + f"loudnorm=I=-16:TP=-1.5:LRA=11,aresample={SR},apad=pad_dur=1.2"
-        cor = pc.cfg("marca.cor_fundo", "#14141A").replace("#", "0x")
+        cor = pc.cor("fundo").replace("#", "0x")
         ff("-f", "lavfi", "-i", f"color=c={cor}:s={W}x{H}:r={FPS}", "-i", origem, "-map", "0:v", "-map", "1:a", "-af", filtro, "-shortest", "-c:v", "libx264", "-preset", "veryfast",
            "-pix_fmt", "yuv420p", *TAGS, "-c:a", "aac", "-b:a", "192k", destino)
     print(f"ok gravacao/narracao.mp4, {info(destino)['dur']:.1f} s. Siga com transcrever.py. No plano, todos os quadros são C.")

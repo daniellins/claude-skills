@@ -17,7 +17,7 @@ RESPOSTAS = {
     "objetivo.principal": "alcance", "objetivo.meta": "3 pedidos por semana", "publico.quem": "Dona de confeitaria", "publico.nivel": "iniciante",
     "publico.dores": '["vídeo escuro", "travo na câmera", "sem ideia"]', "conteudo.nicho": "vídeo com celular", "conteudo.pilares": '["luz", "áudio", "roteiro"]',
     "conteudo.diferencial": "sem comprar nada", "voz.tom": "amiga no balcão", "producao.gravacao": "celular na frontal",
-    "marca.cor_destaque": "#FFC247", "regras.escrita": '["sem travessão"]', "conteudo.proibidos": '["política"]'}
+    "marca.cor_fundo": "#0F2A43", "marca.cor_texto": "#FFFFFF", "marca.cor_destaque": "#FF6B4A", "marca.cor_texto_destaque": "#0F2A43", "regras.escrita": '["sem travessão"]', "conteudo.proibidos": '["política"]'}
 
 
 class Base(unittest.TestCase):
@@ -63,6 +63,24 @@ class Onboarding(Base):
         self.roda(PERFIL, "iniciar", "--pasta", ".")
         for campo, valor in (("marca.cor_destaque", "amarelo"), ("objetivo.principal", "fama"), ("campo.inexistente", "x")):
             self.assertNotEqual(self.roda(PERFIL, "gravar", campo, valor)[0], 0, campo)
+
+    def test_edicao_exige_as_quatro_cores(self):
+        cores = [k for k in RESPOSTAS if k.startswith("marca.cor_")]
+        self.assertEqual(len(cores), 4)
+        self.preencher(pular=cores)
+        self.roda(PERFIL, "confirmar")
+        c, s = self.roda(PERFIL, "checar", "--skill", "edicao")
+        self.assertEqual(c, 1)
+        for k in cores:
+            self.assertIn(f"falta  {k}", s)
+
+    def test_recusa_cores_sem_contraste(self):
+        self.preencher()
+        self.roda(PERFIL, "confirmar")
+        self.roda(PERFIL, "gravar", "marca.cor_texto", "#20405F")
+        c, s = self.roda(PERFIL, "checar", "--skill", "edicao")
+        self.assertEqual(c, 1)
+        self.assertIn("contraste", s)
 
     def test_iniciar_nao_apaga_perfil(self):
         self.preencher()

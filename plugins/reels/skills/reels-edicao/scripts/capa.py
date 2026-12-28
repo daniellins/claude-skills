@@ -66,9 +66,9 @@ def main():
         print("saida/capa-candidatos.jpg")
         return
     frase = (pc.roteiro.get("capa") or {}).get("frase") or sys.exit("roteiro.json sem capa.frase")
-    cor = lambda k, p: tuple(int(pc.cfg(k, p)[i:i + 2], 16) for i in (1, 3, 5))
-    fundo, texto = cor("marca.cor_fundo", "#14141A"), cor("marca.cor_texto", "#FFFFFF")
-    dest, sobre = cor("marca.cor_destaque", "#FFC247"), cor("marca.cor_texto_destaque", "#14141A")
+    cor = lambda k: tuple(int(pc.cor(k)[i:i + 2], 16) for i in (1, 3, 5))
+    fundo, texto = cor("fundo"), cor("texto")
+    dest, sobre = cor("destaque"), cor("texto_destaque")
     im = quadro(video, a.em).resize((W, H), Image.LANCZOS)
     r = rosto(im)
     capa = im

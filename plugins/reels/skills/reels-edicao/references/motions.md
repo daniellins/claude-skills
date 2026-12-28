@@ -23,7 +23,7 @@ Em `dados`, qualquer campo `em` (ou que termine em `Em`) aceita a **palavra fala
 | `citacao` | `texto`, `autor`, `fonte` |
 | `texto` | `sobretitulo`, `titulo: []`, `tituloEm`, `pecas`, `falha` |
 | `visual` | `titulo: []`, `tituloEm`, `visual` |
-| `objeto` | `titulo: []`, `linhaEm: []`, `ouro: [índice da linha]`, `objeto` (PNG recortado), `objetoEm` |
+| `objeto` | `titulo: []`, `linhaEm: []`, `realce: [índice da linha]`, `objeto` (PNG recortado), `objetoEm` |
 | `fluxo` | `titulo`, `nos` (`{texto, em}`) |
 | `blocos` | 2.5D isométrico: `titulo: []`, `blocos` (`{texto, em, altura}`, até 4), `destaque` |
 
@@ -68,8 +68,9 @@ node <skill>/scripts/validar_cena.mjs <peca>/cenas
 ```
 
 - **Tudo é função do quadro:** nada de `Math.random`, `Date`, `setTimeout`, transição ou animação de CSS. Sorteio só com `random(semente)`.
+- **Cor só do `tema`:** `escuro` (fundo), `claro` (texto), `destaque`, `sobre` (texto em cima do destaque), `apoio` e `painel`. Nada de cor de marca escrita à mão. Preto e branco fixos só para luz, vidro e sombra de objeto. Teste com fundo claro se a marca for clara.
 - Funcione nos dois tamanhos: `useVideoConfig().height` é 1920 em C e 960 em B.
-- Fora da área útil fica só fundo: y de 250 a 1340 em C, de 50 a 850 em B.
+- Fora da área útil fica só fundo: y de 250 a 1340 em C, de 140 a 860 em B. O aplicativo cobre o topo. Num zoom, prenda a borda do objeto abaixo do título, como em `lente.tsx`.
 - Imagem com `<Img src={staticFile(...)}>`: passe o caminho do arquivo da peça em `dados`, que ele chega pronto para o `staticFile`.
 
 Também vale HTML (`"html": "cenas/nome.html"`), a partir de `assets/cenas.html`, com `iniciar(tipo, dados, marca, alto)` e `render(t, dur)`.

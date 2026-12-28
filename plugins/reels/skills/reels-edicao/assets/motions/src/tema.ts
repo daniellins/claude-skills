@@ -9,12 +9,12 @@ loadFont({family: 'Fraunces', url: staticFile('fonts/Fraunces.ttf'), weight: '10
 export type Marca = {fundo?: string; texto?: string; destaque?: string; sobre?: string; fonte?: string};
 
 export const tema = {
-  escuro: '#14141A',      // fundo
+  escuro: '#10131A',      // fundo
   claro: '#FFFFFF',       // texto
-  ouro: '#FFC247',        // destaque
-  sobre: '#14141A',       // texto em cima do destaque
-  terracota: '#D2674A',   // apoio: derivado do destaque
-  painel: '#1D1D24',      // cartões: derivado do fundo
+  destaque: '#2F6FED',    // destaque
+  sobre: '#FFFFFF',       // texto em cima do destaque
+  apoio: '#2450A4',       // derivado do destaque
+  painel: '#1E2128',      // cartões: derivado do fundo
   fonteTexto: 'Inter, Helvetica, Arial, sans-serif',
   fonteTitulo: 'Fraunces, Georgia, serif',
   largura: 1080,
@@ -34,10 +34,10 @@ export const aplicarMarca = (m?: Marca) => {
   if (!m) return;
   if (m.fundo) tema.escuro = m.fundo;
   if (m.texto) tema.claro = m.texto;
-  if (m.destaque) tema.ouro = m.destaque;
+  if (m.destaque) tema.destaque = m.destaque;
   if (m.sobre) tema.sobre = m.sobre;
   tema.painel = mistura(tema.escuro, tema.claro, 0.06);
-  tema.terracota = mistura(tema.ouro, tema.escuro, 0.35);
+  tema.apoio = mistura(tema.destaque, tema.escuro, 0.35);
   if (m.fonte && fonteCarregada !== m.fonte) {
     fonteCarregada = m.fonte;
     loadFont({family: 'Marca', url: staticFile(m.fonte), weight: '100 900'});
@@ -53,9 +53,20 @@ export const alturaDe = (t?: string) => TAMANHOS[(t as Tamanho) in TAMANHOS ? (t
 // Modo verde (sobreposição no CapCut, que ignora transparência de vídeo): pixel semitransparente se mistura ao verde e
 // vira um fantasma esverdeado. Por isso, no verde, nada tem sombra e a opacidade é 0 ou 1. Entradas e saídas são por movimento.
 export const ehVerde = (fundo?: string) => !!fundo && fundo.toLowerCase() === '#00ff00';
-export const sombra = (fundo: string | undefined, valor: string) => (ehVerde(fundo) ? 'none' : valor);
+// marca clara tem texto escuro: a sombra que o separa da imagem precisa ser clara
+export const sombra = (fundo: string | undefined, valor: string) => (ehVerde(fundo) ? 'none' : clara(tema.escuro) ? valor.replace(/rgba\(0,0,0,/g, 'rgba(255,255,255,') : valor);
 export const alfa = (fundo: string | undefined, v: number) => (ehVerde(fundo) ? (v >= 0.5 ? 1 : 0) : v);
 
 /** "Texto com [destaque]" -> pedaços com e sem a cor de destaque */
 export const pedacos = (s: string) => s.split(/(\[[^\]]+\])/).filter(Boolean).map((p) => (p.startsWith('[') ? {t: p.slice(1, -1), d: true} : {t: p, d: false}));
 export const semMarca = (s: string) => s.replace(/[[\]]/g, '');
+
+/** matiz (0 a 360) da cor de destaque, para efeitos que giram a cor */
+export const matiz = (h: string) => {
+  const [r, g, b] = canais(h).map((v) => v / 255), max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+  if (!d) return 0;
+  return (60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4)) % 360;
+};
+
+/** a cor é clara? Fundo claro pede menos sombra e nenhuma vinheta */
+export const clara = (h: string) => { const [r, g, b] = canais(h); return 0.299 * r + 0.587 * g + 0.114 * b > 140; };

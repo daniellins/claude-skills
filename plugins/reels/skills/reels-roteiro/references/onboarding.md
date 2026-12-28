@@ -14,7 +14,7 @@ O perfil (`reels-perfil.json`) fica na pasta de trabalho da pessoa, não na skil
 | 1. Objetivo | o que quer com o perfil, meta de 90 dias, o que pode vender, números atuais | define modelo, CTA e métrica |
 | 2. Público e conteúdo | uma pessoa real do público, nível, dores nas palavras dela, nicho, pilares, diferencial, assuntos proibidos | define pauta e gancho |
 | 3. Você | por que ouvir você, tom, expressões, o que nunca diria, 3 amostras da sua fala | define a voz |
-| 4. Formato e produção | duração, quantos por semana, como grava, fecho; cores, trilha e imagens, se for editar também | define o que é viável |
+| 4. Formato e produção | duração, quantos por semana, como grava, fecho; as quatro cores da marca (sem padrão: ela escolhe), trilha e imagens, se for editar também | define o que é viável |
 
 5. **Grave cada resposta** com `perfil.py gravar campo "valor"`. Listas vão em JSON: `'["a", "b", "c"]'`.
 6. **Mostre o perfil inteiro** (`perfil.py mostrar`), inclusive os valores padrão que ela não escolheu, e peça a confirmação.
@@ -35,5 +35,5 @@ O perfil (`reels-perfil.json`) fica na pasta de trabalho da pessoa, não na skil
 
 - Perfil de empresa: confirme quem aprova, a marca oficial e o que não pode ser citado.
 - Quem fala por um empregador: pergunte o que é público e o que não pode aparecer. Registre em `conteudo.proibidos`.
-- Chave de API, senha ou documento pessoal nunca vai para o perfil. Chaves ficam em variável de ambiente.
+- Chave de API, senha ou documento pessoal nunca vai para o perfil. Chaves são digitadas pela pessoa no terminal dela (`chaves.py`, na reels-edicao).
 - Perfil é vivo: para mudar um item, grave só ele. `confirmar` de novo se mudar objetivo, público ou voz.

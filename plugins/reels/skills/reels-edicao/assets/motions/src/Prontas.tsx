@@ -62,12 +62,12 @@ const Item: React.FC<{x: Texto; i: number; em: number; marca: 'numero' | 'ponto'
   const nome = icone(x), tam = height >= 1500 ? 62 : 52;
   return (
     <div style={{display: 'flex', alignItems: 'center', justifyContent: centro ? 'center' : 'flex-start', gap: 28, borderRadius: 30, padding: height >= 1500 ? '30px 38px' : '20px 32px',
-      background: tema.painel, border: `3px solid ${rgba(tema.ouro, 0.14 + 0.62 * k)}`, opacity: chega * (0.62 + 0.38 * k), translate: `0px ${(1 - chega) * MOV.deslize}px`,
+      background: tema.painel, border: `3px solid ${rgba(tema.destaque, 0.14 + 0.62 * k)}`, opacity: chega * (0.62 + 0.38 * k), translate: `0px ${(1 - chega) * MOV.deslize}px`,
       scale: String(1 + 0.035 * Math.sin(Math.PI * k)), boxShadow: `0 ${18 * k}px ${44 * k}px rgba(0,0,0,0.4)`}}>
-      {nome ? <span style={{display: 'inline-flex', width: 70, justifyContent: 'center'}}><Icone nome={nome} em={em} tamanho={62} cor={tema.ouro} /></span>
+      {nome ? <span style={{display: 'inline-flex', width: 70, justifyContent: 'center'}}><Icone nome={nome} em={em} tamanho={62} cor={tema.destaque} /></span>
         : marca === 'numero' ? <span style={{flex: 'none', width: 74, height: 74, borderRadius: 37, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: rgba(tema.ouro, 0.25 + 0.75 * k), color: tema.sobre, fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: 44}}>{i + 1}</span>
-        : marca === 'ponto' ? <span style={{flex: 'none', width: 26, height: 26, borderRadius: 13, background: tema.ouro, scale: String(0.6 + 0.4 * k)}} /> : null}
+            background: rgba(tema.destaque, 0.25 + 0.75 * k), color: tema.sobre, fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: 44}}>{i + 1}</span>
+        : marca === 'ponto' ? <span style={{flex: 'none', width: 26, height: 26, borderRadius: 13, background: tema.destaque, scale: String(0.6 + 0.4 * k)}} /> : null}
       <span style={{fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: tam, lineHeight: 1.1, color: tema.claro, opacity: kt, translate: `${(1 - kt) * 36}px 0px`}}><Rico>{txt(x)}</Rico></span>
     </div>
   );
@@ -94,8 +94,8 @@ const Seta: React.FC<{em: number}> = ({em}) => {
   const p = interpolate(frame, [(em - 0.35) * fps, (em - 0.02) * fps], [0, 1], {...CL, easing: MOV.move});
   return (
     <svg width={50} height={alto} viewBox={`0 0 50 ${alto}`} style={{alignSelf: 'center', overflow: 'visible'}}>
-      <line x1={25} y1={4} x2={25} y2={alto - 8} stroke={tema.ouro} strokeWidth={7} strokeLinecap="round" strokeDasharray={alto} strokeDashoffset={alto * (1 - p)} />
-      <path d={`M11 ${alto - 20} L25 ${alto - 5} L39 ${alto - 20}`} fill="none" stroke={tema.ouro} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" opacity={p > 0.9 ? 1 : 0} />
+      <line x1={25} y1={4} x2={25} y2={alto - 8} stroke={tema.destaque} strokeWidth={7} strokeLinecap="round" strokeDasharray={alto} strokeDashoffset={alto * (1 - p)} />
+      <path d={`M11 ${alto - 20} L25 ${alto - 5} L39 ${alto - 20}`} fill="none" stroke={tema.destaque} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" opacity={p > 0.9 ? 1 : 0} />
     </svg>
   );
 };
@@ -121,8 +121,8 @@ export const NumeroCena: React.FC<{sobretitulo?: string; valor: number; prefixo?
     const tam = Math.min(height >= 1500 ? 330 : 270, 930 / (f(valor).length * 0.6));
     return (
       <Palco sobretitulo={sobretitulo} fonte={fonte} fonteEm={em + 0.9}>
-        <div style={{...e, textAlign: 'center', fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: tam, lineHeight: 1, whiteSpace: 'nowrap', color: tema.ouro,
-          fontVariantNumeric: 'tabular-nums', textShadow: `0 10px 60px ${rgba(tema.ouro, 0.35)}`}}>{f(valor * t)}</div>
+        <div style={{...e, textAlign: 'center', fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: tam, lineHeight: 1, whiteSpace: 'nowrap', color: tema.destaque,
+          fontVariantNumeric: 'tabular-nums', textShadow: `0 10px 60px ${rgba(tema.destaque, 0.35)}`}}>{f(valor * t)}</div>
         {rotulo && <Titulo linhas={[txt(rotulo)]} em={tr} grande={height >= 1500} fator={0.72} />}
         <Som em={em} />
       </Palco>
@@ -134,10 +134,10 @@ const Coluna: React.FC<{l: Lado; em: number; lado: number; bom: boolean}> = ({l,
   const {height} = useVideoConfig();
   const chega = useProgresso(0.1 + (lado > 0 ? MOV.cascata : 0)), k = useProgresso(em, MOV.principal), grande = height >= 1500;
   return (
-    <div style={{flex: 1, borderRadius: 34, padding: grande ? '44px 34px' : '32px 28px', background: tema.painel, border: `4px solid ${bom ? rgba(tema.ouro, 0.25 + 0.75 * k) : rgba(tema.claro, 0.12 + 0.2 * k)}`,
-      opacity: chega * (0.35 + 0.65 * k), translate: `${(1 - k) * 34 * lado}px 0px`, boxShadow: bom ? `0 0 ${70 * k}px ${rgba(tema.ouro, 0.22)}` : 'none'}}>
-      {l.icone && <div style={{marginBottom: 18}}><Icone nome={l.icone} em={em} tamanho={76} cor={bom ? tema.ouro : tema.claro} /></div>}
-      <div style={{fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: grande ? 62 : 54, lineHeight: 1.05, color: bom ? tema.ouro : tema.claro}}><Rico cor={tema.ouro}>{l.titulo}</Rico></div>
+    <div style={{flex: 1, borderRadius: 34, padding: grande ? '44px 34px' : '32px 28px', background: tema.painel, border: `4px solid ${bom ? rgba(tema.destaque, 0.25 + 0.75 * k) : rgba(tema.claro, 0.12 + 0.2 * k)}`,
+      opacity: chega * (0.35 + 0.65 * k), translate: `${(1 - k) * 34 * lado}px 0px`, boxShadow: bom ? `0 0 ${70 * k}px ${rgba(tema.destaque, 0.22)}` : 'none'}}>
+      {l.icone && <div style={{marginBottom: 18}}><Icone nome={l.icone} em={em} tamanho={76} cor={bom ? tema.destaque : tema.claro} /></div>}
+      <div style={{fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: grande ? 62 : 54, lineHeight: 1.05, color: bom ? tema.destaque : tema.claro}}><Rico cor={tema.destaque}>{l.titulo}</Rico></div>
       {(l.itens ?? []).map((x, i) => <Linha key={i} x={x} em={quando(x, em + 0.2 + i * 0.12)} />)}
     </div>
   );
@@ -163,10 +163,10 @@ export const CitacaoCena: React.FC<{texto: string; autor?: string; fonte?: strin
   return (
     <Palco>
       <div style={{...e, position: 'relative', background: tema.claro, color: tema.escuro, borderRadius: 30, padding: '74px 58px 48px', margin: '40px 20px 0', boxShadow: `0 ${30 * t}px ${70 * t}px rgba(0,0,0,0.5)`}}>
-        <div style={{position: 'absolute', top: -50, left: 44, fontFamily: tema.fonteTitulo, fontSize: 190, lineHeight: 1, color: tema.ouro, opacity: a, translate: `0px ${(1 - a) * 20}px`}}>“</div>
-        <div style={{fontFamily: tema.fonteTitulo, fontStyle: 'italic', fontWeight: 600, fontSize: height >= 1500 ? 72 : 60, lineHeight: 1.18}}><Rico cor={tema.terracota}>{texto}</Rico></div>
-        <div style={{opacity: a, display: 'flex', alignItems: 'center', gap: 14, marginTop: 28, fontFamily: 'Inter', fontWeight: 700, fontSize: 34, color: tema.terracota}}>
-          <span style={{width: 44 * a, height: 4, background: tema.terracota}} />{[autor, fonte].filter(Boolean).join(' · ')}</div>
+        <div style={{position: 'absolute', top: -50, left: 44, fontFamily: tema.fonteTitulo, fontSize: 190, lineHeight: 1, color: tema.destaque, opacity: a, translate: `0px ${(1 - a) * 20}px`}}>“</div>
+        <div style={{fontFamily: tema.fonteTitulo, fontStyle: 'italic', fontWeight: 600, fontSize: height >= 1500 ? 72 : 60, lineHeight: 1.18}}><Rico cor={tema.apoio}>{texto}</Rico></div>
+        <div style={{opacity: a, display: 'flex', alignItems: 'center', gap: 14, marginTop: 28, fontFamily: 'Inter', fontWeight: 700, fontSize: 34, color: tema.apoio}}>
+          <span style={{width: 44 * a, height: 4, background: tema.apoio}} />{[autor, fonte].filter(Boolean).join(' · ')}</div>
       </div>
       <Som em={em} />
     </Palco>
@@ -185,7 +185,7 @@ export const Cartao: React.FC<{arroba: string; nome?: string; promessa?: string;
       <FundoVivo brilho={0.26} />
       <Camera>
         <div style={{...e, position: 'absolute', left: 80, width: 920, top: meio - 190, height: 380, borderRadius: 48, background: '#FFFFFF', boxShadow: '0 40px 100px rgba(0,0,0,0.5)'}}>
-          <div style={{position: 'absolute', left: 46, top: 72, width: 236, height: 236, borderRadius: 118, border: `9px solid ${tema.ouro}`, overflow: 'hidden', boxSizing: 'border-box', background: tema.escuro,
+          <div style={{position: 'absolute', left: 46, top: 72, width: 236, height: 236, borderRadius: 118, border: `9px solid ${tema.destaque}`, overflow: 'hidden', boxSizing: 'border-box', background: tema.escuro,
             color: tema.claro, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: 130}}>
             {avatar ? <Img src={staticFile(avatar)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : (nome || arroba.replace('@', ''))[0].toUpperCase()}
           </div>

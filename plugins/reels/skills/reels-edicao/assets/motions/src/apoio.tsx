@@ -5,11 +5,11 @@ import {HtmlInCanvasMotionBlur} from '@remotion/motion-blur';
 import {pedacos, tema} from './tema';
 
 export const Rico: React.FC<{children: string; cor?: string}> = ({children, cor}) => (
-  <>{pedacos(children).map((p, i) => <span key={i} style={p.d ? {color: cor ?? tema.ouro} : undefined}>{p.t}</span>)}</>
+  <>{pedacos(children).map((p, i) => <span key={i} style={p.d ? {color: cor ?? tema.destaque} : undefined}>{p.t}</span>)}</>
 );
 
-/** Área útil da cena, livre da legenda (y 1450 na tela cheia, y 960 na divisa) e dos botões do aplicativo. */
-export const areaDe = (height: number) => (height >= 1500 ? {topo: 250, alto: 1090} : {topo: 50, alto: 800});
+/** Área útil da cena, livre da legenda (y 1450 na tela cheia, y 960 na divisa) dos botões e da barra de cima do aplicativo. */
+export const areaDe = (height: number) => (height >= 1500 ? {topo: 250, alto: 1090} : {topo: 140, alto: 720});
 
 /** Reduz o conteúdo até caber na área. A medida ignora transformações: é igual em todos os quadros. */
 export const Cabe: React.FC<{alto: number; largura?: number; children: React.ReactNode}> = ({alto, largura = 952, children}) => {

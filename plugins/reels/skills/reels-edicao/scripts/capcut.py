@@ -82,7 +82,7 @@ def main():
     for s, arq in zip(sobre, croma):
         ops.append(("video", dict(video_url=str(arq), start=0, end=(s["q1"] - s["q0"]) / FPS, target_start=s["q0"] / FPS, volume=0, track_name="motions", relative_index=2)))
     chaves = {norm(x) for y in plano.get("palavras_destaque", []) for x in y.split()}
-    cor, dest = pc.cfg("marca.cor_texto", "#FFFFFF"), pc.cfg("marca.cor_destaque", "#FFC247")
+    cor, dest = pc.cor("texto"), pc.cor("destaque")
     pags, est = montar.paginas(pal, ps)
     corte = next((p["q0"] / FPS for p in ps if p["bloco"] == "(fecho)"), fim)
     for i, pg in enumerate(pags):

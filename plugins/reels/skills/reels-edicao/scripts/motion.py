@@ -53,8 +53,8 @@ def achar_navegador():
 
 
 def marca(pc):
-    return dict(fundo=pc.cfg("marca.cor_fundo", "#14141A"), texto=pc.cfg("marca.cor_texto", "#FFFFFF"), destaque=pc.cfg("marca.cor_destaque", "#FFC247"),
-                sobre=pc.cfg("marca.cor_texto_destaque", "#14141A"), fonte="marca/" + fonte_marca(pc)[0].name)
+    return dict(fundo=pc.cor("fundo"), texto=pc.cor("texto"), destaque=pc.cor("destaque"),
+                sobre=pc.cor("texto_destaque"), fonte="marca/" + fonte_marca(pc)[0].name)
 
 
 def ident(fonte):

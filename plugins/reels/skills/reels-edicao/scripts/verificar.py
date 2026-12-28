@@ -88,6 +88,10 @@ def main():
     ok(not parados, "rosto parado", "nenhum" if not parados else "a partir de " + ", ".join(f"{t:.2f} s" for t in parados[:8]), False)
     escuros = [k for k in range(len(q)) if q[k].mean() < 4]
     ok(not escuros, "quadros pretos", "nenhum" if not escuros else f"{len(escuros)}, o primeiro em {escuros[0] / FPS:.2f} s")
+    # texto ou desenho encostado no topo fica embaixo da barra do aplicativo (110 px = 14 das 240 linhas medidas)
+    topo = [p for p in pl["planos"] if p["estado"] != "A" and p.get("animado")
+            and ((np.abs(np.diff(q[p["q0"]:p["q1"], :14], axis=2)) > 30).sum(axis=(1, 2)) >= 12).sum() >= 6]
+    ok(not topo, "margem do topo", "livre nas cenas" if not topo else "há algo colado na borda de cima nas cenas de " + ", ".join(f"{p['q0'] / FPS:.1f} s" for p in topo) + ": olhe e desça", False)
     longos = [p for p in pl["planos"] if (p["q1"] - p["q0"]) / FPS > 7]
     ok(not longos, "ritmo", f"{len(pl['planos'])} planos" + ("" if not longos else "; mais de 7 s sem troca em " + ", ".join(f"{p['q0'] / FPS:.0f} s" for p in longos)), False)
 

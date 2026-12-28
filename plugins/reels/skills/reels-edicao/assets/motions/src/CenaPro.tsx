@@ -42,10 +42,10 @@ const Pilula: React.FC<Extract<PecaPro, {tipo: 'pilula'}>> = ({texto, em, destaq
   const t = useProgresso(em);
   return (
     <div style={{...e, alignSelf: 'center', display: 'flex', alignItems: 'center', gap: 18,
-      background: destaque ? tema.ouro : rgba(tema.painel, 0.92), color: destaque ? tema.sobre : tema.claro,
-      border: `2px solid ${destaque ? tema.ouro : rgba(tema.ouro, 0.55)}`, borderRadius: 999, padding: '18px 40px 18px 28px',
+      background: destaque ? tema.destaque : rgba(tema.painel, 0.92), color: destaque ? tema.sobre : tema.claro,
+      border: `2px solid ${destaque ? tema.destaque : rgba(tema.destaque, 0.55)}`, borderRadius: 999, padding: '18px 40px 18px 28px',
       boxShadow: `0 ${18 * t}px ${40 * t}px rgba(0,0,0,0.45)`, fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: 50}}>
-      <Icone nome={icone} em={em} tamanho={46} cor={destaque ? tema.sobre : tema.ouro} />
+      <Icone nome={icone} em={em} tamanho={46} cor={destaque ? tema.sobre : tema.destaque} />
       {texto}
     </div>
   );
@@ -59,8 +59,8 @@ export const Numero: React.FC<Extract<PecaPro, {tipo: 'numero'}>> = ({texto, rot
   const mostra = isNaN(n) ? texto : texto.replace(/[\d.,]+/, String(Math.round(n * t)));
   return (
     <div style={{textAlign: 'center'}}>
-      <div style={{...e, fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: 190, lineHeight: 1, color: tema.ouro,
-        textShadow: `0 10px 50px ${rgba(tema.ouro, 0.35)}`}}>{mostra}</div>
+      <div style={{...e, fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: 190, lineHeight: 1, color: tema.destaque,
+        textShadow: `0 10px 50px ${rgba(tema.destaque, 0.35)}`}}>{mostra}</div>
       {rotulo && <div style={{...er, fontFamily: tema.fonteTexto, fontWeight: 600, fontSize: 44, color: tema.claro, marginTop: 12}}>{rotulo}</div>}
     </div>
   );
@@ -74,12 +74,12 @@ const Citacao: React.FC<Extract<PecaPro, {tipo: 'citacao'}>> = ({texto, autor, e
   return (
     <div style={{...e, position: 'relative', background: tema.claro, color: tema.escuro, borderRadius: 28,
       padding: '64px 54px 44px', margin: '0 30px', boxShadow: `0 ${30 * t}px ${70 * t}px rgba(0,0,0,0.5)`}}>
-      <div style={{position: 'absolute', top: -46, left: 40, fontFamily: tema.fonteTitulo, fontSize: 170, lineHeight: 1, color: tema.ouro,
+      <div style={{position: 'absolute', top: -46, left: 40, fontFamily: tema.fonteTitulo, fontSize: 170, lineHeight: 1, color: tema.destaque,
         opacity: a, translate: `0px ${(1 - a) * 20}px`}}>“</div>
       <div style={{fontFamily: tema.fonteTitulo, fontStyle: 'italic', fontWeight: 600, fontSize: 62, lineHeight: 1.18}}>{texto}</div>
-      {autor && <div style={{...ea, fontFamily: tema.fonteTexto, fontWeight: 700, fontSize: 34, marginTop: 24, color: tema.terracota,
+      {autor && <div style={{...ea, fontFamily: tema.fonteTexto, fontWeight: 700, fontSize: 34, marginTop: 24, color: tema.apoio,
         display: 'flex', alignItems: 'center', gap: 12}}>
-        <span style={{width: 40 * a, height: 3, background: tema.terracota, display: 'inline-block'}} />{autor}</div>}
+        <span style={{width: 40 * a, height: 3, background: tema.apoio, display: 'inline-block'}} />{autor}</div>}
     </div>
   );
 };
@@ -95,8 +95,8 @@ const Versus: React.FC<Extract<PecaPro, {tipo: 'versus'}>> = ({a, b, em}) => {
   return (
     <div style={{display: 'flex', alignItems: 'center', gap: 22, margin: '0 40px'}}>
       <div style={cartao(ta, -1, rgba(tema.claro, 0.6))}>{a}</div>
-      <div style={{fontFamily: tema.fonteTitulo, fontStyle: 'italic', fontSize: 70, color: tema.ouro, opacity: tx, scale: String(0.7 + 0.3 * tx)}}>×</div>
-      <div style={cartao(tb, 1, tema.ouro)}>{b}</div>
+      <div style={{fontFamily: tema.fonteTitulo, fontStyle: 'italic', fontSize: 70, color: tema.destaque, opacity: tx, scale: String(0.7 + 0.3 * tx)}}>×</div>
+      <div style={cartao(tb, 1, tema.destaque)}>{b}</div>
     </div>
   );
 };
@@ -152,7 +152,7 @@ export const Titulo: React.FC<{linhas: string[]; em: number; grande: boolean; fa
             {palavras.map((p, j) => {
               const abre = p.includes('['), d = dentro || abre;
               dentro = d && !p.includes(']');
-              return <Palavra key={j} p={semMarca(p)} em={em + (k + j) * MOV.cascata} tamanho={tamanho} cor={ultima || d ? tema.ouro : tema.claro}
+              return <Palavra key={j} p={semMarca(p)} em={em + (k + j) * MOV.cascata} tamanho={tamanho} cor={ultima || d ? tema.destaque : tema.claro}
               desloca={falha && falha.k === k + j ? tremor * f * 10 : 0} />;
             })}
           </div>
@@ -160,10 +160,10 @@ export const Titulo: React.FC<{linhas: string[]; em: number; grande: boolean; fa
         const fimLinha = em + (k + palavras.length) * MOV.cascata + MOV.principal;
         k += palavras.length;
         if (!traco) return linha;
-        // apoio: sublinhado feito à mão, desenhado logo depois que a linha em ouro assenta
+        // apoio: sublinhado feito à mão, desenhado logo depois que a linha em realce assenta
         return (
           <div key={i} style={{display: 'inline-block'}}>
-            <Underline color={tema.ouro} strokeWidth={6} iterations={1} padding={{top: 4}}
+            <Underline color={tema.destaque} strokeWidth={6} iterations={1} padding={{top: 4}}
               progress={interpolate(frame, [(fimLinha - 0.15) * fps, (fimLinha - 0.15 + MOV.base) * fps], [0, 1],
                 {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: MOV.move})}>
               {linha}
@@ -191,8 +191,8 @@ export const Sobretitulo: React.FC<{texto: string; em: number}> = ({texto, em}) 
   const t = useProgresso(em);
   return (
     <div style={{...e, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16,
-      fontFamily: tema.fonteTexto, fontWeight: 700, fontSize: 32, letterSpacing: 7, color: tema.ouro}}>
-      <span style={{width: 46 * t, height: 3, background: tema.ouro}} />{texto.toUpperCase()}<span style={{width: 46 * t, height: 3, background: tema.ouro}} />
+      fontFamily: tema.fonteTexto, fontWeight: 700, fontSize: 32, letterSpacing: 7, color: tema.destaque}}>
+      <span style={{width: 46 * t, height: 3, background: tema.destaque}} />{texto.toUpperCase()}<span style={{width: 46 * t, height: 3, background: tema.destaque}} />
     </div>
   );
 };

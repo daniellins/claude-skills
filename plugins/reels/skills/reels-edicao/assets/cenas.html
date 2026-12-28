@@ -10,7 +10,7 @@
   Todo item com "t" (segundos desde o começo do plano) entra nesse instante: montar.py calcula o t pela palavra falada.
 -->
 <style>
-:root { --fundo:#14141A; --texto:#fff; --dest:#FFC247; --sobre:#14141A; }
+:root { --fundo:#10131A; --texto:#fff; --dest:#2F6FED; --sobre:#fff; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html,body { width:1080px; overflow:hidden; background:var(--fundo); }
 body { font-family:"Marca",sans-serif; color:var(--texto); }
@@ -22,7 +22,7 @@ body.alto #palco { height:1920px; }
 #pontos { position:absolute; inset:-60px; opacity:.10; background-image:radial-gradient(var(--texto) 2px,transparent 2.6px); background-size:60px 60px; }
 #camera { position:absolute; inset:0; transform-origin:50% 50%; }
 /* área útil: acima da legenda (y 1010 na divisão, y 1450 em tela cheia) e fora da coluna de botões */
-#area { position:absolute; left:70px; right:70px; top:56px; bottom:120px; display:flex; flex-direction:column;
+#area { position:absolute; left:70px; right:70px; top:140px; bottom:120px; display:flex; flex-direction:column;
   align-items:center; justify-content:center; gap:30px; text-align:center; }
 body.alto #area { top:250px; bottom:580px; right:110px; left:110px; gap:44px; }
 .el { will-change:transform,opacity; }

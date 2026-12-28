@@ -98,12 +98,13 @@ CAMPOS = [
     ("formato.fecho", "opcao:cartao|assinatura|ambos|nenhum", AMBAS, "cartao",
      "Como o vídeo termina: cartão 'seguir', assinatura falada, os dois ou nada?", "muda o texto e a duração", "cartao"),
     # marca
-    ("marca.cor_fundo", "cor", EDI, "#14141A", "Qual a cor de fundo da sua marca (hex)?", "cenas e capa", "#14141A"),
-    ("marca.cor_texto", "cor", EDI, "#FFFFFF", "Qual a cor do texto (hex)?", "precisa contrastar com o fundo", "#FFFFFF"),
+    ("marca.cor_fundo", "cor", EDI, None, "Qual a cor de fundo da sua marca (hex)? Escura ou clara, as duas funcionam.",
+     "é o fundo dos motions, da legenda e da capa", "#0F2A43"),
+    ("marca.cor_texto", "cor", EDI, None, "Qual a cor do texto (hex)?", "precisa contrastar com o fundo", "#FFFFFF"),
     ("marca.cor_destaque", "cor", EDI, None, "Qual a cor de destaque da sua marca (hex)?",
-     "palavras-chave da legenda, selos e capa", "#FFC247"),
-    ("marca.cor_texto_destaque", "cor", EDI, "#14141A", "Qual a cor do texto sobre o destaque (hex)?",
-     "precisa ler bem em cima do destaque", "#14141A"),
+     "palavras-chave, ícones, selos e capa", "#FF6B4A"),
+    ("marca.cor_texto_destaque", "cor", EDI, None, "Qual a cor do texto em cima do destaque (hex)?",
+     "precisa ler bem em cima do destaque; em geral é a de fundo ou a de texto", "#0F2A43"),
     ("marca.fonte", "texto", (), "", "Tem um arquivo de fonte da marca (.ttf ou .otf) com licença para vídeo?",
      "sem isso uso as fontes livres que vêm com a skill", "marca/MinhaFonte.ttf"),
     # produção
@@ -180,6 +181,23 @@ def problema(campo, tipo, v):
     return None
 
 
+def contraste(a, b):
+    """de 1 (iguais) a 21 (preto no branco)"""
+    def luz(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, z = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * z
+    x, y = sorted((luz(a), luz(b)))
+    return (y + 0.05) / (x + 0.05)
+
+
+def cores_ruins(fundo, texto, destaque, sobre):
+    """pares de cores que não se leem na tela do celular"""
+    pares = (("cor_texto", texto, "cor_fundo", fundo, 4.5), ("cor_destaque", destaque, "cor_fundo", fundo, 3), ("cor_texto_destaque", sobre, "cor_destaque", destaque, 3))
+    return [f"marca.{n} sobre marca.{m}: contraste {contraste(a, b):.1f}, o mínimo é {minimo}. Sugira um tom mais claro ou mais escuro"
+            for n, a, m, b, minimo in pares if contraste(a, b) < minimo]
+
+
 def avaliar(perfil, skill):
     """(campos que faltam, problemas nos preenchidos)"""
     faltam, ruins = [], []
@@ -197,6 +215,9 @@ def avaliar(perfil, skill):
     alvo, teto = ler(perfil, "formato.duracao_alvo"), ler(perfil, "formato.duracao_maxima")
     if isinstance(alvo, (int, float)) and isinstance(teto, (int, float)) and alvo > teto:
         ruins.append("formato.duracao_alvo é maior que formato.duracao_maxima")
+    cores = [ler(perfil, f"marca.cor_{n}") for n in ("fundo", "texto", "destaque", "texto_destaque")]
+    if all(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(c)) for c in cores):
+        ruins += cores_ruins(*cores)
     vel = ler(perfil, "formato.velocidade")
     if isinstance(vel, (int, float)) and not isinstance(vel, bool) and not 0.8 <= vel <= 1.5:
         ruins.append("formato.velocidade fora da faixa de 0.8 a 1.5")

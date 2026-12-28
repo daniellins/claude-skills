@@ -16,7 +16,7 @@ export const Lista: React.FC<ListaProps> = ({titulo, itens, tempos, posicaoY = 0
   const entra = (inicio: number) => spring({frame: frame - inicio, fps, config: {damping: 18, stiffness: 140}});
   const pilula = (s: number): React.CSSProperties => ({
     display: 'inline-flex', alignItems: 'center', gap: 16, background: tema.painel, borderRadius: 999,
-    padding: '12px 30px 12px 14px', border: `3px solid ${tema.ouro}`, // contorno sólido: contraste sobre roupa escura
+    padding: '12px 30px 12px 14px', border: `3px solid ${tema.destaque}`, // contorno sólido: contraste sobre roupa escura
     // no verde: sempre opaca, entra e sai deslizando de fora da tela; nos outros modos, fade + deslize curto
     opacity: ehVerde(fundo) ? (s > 0.001 ? 1 : 0) : s * fim,
     transform: `translateX(${ehVerde(fundo) ? ((1 - s) + (1 - fim)) * 1000 * dir : (1 - s) * 80 * dir}px)`,
@@ -26,7 +26,7 @@ export const Lista: React.FC<ListaProps> = ({titulo, itens, tempos, posicaoY = 0
     <AbsoluteFill style={{background: fundo ?? 'transparent'}}>
       <div style={{position: 'absolute', top: posicaoY * height, [lado === 'esquerda' ? 'left' : 'right']: 60,
         display: 'flex', flexDirection: 'column', alignItems: lado === 'esquerda' ? 'flex-start' : 'flex-end', gap: 14}}>
-        <div style={{...pilula(st), padding: '10px 28px', background: tema.ouro}}>
+        <div style={{...pilula(st), padding: '10px 28px', background: tema.destaque}}>
           <span style={{fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: 34, color: tema.sobre, letterSpacing: 0.5}}>{titulo}</span>
         </div>
         {itens.map((it, i) => {
@@ -34,7 +34,7 @@ export const Lista: React.FC<ListaProps> = ({titulo, itens, tempos, posicaoY = 0
           const s = entra(em !== undefined ? Math.round(em * fps) : 10 + i * 20);
           return (
             <div key={i} style={pilula(s)}>
-              <span style={{width: 50, height: 50, borderRadius: 25, background: tema.ouro, color: tema.sobre, display: 'flex',
+              <span style={{width: 50, height: 50, borderRadius: 25, background: tema.destaque, color: tema.sobre, display: 'flex',
                 alignItems: 'center', justifyContent: 'center', fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: 28}}>{i + 1}</span>
               <span style={{fontFamily: tema.fonteTexto, fontWeight: 700, fontSize: 40, color: tema.claro}}>{typeof it === 'object' ? it.texto : it}</span>
             </div>

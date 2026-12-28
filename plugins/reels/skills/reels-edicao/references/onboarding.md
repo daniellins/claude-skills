@@ -6,8 +6,11 @@ O perfil (`reels-perfil.json`) fica na pasta de trabalho da pessoa e é o mesmo 
 2. Combine a pasta de trabalho e rode `python3 <skill>/scripts/perfil.py iniciar --pasta <pasta>` se ainda não houver perfil.
 3. Rode `perfil.py perguntas --skill edicao` e pergunte em rodadas de até 4 itens, com o porquê e um exemplo.
 4. Peça o que existir de marca: cores em hexadecimal, arquivo de fonte, foto de rosto para o cartão final, um vídeo em que ela gosta da edição. Copie para `marca/`.
-   - Só tem o logo ou o perfil? Peça um print, sugira as cores e confirme.
-   - Confira o contraste: texto claro sobre fundo escuro, ou o contrário. O texto sobre o destaque também precisa ler bem.
+   - **As quatro cores são escolha dela e não têm padrão:** fundo, texto, destaque e texto em cima do destaque. Sem elas, a edição não começa. Nunca preencha por conta própria.
+   - Tem logo, manual ou print do perfil? `<py> <skill>/scripts/cores.py extrair logo.png` lista as cores.
+   - Só tem uma cor, ou nenhuma? Pergunte qual cor ela associa ao trabalho dela e rode `<py> <skill>/scripts/cores.py sugerir "#RRGGBB"`: saem três paletas (fundo escuro, claro e colorido).
+   - **Mostre antes de gravar:** `cores.py previa` desenha título, legenda, lista e selo com cada paleta. Ela escolhe olhando, não pelo código.
+   - `perfil.py checar` recusa par de cores sem contraste. Ainda não há `<py>`? Rode a skill `reels-preparar` primeiro.
 5. Pergunte de onde podem vir imagens (`producao.broll`):
 
 | Valor | Significa |

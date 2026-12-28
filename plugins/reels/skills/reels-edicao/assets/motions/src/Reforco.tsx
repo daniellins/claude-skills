@@ -6,7 +6,7 @@ import {MOV} from './movimento';
 // Uma ideia por cena: o título entra na palavra falada e um único objeto (PNG recortado) apoia.
 // Na metade de cima, texto à esquerda e objeto à direita; em tela cheia, texto em cima e objeto no centro.
 export type ReforcoProps = {
-  sobretitulo?: string; titulo: string[]; tituloEm?: number; ouro?: number[];
+  sobretitulo?: string; titulo: string[]; tituloEm?: number; realce?: number[];
   /** quando cada linha entra (segundos); sem isto, as linhas entram em cascata a partir de tituloEm */
   linhaEm?: number[];
   objeto?: string; objetoEm?: number; objetoLargura?: number; fundo?: string;
@@ -14,7 +14,7 @@ export type ReforcoProps = {
 
 const CL = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-export const Reforco: React.FC<ReforcoProps> = ({sobretitulo, titulo, tituloEm = 0.1, linhaEm, ouro = [], objeto, objetoEm = 0.25, objetoLargura, fundo}) => {
+export const Reforco: React.FC<ReforcoProps> = ({sobretitulo, titulo, tituloEm = 0.1, linhaEm, realce = [], objeto, objetoEm = 0.25, objetoLargura, fundo}) => {
   const frame = useCurrentFrame();
   const {fps, height, width} = useVideoConfig();
   const t = frame / fps;
@@ -33,7 +33,7 @@ export const Reforco: React.FC<ReforcoProps> = ({sobretitulo, titulo, tituloEm =
           return (
             <span key={j} style={{display: 'inline-block', overflow: 'hidden', paddingBottom: tam * 0.1, marginRight: j < pal.length - 1 ? tam * 0.24 : 0}}>
               <span style={{display: 'inline-block', fontFamily: tema.fonteTexto, fontWeight: 900, fontSize: tam, lineHeight: 1.04, letterSpacing: '-0.025em',
-                color: ouro.includes(i) ? tema.ouro : tema.claro,
+                color: realce.includes(i) ? tema.destaque : tema.claro,
                 translate: interpolate(frame, [e * fps, (e + MOV.principal) * fps], ['0px 108%', '0px 0%'], {...CL, easing: MOV.entrada})}}>{p}</span>
             </span>
           );
@@ -44,11 +44,11 @@ export const Reforco: React.FC<ReforcoProps> = ({sobretitulo, titulo, tituloEm =
     return out;
   });
   const sob = sobretitulo ? (
-    <div style={{fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: dividida ? 30 : 36, letterSpacing: 6, color: tema.ouro, textTransform: 'uppercase', marginBottom: 18,
+    <div style={{fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: dividida ? 30 : 36, letterSpacing: 6, color: tema.destaque, textTransform: 'uppercase', marginBottom: 18,
       opacity: interpolate(t, [0, 0.3], [0, 1], CL)}}>{sobretitulo}</div>
   ) : null;
   return (
-    <AbsoluteFill style={{background: fundo ?? `radial-gradient(ellipse at 70% 45%, ${mistura(tema.escuro, tema.ouro, 0.18)} 0%, ${tema.escuro} 65%)`}}>
+    <AbsoluteFill style={{background: fundo ?? `radial-gradient(ellipse at 70% 45%, ${mistura(tema.escuro, tema.destaque, 0.18)} 0%, ${tema.escuro} 65%)`}}>
       {/* avanço lento contínuo (cerca de 1,5 %/s): a cena nunca fica parada (QA: nada parado por 12+ quadros) */}
       <AbsoluteFill style={{scale: String(1 + 0.015 * t)}}>
       {dividida ? (

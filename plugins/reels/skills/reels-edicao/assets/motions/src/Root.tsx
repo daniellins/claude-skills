@@ -25,7 +25,7 @@ export const CENAS: Record<string, [Comp, object]> = {
   cartao: [Cartao, {arroba: '@seu_perfil', nome: 'Você', promessa: 'Uma dica por semana'}],
   texto: [CenaPro, {sobretitulo: 'Atenção', titulo: ['O erro que', 'ninguém vê'], pecas: [{tipo: 'pilula', texto: 'Lente suja', icone: 'Camera', em: 0.8}, {tipo: 'pilula', texto: 'Luz atrás', icone: 'Sun', destaque: true, em: 1.4}]}],
   visual: [CenaVisual, {titulo: ['Limpe', 'a lente'], visual: {tipo: 'icone3d', icone: 'Camera', em: 0.2}}],
-  objeto: [Reforco, {titulo: ['Um objeto', 'e a ideia'], ouro: [1]}],
+  objeto: [Reforco, {titulo: ['Um objeto', 'e a ideia'], realce: [1]}],
   fluxo: [Diagrama, {titulo: 'O caminho', nos: ['Gravar', 'Cortar', 'Publicar']}],
   blocos: [Blocos, {titulo: ['Como se monta'], blocos: [{texto: 'Ideia'}, {texto: 'Roteiro'}, {texto: 'Vídeo'}], destaque: 2}],
 };

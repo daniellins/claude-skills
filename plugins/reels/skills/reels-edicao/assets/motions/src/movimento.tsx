@@ -7,7 +7,7 @@ import {noise2D} from '@remotion/noise';
 import {noise} from '@remotion/effects/noise';
 import {vignette} from '@remotion/effects/vignette';
 import {lightLeak} from '@remotion/effects/light-leak';
-import {tema, rgba} from './tema';
+import {tema, rgba, matiz, clara} from './tema';
 
 export const MOV = {
   entrada: Easing.bezier(0.16, 1, 0.3, 1),   // chega com energia e assenta (ease-out)
@@ -52,9 +52,9 @@ export const FundoVivo: React.FC<{fundo?: string; brilho?: number}> = ({fundo, b
   return (
     <AbsoluteFill>
       <Solid width={width} height={height} color={fundo ?? tema.escuro}
-        effects={[noise({amount: 0.06, seed: Math.floor(frame / 2) % 12}), vignette({amount: 0.5, radius: 0.6, feather: 0.45})]} />
-      <AbsoluteFill style={{background: `radial-gradient(60% 45% at ${x}% ${y}%, ${rgba(tema.ouro, brilho)} 0%, ${rgba(tema.ouro, 0)} 70%)`}} />
-      <AbsoluteFill style={{background: `radial-gradient(70% 50% at ${100 - x}% ${85 - y / 3}%, ${rgba(tema.terracota, brilho * 0.5)} 0%, ${rgba(tema.terracota, 0)} 70%)`}} />
+        effects={[noise({amount: 0.06, seed: Math.floor(frame / 2) % 12}), vignette({amount: clara(fundo ?? tema.escuro) ? 0 : 0.5, radius: 0.6, feather: 0.45})]} />
+      <AbsoluteFill style={{background: `radial-gradient(60% 45% at ${x}% ${y}%, ${rgba(tema.destaque, brilho)} 0%, ${rgba(tema.destaque, 0)} 70%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(70% 50% at ${100 - x}% ${85 - y / 3}%, ${rgba(tema.apoio, brilho * 0.5)} 0%, ${rgba(tema.apoio, 0)} 70%)`}} />
     </AbsoluteFill>
   );
 };
@@ -66,8 +66,8 @@ export const Camera: React.FC<{children: React.ReactNode; zoom?: number}> = ({ch
   return <AbsoluteFill style={{scale: interpolate(frame, [0, durationInFrames], [1, 1 + zoom], {output: 'perceptual-scale'})}}>{children}</AbsoluteFill>;
 };
 
-/** O "uau" da peça: light leak quente (@remotion/effects) na entrada da cena, em modo tela e com força baixa. */
-// hueShift 340: puxa o amarelo padrão para o laranja da marca (amarelo baixo sobre escuro vira oliva)
+/** O "uau" da peça: light leak (@remotion/effects) na entrada da cena, em modo tela e com força baixa. */
+// o efeito nasce amarelo (matiz 50): hueShift leva até a cor de destaque da marca
 export const Luz: React.FC<{dur?: number; forca?: number; seed?: number}> = ({dur = 1.2, forca = 0.35, seed = 3}) => {
   const {fps} = useVideoConfig();
   return (
@@ -82,7 +82,7 @@ const LuzQuadro: React.FC<{dur: number; forca: number; seed: number}> = ({dur, f
   const {fps, width, height} = useVideoConfig();
   return (
     <Solid width={width} height={height} color="#000000" style={{position: 'absolute', inset: 0, mixBlendMode: 'screen', opacity: forca}}
-      effects={[lightLeak({seed, hueShift: 340, progress: interpolate(frame, [0, dur * fps], [0, 1], CLAMP)})]} />
+      effects={[lightLeak({seed, hueShift: (matiz(tema.destaque) + 310) % 360, progress: interpolate(frame, [0, dur * fps], [0, 1], CLAMP)})]} />
   );
 };
 

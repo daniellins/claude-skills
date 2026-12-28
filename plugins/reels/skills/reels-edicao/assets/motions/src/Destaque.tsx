@@ -18,7 +18,7 @@ export const Destaque: React.FC<DestaqueProps> = ({texto, rotulo, posicaoY, fund
         transform: `scale(${(0.6 + 0.4 * s) * (ehVerde(fundo) ? saida : 1)})`}}>
         {rotulo && <div style={{fontFamily: tema.fonteTexto, fontWeight: 600, fontSize: 40, color: tema.claro,
           textShadow: sombra(fundo, '0 3px 14px rgba(0,0,0,0.7)'), letterSpacing: 2, textTransform: 'uppercase'}}>{rotulo}</div>}
-        <div style={{background: tema.ouro, color: tema.sobre, fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: 92,
+        <div style={{background: tema.destaque, color: tema.sobre, fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: 92,
           padding: '14px 44px', borderRadius: 999, boxShadow: sombra(fundo, '0 12px 40px rgba(0,0,0,0.45)')}}>{texto}</div>
       </div>
     </AbsoluteFill>

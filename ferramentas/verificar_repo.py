@@ -35,6 +35,8 @@ def main():
             erros.append(f"{rel}: e-mail pessoal")
         if re.search(r"(sk-[A-Za-z0-9]{20}|gh[pousr]_[A-Za-z0-9]{20}|AKIA[A-Z0-9]{16})", s):
             erros.append(f"{rel}: parece chave de acesso")
+        if f.name != "verificar_repo.py" and re.search(r"#(FFC247|14141A)", s, re.I):
+            erros.append(f"{rel}: cor de marca fixa; use as do perfil")
         if "\u2014" in s:
             erros.append(f"{rel}: travessão")
     a, b = (SK / k / "scripts" / "perfil.py" for k in ("reels-roteiro", "reels-edicao"))

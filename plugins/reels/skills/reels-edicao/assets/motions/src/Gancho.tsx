@@ -4,7 +4,7 @@ import {tema, sombra, alfa, ehVerde} from './tema';
 
 export type GanchoProps = {texto: string; destaque?: string[]; corDestaque?: string; corTextoDestaque?: string; posicaoY?: number; fundo?: string; assinatura?: string; painel?: boolean; entrada?: boolean; saida?: boolean; rodape?: string; rodapeY?: number};
 
-// Frase de gancho (primeiros 3s): palavras entram uma a uma; palavras em `destaque` ficam em ouro.
+// Frase de gancho (primeiros 3s): palavras entram uma a uma; palavras em `destaque` ficam em realce.
 export const Gancho: React.FC<GanchoProps> = ({texto, destaque = [], corDestaque, corTextoDestaque, posicaoY, fundo, assinatura, painel, entrada = true, saida: comSaida = true, rodape, rodapeY}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames, height} = useVideoConfig();
@@ -25,12 +25,12 @@ export const Gancho: React.FC<GanchoProps> = ({texto, destaque = [], corDestaque
           // entrada=false: frase completa já no 1º frame (o 1º frame vira a capa do reel)
           const s = entrada ? spring({frame: frame - i * 3, fps, config: {damping: 14, stiffness: 160}}) : 1;
           const limpa = p.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-          const ouro = alvo.has(limpa);
+          const realce = alvo.has(limpa);
           return (
             <span key={i} style={{fontFamily: tema.fonteTexto, fontWeight: 800, fontSize: 96, lineHeight: 1.05,
-              color: ouro ? (corTextoDestaque ?? tema.sobre) : tema.claro, background: ouro ? (corDestaque ?? tema.ouro) : 'transparent',
-              padding: ouro ? '0 14px' : 0, borderRadius: 10,
-              textShadow: ouro ? 'none' : sombra(fundo, '0 6px 24px rgba(0,0,0,0.65)'),
+              color: realce ? (corTextoDestaque ?? tema.sobre) : tema.claro, background: realce ? (corDestaque ?? tema.destaque) : 'transparent',
+              padding: realce ? '0 14px' : 0, borderRadius: 10,
+              textShadow: realce ? 'none' : sombra(fundo, '0 6px 24px rgba(0,0,0,0.65)'),
               transform: `translateY(${(1 - s) * 40}px) scale(${0.85 + 0.15 * s})`, opacity: alfa(fundo, s)}}>
               {p}
             </span>

@@ -63,9 +63,9 @@ export const Em: React.FC<{x: number; y: number; w?: number; h?: number; childre
   <div style={{position: 'absolute', left: x, top: y, width: w, height: h, ...style}}>{children}</div>
 );
 
-/** Texto cinético: palavras sobem de uma máscara em cascata; `ouro` pinta linhas; `traco` sublinha a linha em ouro. */
-export const Frase: React.FC<{x: number; y: number; linhas: string[]; em: number; tam: number; ouro?: number[]; traco?: boolean;
-  alinha?: 'centro' | 'esquerda'; peso?: number; cor?: string}> = ({x, y, linhas, em, tam, ouro = [], traco, alinha = 'centro', peso = 900, cor}) => {
+/** Texto cinético: palavras sobem de uma máscara em cascata; `realce` pinta linhas; `traco` sublinha a linha em realce. */
+export const Frase: React.FC<{x: number; y: number; linhas: string[]; em: number; tam: number; realce?: number[]; traco?: boolean;
+  alinha?: 'centro' | 'esquerda'; peso?: number; cor?: string}> = ({x, y, linhas, em, tam, realce = [], traco, alinha = 'centro', peso = 900, cor}) => {
   const frame = useQuadro();
   const {fps} = useVideoConfig();
   let k = 0;
@@ -80,7 +80,7 @@ export const Frase: React.FC<{x: number; y: number; linhas: string[]; em: number
           return (
             <span key={j} style={{display: 'inline-block', overflow: 'hidden', paddingBottom: tam * 0.1, marginRight: j < pal.length - 1 ? tam * 0.26 : 0}}>
               <span style={{display: 'inline-block', fontFamily: tema.fonteTexto, fontWeight: peso, fontSize: tam, lineHeight: 1.02,
-                letterSpacing: '-0.025em', color: ouro.includes(i) ? tema.ouro : (cor ?? tema.claro),
+                letterSpacing: '-0.025em', color: realce.includes(i) ? tema.destaque : (cor ?? tema.claro),
                 translate: interpolate(frame, [e * fps, (e + MOV.principal) * fps], ['0px 108%', '0px 0%'], {...CL, easing: MOV.entrada})}}>{p}</span>
             </span>
           );
@@ -90,9 +90,9 @@ export const Frase: React.FC<{x: number; y: number; linhas: string[]; em: number
         return (
           <div key={i} style={{position: 'relative'}}>
             {linha}
-            {traco && ouro.includes(i) && (
+            {traco && realce.includes(i) && (
               <div style={{position: 'absolute', left: 0, right: 0, bottom: -tam * 0.08, height: tam * 0.08, borderRadius: tam,
-                background: tema.ouro, transformOrigin: '0 50%', scale: `${prog} 1`, rotate: '-1deg'}} />
+                background: tema.destaque, transformOrigin: '0 50%', scale: `${prog} 1`, rotate: '-1deg'}} />
             )}
           </div>
         );
@@ -125,7 +125,7 @@ export const Rotulo: React.FC<{y: number; titulo: string; credito?: string; em: 
   if (frame < em * fps - 1 || sai <= 0) return null;
   return (
     <AbsoluteFill style={{opacity: sai}}>
-      <Frase x={W / 2} y={y} linhas={[titulo]} em={em} tam={78} ouro={[0]} />
+      <Frase x={W / 2} y={y} linhas={[titulo]} em={em} tam={78} realce={[0]} />
       {credito && <div style={{position: 'absolute', top: y + 104, width: '100%', textAlign: 'center', opacity: c, fontFamily: tema.fonteTexto,
         fontWeight: 700, fontSize: 30, letterSpacing: 4, color: rgba(tema.claro, 0.75)}}>{credito.toUpperCase()}</div>}
     </AbsoluteFill>
