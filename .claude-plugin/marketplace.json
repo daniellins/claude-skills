@@ -1,13 +1,13 @@
 {
-  "name": "claude-skills",
-  "description": "Skills em português para o Claude Code",
+  "name": "reels-kit",
+  "description": "Do tema ao vídeo vertical pronto, no Claude Code",
   "owner": {
     "name": "Daniel Lins da Silva"
   },
   "plugins": [
     {
       "name": "reels",
-      "source": "./plugins/reels",
+      "source": "./",
       "description": "Três skills: reels-roteiro (pesquisa, pauta e roteiro), reels-edicao (da gravação ao MP4 final, com motions em Remotion) e reels-preparar (instala e confere o computador). Com onboarding do perfil de quem usa."
     }
   ]

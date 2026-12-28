@@ -4,16 +4,16 @@ Obrigado pelo interesse. Relatos de uso são tão úteis quanto código, princip
 
 ## Relatar um problema ou sugerir algo
 
-Abra uma [issue](https://github.com/daniellins/claude-skills/issues/new/choose). Antes de colar mensagens de erro ou imagens, **retire chaves de acesso, dados pessoais e o conteúdo do seu perfil**.
+Abra uma [issue](https://github.com/daniellins/reels-kit/issues/new/choose). Antes de colar mensagens de erro ou imagens, **retire chaves de acesso, dados pessoais e o conteúdo do seu perfil**.
 
-Encontrou uma falha de segurança? Não abra issue: use o [relato privado](https://github.com/daniellins/claude-skills/security/advisories/new).
+Encontrou uma falha de segurança? Não abra issue: use o [relato privado](https://github.com/daniellins/reels-kit/security/advisories/new).
 
 ## Propor uma mudança
 
 Para mudanças grandes, abra uma issue antes, para combinar o caminho. Depois:
 
 1. Faça um fork e crie um branch.
-2. Teste o plugin a partir da sua cópia: `claude --plugin-dir ./plugins/reels`.
+2. Teste o plugin a partir da sua cópia: `claude --plugin-dir .`.
 3. Rode as conferências:
 
    ```bash
@@ -29,7 +29,7 @@ Para mudanças grandes, abra uma issue antes, para combinar o caminho. Depois:
 - **Português claro,** com acentuação completa, para quem não é técnico.
 - **Afirmação sobre plataforma tem fonte e data.**
 - **Cópias iguais.** `perfil.py` e o roteiro de exemplo existem nas duas skills e precisam ser idênticos.
-- **Manuais juntos.** Todo comando que estiver em `docs/reels/index.html` precisa estar em `docs/reels/manual.md`, e o contrário também.
+- **Manuais juntos.** Todo comando que estiver em `docs/index.html` precisa estar em `docs/manual.md`, e o contrário também.
 - **Material de terceiros** só entra com licença compatível e registro em `LICENCAS.md`.
 
 O `verificar_repo.py` confere boa parte disso. Ele também procura termos pessoais listados em `ferramentas/termos-privados.txt`, um por linha. Esse arquivo é local e não vai para o repositório.
@@ -38,7 +38,7 @@ O `verificar_repo.py` confere boa parte disso. Ele também procura termos pessoa
 
 | Pasta | Conteúdo |
 |---|---|
-| `plugins/reels/skills/<skill>/SKILL.md` | as instruções que o Claude segue |
+| `skills/<skill>/SKILL.md` | as instruções que o Claude segue |
 | `.../references/` | detalhes lidos só quando a etapa pede |
 | `.../scripts/` | o que é medido ou gerado por código |
 | `.../assets/` | modelos, fontes, sons e cenas |

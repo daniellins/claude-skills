@@ -2,6 +2,12 @@
 
 As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## 0.3.0, 28/12/2026
+
+- **Mudou de nome:** o repositório `claude-skills` agora é `reels-kit`, só deste plugin. Os comandos `/reels:...` continuam iguais.
+- **Mudou de lugar:** as skills ficam em `skills/`, e o manual em <https://daniellins.github.io/reels-kit/>.
+- **Quem instalou antes** precisa trocar a origem: `claude plugin marketplace remove claude-skills` e depois a instalação do README. O perfil e os vídeos não são afetados.
+
 ## 0.2.4, 28/12/2026
 
 Ajustes do primeiro teste completo com gravação real.

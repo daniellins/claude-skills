@@ -3,8 +3,801 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="refresh" content="0; url=reels/">
-<title>claude-skills</title>
+<title>Manual do Reels: do tema ao vídeo publicado</title>
+<meta name="author" content="Daniel Lins da Silva">
+<meta name="description" content="Passo a passo para quem nunca usou o Claude Code: preparar o computador, criar o perfil, roteirizar, gravar, editar e publicar.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0a0a0f; --surface: #12121a; --surface-2: #1a1a26; --surface-3: #222233; --border: #2a2a3d;
+    --text: #e8e8f0; --text-muted: #a6a6c2; --text-dim: #8888a8;
+    --accent: #6366f1; --accent-light: #818cf8; --accent-glow: rgba(99,102,241,.15); --cyan: #06b6d4;
+    --orange: #f97316; --orange-bg: rgba(249,115,22,.08); --orange-border: rgba(249,115,22,.3);
+    --green: #22c55e; --green-bg: rgba(34,197,94,.08); --green-border: rgba(34,197,94,.3);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text);
+    line-height: 1.7; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+  a { color: var(--accent-light); }
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+  /* barra do topo */
+  .barra { position: sticky; top: 0; z-index: 10; background: rgba(10,10,15,.94); border-bottom: 1px solid var(--border); }
+  .barra .container { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+  .barra nav { display: flex; gap: 6px; flex: 1; }
+  .barra nav a { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 13px;
+    font-weight: 700; text-decoration: none; color: var(--text-muted); border: 1px solid var(--border); }
+  .barra nav a:hover { border-color: var(--accent); color: var(--text); }
+  .barra nav a.feito { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+  .barra nav a.aqui { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .so { display: flex; border: 1px solid var(--border); border-radius: 100px; padding: 3px; }
+  .so button { font: 600 13px 'Inter', sans-serif; color: var(--text-muted); background: none; border: 0; border-radius: 100px;
+    padding: 6px 14px; cursor: pointer; }
+  .so button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  /* capa */
+  .hero { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; padding: 72px 0; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); pointer-events: none; }
+  .hero .container { width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 500; color: var(--accent-light); letter-spacing: .5px;
+    text-transform: uppercase; margin-bottom: 32px; }
+  .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 900; line-height: 1.05; letter-spacing: -2px; margin-bottom: 24px; }
+  .gradient { background: linear-gradient(135deg, var(--accent-light), var(--cyan)); -webkit-background-clip: text;
+    background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-subtitle { font-size: 20px; color: var(--text-muted); max-width: 640px; line-height: 1.6; margin-bottom: 40px; }
+  .hero-meta { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-meta .label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+  .hero-meta .value { font-size: 16px; font-weight: 500; }
+
+  /* seções */
+  .section { padding: 64px 0; border-top: 1px solid var(--border); }
+  .section-number { font-size: 13px; font-weight: 700; color: var(--accent-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+  .section h2 { font-size: 34px; font-weight: 800; letter-spacing: -1px; margin-bottom: 14px; line-height: 1.2; }
+  .section-lead { font-size: 18px; color: var(--text-muted); max-width: 700px; margin-bottom: 32px; }
+  .section h3 { font-size: 21px; font-weight: 700; margin: 40px 0 12px; line-height: 1.35; }
+  .section p { margin-bottom: 14px; }
+  .section ul, .section ol { margin: 0 0 18px 24px; }
+  .section li { margin-bottom: 8px; }
+  strong { font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; font-size: .86em; background: var(--surface-2); padding: 2px 6px;
+    border-radius: 4px; border: 1px solid var(--border); overflow-wrap: anywhere; }
+  kbd { font: 600 .82em 'Inter', sans-serif; background: var(--surface-3); border: 1px solid var(--border); border-bottom-width: 3px;
+    border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .card h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .card p { font-size: 15.5px; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+  /* passos numerados */
+  .workflow { margin: 24px 0; }
+  .workflow-step { display: flex; gap: 20px; padding: 14px 0; position: relative; }
+  .workflow-step::before { content: ''; position: absolute; left: 19px; top: 56px; bottom: -12px; width: 2px; background: var(--border); }
+  .workflow-step:last-child::before { display: none; }
+  .step-number { width: 40px; height: 40px; min-width: 40px; background: var(--accent); color: #fff; border-radius: 50%;
+    display: grid; place-items: center; font-size: 15px; font-weight: 700; z-index: 1; }
+  .step-content { min-width: 0; flex: 1; }
+  .step-content h4 { font-size: 18px; font-weight: 700; margin: 6px 0 4px; line-height: 1.4; }
+  .step-content p { color: var(--text-muted); }
+  .step-content p strong, .step-content li strong { color: var(--text); }
+  .step-content li { color: var(--text-muted); }
+
+  /* comando para copiar */
+  .code { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 18px; }
+  .code .onde { display: block; padding: 10px 18px 0; font-size: 12.5px; font-weight: 600; color: var(--text-dim); }
+  .code pre { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 14.5px; line-height: 1.7; color: #67d8ea;
+    padding: 6px 108px 16px 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .code button { position: absolute; top: 12px; right: 12px; font: 600 13px 'Inter', sans-serif; color: var(--text); background: var(--surface-3);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  .code button:hover { border-color: var(--accent); }
+
+  .deve, .cuidado { border-radius: 12px; padding: 20px 24px; margin: 20px 0; }
+  .deve { background: var(--green-bg); border: 1px solid var(--green-border); }
+  .cuidado { background: var(--orange-bg); border: 1px solid var(--orange-border); }
+  .deve > b, .cuidado > b { display: block; margin-bottom: 4px; }
+  .deve > b { color: var(--green); } .cuidado > b { color: var(--orange); }
+  .deve > :last-child, .cuidado > :last-child { margin-bottom: 0; }
+
+  .rolar { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  th { text-align: left; padding: 12px 16px; background: var(--surface-2); border-bottom: 2px solid var(--border); font-size: 13px; color: var(--text-muted); }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin: 14px 0; }
+  summary { cursor: pointer; padding: 16px 22px; font-weight: 600; }
+  details > div { padding: 0 22px 14px; color: var(--text-muted); }
+
+  .fala { list-style: none; margin-left: 0 !important; }
+  .fala li { background: var(--surface); border: 1px solid var(--border); border-radius: 14px 14px 14px 4px; padding: 10px 18px; width: fit-content; max-width: 100%; }
+
+  .confere { list-style: none; margin-left: 0 !important; }
+  .confere label, .concluir { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+  .confere li { padding: 6px 0; margin: 0; }
+  input[type="checkbox"] { width: 22px; height: 22px; min-width: 22px; margin-top: 4px; accent-color: var(--green); }
+  .concluir { background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; padding: 18px 22px; margin-top: 36px; font-weight: 600; }
+
+  .enquadrar { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center; margin: 24px 0; }
+  .enquadrar svg { width: 100%; height: auto; }
+
+  .abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 4px; }
+  .abas a { text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--border); border-radius: 100px; padding: 8px 18px; background: var(--surface); }
+  .footer { padding: 48px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 14.5px; }
+
+  /* só aparece o sistema escolhido; sem JavaScript, aparecem todos */
+  .js[data-sistema="mac"] [data-so]:not([data-so~="mac"]),
+  .js[data-sistema="win"] [data-so]:not([data-so~="win"]),
+  .js[data-sistema="linux"] [data-so]:not([data-so~="linux"]) { display: none !important; }
+  html:not(.js) .so, html:not(.js) .code button { display: none; }
+
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    .container { padding: 0 20px; }
+    .barra .container { flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+    .barra nav { flex-basis: 100%; justify-content: space-between; gap: 2px; }
+    html { scroll-padding-top: 110px; }
+    .workflow-step { gap: 14px; }
+    .code pre { padding: 6px 18px 58px; }
+    .code button { top: auto; bottom: 12px; }
+    .enquadrar { grid-template-columns: 1fr; } .enquadrar svg { max-width: 220px; margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    :root { --bg: #fff; --surface: #f8f8fc; --surface-2: #f0f0f8; --surface-3: #e8e8f0; --border: #d0d0e0; --text: #1a1a2e;
+      --text-muted: #44445e; --text-dim: #555570; --accent: #4f46e5; --accent-light: #4f46e5; --cyan: #0891b2; --green: #15803d; --orange: #c2410c; }
+    body { font-size: 12pt; } .barra, .code button { display: none; } .hero { min-height: auto; } .code pre { color: #0e5f73; padding-right: 18px; }
+    .workflow-step, .code, .deve, .cuidado { break-inside: avoid; }
+  }
+</style>
 </head>
-<body><p><a href="reels/">Abrir o manual do Reels</a></p></body>
+<body>
+
+<div class="barra">
+  <div class="container">
+    <nav aria-label="Passos do manual">
+      <a href="#passo-1" title="1. Instalar">1</a><a href="#passo-2" title="2. Preparar o computador">2</a><a href="#passo-3" title="3. Criar o seu perfil">3</a><a href="#passo-4" title="4. Roteiro">4</a><a href="#passo-5" title="5. Gravação">5</a><a href="#passo-6" title="6. Edição">6</a><a href="#passo-7" title="7. Publicação">7</a>
+    </nav>
+    <div class="so" role="group" aria-label="Qual é o seu computador?">
+      <button type="button" data-escolhe="mac" aria-pressed="false">Mac</button>
+      <button type="button" data-escolhe="win" aria-pressed="false">Windows</button>
+      <button type="button" data-escolhe="linux" aria-pressed="false">Linux</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">Manual passo a passo</div>
+    <h1>Do tema ao Reel<br><span class="gradient">publicado</span></h1>
+    <p class="hero-subtitle">Você escolhe o assunto e grava com o celular. O Claude pesquisa, escreve o roteiro, corta, coloca legenda, animações e trilha. Você não precisa saber programar nem editar vídeo.</p>
+    <div class="hero-meta">
+      <div><span class="label">Para quem</span><span class="value">Iniciantes</span></div>
+      <div><span class="label">Funciona em</span><span class="value">Mac, Windows e Linux</span></div>
+      <div><span class="label">Versão</span><span class="value">0.3.0 · Dezembro 2026</span></div>
+      <div><span class="label">Criado por</span><span class="value">Daniel Lins da Silva</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== ANTES ===== -->
+<section class="section" id="antes">
+  <div class="container">
+    <div class="section-number">Antes de começar</div>
+    <h2>Como este manual funciona</h2>
+    <p class="section-lead">Siga na ordem, de cima para baixo. Escolha o seu computador na barra do topo, e o manual mostra só o que serve para ele. Prefere outro programa em vez do Claude Code? Veja <a href="#outros">Usar em outro programa</a>.</p>
+
+    <div class="rolar"><table>
+      <thead><tr><th>Passo</th><th>O que acontece</th><th>Quando</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#passo-1">1. Instalar</a></td><td>colocar o Claude Code e as skills no computador</td><td>uma vez</td></tr>
+        <tr><td><a href="#passo-2">2. Preparar</a></td><td>o Claude instala as ferramentas de edição</td><td>uma vez</td></tr>
+        <tr><td><a href="#passo-3">3. Seu perfil</a></td><td>contar quem você é, para quem fala e as cores da sua marca</td><td>uma vez</td></tr>
+        <tr><td><a href="#passo-4">4. Roteiro</a></td><td>escolher o tema e aprovar o texto</td><td>a cada vídeo</td></tr>
+        <tr><td><a href="#passo-5">5. Gravação</a></td><td>gravar com o celular</td><td>a cada vídeo</td></tr>
+        <tr><td><a href="#passo-6">6. Edição</a></td><td>o Claude edita, você assiste e pede ajustes</td><td>a cada vídeo</td></tr>
+        <tr><td><a href="#passo-7">7. Publicação</a></td><td>postar no Instagram, no TikTok e no YouTube</td><td>a cada vídeo</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>O que você precisa ter</h3>
+    <ul class="confere">
+      <li><label><input type="checkbox" data-salva="t1"><span><strong>Uma conta paga do Claude</strong> (Pro ou superior). A conta grátis não dá acesso ao Claude Code. <a href="https://claude.com/pricing">Ver os planos</a></span></label></li>
+      <li><label><input type="checkbox" data-salva="t2"><span><strong>Um computador com 5 GB livres.</strong> <span data-so="mac">Mac com macOS 13 ou mais novo.</span> <span data-so="win">Windows 10 (versão 1809 ou mais nova) ou Windows 11.</span> <span data-so="win linux">A edição completa só foi testada no Mac até agora: se algo falhar aqui, conte ao Claude.</span></span></label></li>
+      <li><label><input type="checkbox" data-salva="t3"><span><strong>A senha do computador,</strong> porque a instalação pode pedir. Em computador da empresa, talvez você precise da equipe de TI.</span></label></li>
+      <li><label><input type="checkbox" data-salva="t4"><span><strong>Um celular</strong> para gravar e as suas contas nas redes sociais.</span></label></li>
+      <li><label><input type="checkbox" data-salva="t5"><span><strong>Se tiver:</strong> o logo da sua marca, as cores, uma foto sua e dois ou três textos ou vídeos em que você gosta do seu jeito de falar.</span></label></li>
+    </ul>
+
+    <div class="cuidado"><b>O que é pago</b><p>Só a conta do Claude é obrigatória. As ferramentas essenciais de edição são grátis para uso pessoal. Em empresa, confira a <a href="https://www.remotion.dev/license">licença do Remotion</a>, que é paga para as maiores. Voz, trilha e imagens geradas por serviços pagos são opcionais, e o Claude pede a sua autorização antes de cada gasto.</p></div>
+
+    <h3>Cinco palavras que vão aparecer</h3>
+    <div class="rolar"><table><tbody>
+      <tr><td><strong>Terminal</strong></td><td>uma janela em que você escreve comandos, em vez de clicar</td></tr>
+      <tr><td><strong>Claude Code</strong></td><td>o Claude que abre dentro do terminal e consegue trabalhar com os arquivos do seu computador</td></tr>
+      <tr><td><strong>Skill</strong></td><td>um conjunto de instruções que ensina o Claude a fazer um trabalho, como editar um Reel</td></tr>
+      <tr><td><strong>Pasta de trabalho</strong></td><td>a pasta em que ficam os seus vídeos e o seu perfil</td></tr>
+      <tr><td><strong>Motion</strong></td><td>uma animação que aparece no vídeo: um título, uma lista, um desenho</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- ===== 1 ===== -->
+<section class="section" id="passo-1">
+  <div class="container">
+    <div class="section-number">Passo 1 · uma vez só</div>
+    <h2>Instalar</h2>
+    <p class="section-lead">Esta é a parte mais técnica do manual, e acontece uma vez só. É copiar, colar e apertar <kbd>Enter</kbd>.</p>
+
+    <div class="workflow">
+      <div class="workflow-step"><div class="step-number">1</div><div class="step-content">
+        <h4>Abra o terminal</h4>
+        <p data-so="mac"><strong>No Mac:</strong> aperte <kbd>Command</kbd> + <kbd>Espaço</kbd>, escreva <strong>Terminal</strong> e aperte <kbd>Enter</kbd>.</p>
+        <p data-so="win"><strong>No Windows:</strong> clique no botão Iniciar, escreva <strong>PowerShell</strong> e clique em <strong>Windows PowerShell</strong>.</p>
+        <p data-so="linux"><strong>No Linux:</strong> abra o aplicativo <strong>Terminal</strong>.</p>
+        <p>Abre uma janela com texto e um cursor piscando. Para usar um comando deste manual: clique em <strong>Copiar</strong>, clique na janela do terminal, cole com <span data-so="mac"><kbd>Command</kbd> + <kbd>V</kbd></span><span data-so="win"><kbd>Ctrl</kbd> + <kbd>V</kbd></span><span data-so="linux"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd></span> e aperte <kbd>Enter</kbd>. Espere um terminar antes de colar o próximo.</p>
+      </div></div>
+
+      <div class="workflow-step"><div class="step-number">2</div><div class="step-content">
+        <h4><span data-so="mac">Instale o Homebrew</span><span data-so="win">Instale o Git e o Python</span><span data-so="linux">Instale o Git e o Python</span></h4>
+        <div data-so="mac">
+          <p>O <a href="https://brew.sh">Homebrew</a> instala programas no Mac. O Claude vai usá-lo no passo 2.</p>
+          <div class="code"><span class="onde">No terminal do Mac</span><pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre></div>
+          <p>Ele pede a senha do Mac. <strong>Enquanto você digita, nada aparece na tela. É normal.</strong> Digite e aperte <kbd>Enter</kbd>.</p>
+          <p>No final, procure o trecho <strong>Next steps</strong>. Se ele mostrar linhas de comando, copie e cole essas linhas também: sem elas, o Mac não encontra o Homebrew.</p>
+        </div>
+        <div data-so="win">
+          <p>O <a href="https://git-scm.com/install/windows">Git</a> baixa as skills, e o Python faz as ferramentas funcionarem. Cole um comando por vez e aceite se o Windows pedir permissão.</p>
+          <div class="code"><span class="onde">No PowerShell</span><pre>winget install --id Git.Git -e --source winget</pre></div>
+          <div class="code"><span class="onde">No PowerShell</span><pre>winget install --id Python.Python.3.12 -e --source winget</pre></div>
+        </div>
+        <div data-so="linux">
+          <p>No Ubuntu ou no Debian:</p>
+          <div class="code"><span class="onde">No terminal do Linux</span><pre>sudo apt install git curl python3 python3-venv</pre></div>
+        </div>
+      </div></div>
+
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
+        <h4>Instale o Claude Code</h4>
+        <div class="code" data-so="mac linux"><span class="onde">No terminal</span><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+        <div class="code" data-so="win"><span class="onde">No PowerShell</span><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+        <p><strong>Feche a janela do terminal e abra outra.</strong> Depois, confira:</p>
+        <div class="code"><span class="onde">No terminal</span><pre>claude --version</pre></div>
+        <div class="deve"><b>Deve aparecer</b><p>Um número de versão, com o nome Claude Code ao lado. Se disser que não encontrou o comando, veja <a href="#ajuda">Se algo der errado</a>.</p></div>
+      </div></div>
+
+      <div class="workflow-step"><div class="step-number">4</div><div class="step-content">
+        <h4>Entre na sua conta</h4>
+        <div class="code"><span class="onde">No terminal</span><pre>claude</pre></div>
+        <p>Na primeira vez, ele faz algumas perguntas e abre o navegador para você entrar na sua conta do Claude. Autorize e volte para o terminal.</p>
+        <p>Quando aparecer o espaço para escrever, está conectado. Por enquanto, saia: escreva <span class="mono">/exit</span> e aperte <kbd>Enter</kbd>.</p>
+      </div></div>
+
+      <div class="workflow-step"><div class="step-number">5</div><div class="step-content">
+        <h4>Instale as skills de Reels</h4>
+        <p>São dois comandos, um por vez:</p>
+        <div class="code"><span class="onde">No terminal, fora do Claude</span><pre>claude plugin marketplace add daniellins/reels-kit</pre></div>
+        <div class="code"><span class="onde">No terminal, fora do Claude</span><pre>claude plugin install reels@reels-kit</pre></div>
+        <div class="deve"><b>Deve aparecer</b><p>Uma confirmação com ✔ em cada comando: primeiro <span class="mono">Added marketplace</span>, depois <span class="mono">Installed plugin</span>.</p></div>
+      </div></div>
+    </div>
+
+    <h3>Onde cada coisa fica no computador</h3>
+    <p>Os comandos deste passo podem ser rodados em qualquer pasta. Nada é instalado junto dos seus vídeos.</p>
+    <div class="rolar"><table>
+      <thead><tr><th>O quê</th><th>Onde fica</th></tr></thead>
+      <tbody>
+        <tr><td>As skills</td><td><span class="mono">.claude</span>, uma pasta oculta na sua pasta de usuário</td></tr>
+        <tr><td>As ferramentas de edição</td><td><span class="mono">.reels-kit</span>, outra pasta oculta, criada no passo 2</td></tr>
+        <tr><td>Os seus vídeos e o seu perfil</td><td>a pasta que você cria no passo 2, onde preferir</td></tr>
+      </tbody>
+    </table></div>
+    <label class="concluir"><input type="checkbox" data-passo="1"><span>Terminei o passo 1: as skills estão instaladas</span></label>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section class="section" id="passo-2">
+  <div class="container">
+    <div class="section-number">Passo 2 · uma vez só</div>
+    <h2>Preparar o computador</h2>
+    <p class="section-lead">Você cria a pasta dos seus vídeos e pede para o Claude instalar o resto.</p>
+
+    <div class="workflow">
+      <div class="workflow-step"><div class="step-number">1</div><div class="step-content">
+        <h4>Crie a sua pasta de trabalho</h4>
+        <p>O exemplo cria <strong>meus-reels</strong> dentro da sua pasta de vídeos. Se preferir outro lugar, troque o caminho.</p>
+        <div class="code" data-so="mac"><span class="onde">No terminal do Mac</span><pre>mkdir -p ~/Movies/meus-reels</pre></div>
+        <div class="code" data-so="win"><span class="onde">No PowerShell</span><pre>mkdir "$HOME\Videos\meus-reels"</pre></div>
+        <div class="code" data-so="linux"><span class="onde">No terminal do Linux</span><pre>mkdir -p ~/meus-reels</pre></div>
+        <p>Evite pastas sincronizadas com iCloud, OneDrive ou Google Drive: os arquivos de vídeo são grandes e a sincronização atrapalha a edição.</p>
+      </div></div>
+
+      <div class="workflow-step"><div class="step-number">2</div><div class="step-content">
+        <h4>Abra o Claude dentro dela</h4>
+        <p><strong>Guarde estes dois comandos: é assim que você vai começar sempre.</strong> O primeiro entra na pasta, o segundo abre o Claude.</p>
+        <div class="code" data-so="mac"><span class="onde">No terminal do Mac</span><pre>cd ~/Movies/meus-reels</pre></div>
+        <div class="code" data-so="win"><span class="onde">No PowerShell</span><pre>cd "$HOME\Videos\meus-reels"</pre></div>
+        <div class="code" data-so="linux"><span class="onde">No terminal do Linux</span><pre>cd ~/meus-reels</pre></div>
+        <div class="code"><span class="onde">No terminal</span><pre>claude</pre></div>
+        <p>Se ele perguntar se você confia nos arquivos desta pasta, diga que sim: a pasta é sua e está vazia.</p>
+      </div></div>
+
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
+        <h4>Peça a instalação</h4>
+        <div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-preparar Confere o meu computador e instala o que falta.</pre></div>
+        <p>O Claude mostra o que está pronto, o que falta e o que é opcional. Na dúvida sobre os opcionais, responda: <strong>"Só o essencial."</strong> Dá para somar depois.</p>
+        <p>Ele pede autorização antes de baixar cerca de 2 GB. Pode demorar vários minutos, conforme a sua internet. Deixe a janela aberta.</p>
+        <div class="deve"><b>Deve acontecer</b><p>No final, ele faz um teste, desenhando uma legenda e duas animações, e diz que o computador está <strong>pronto para editar</strong>.</p></div>
+      </div></div>
+    </div>
+
+    <h3>O Claude vai pedir permissão</h3>
+    <p>Antes de rodar um programa, ele pode perguntar se você deixa. Leia a frase que explica o que ele vai fazer. Se for o que você pediu, aprove. Se não entender, recuse e pergunte: <strong>"O que esse comando faz?"</strong></p>
+
+    <h3>Os opcionais</h3>
+    <div class="rolar"><table>
+      <thead><tr><th>Opcional</th><th>Vale a pena se você quer</th></tr></thead>
+      <tbody>
+        <tr><td>CapCut</td><td>receber a edição como projeto aberto, para mexer no aplicativo</td></tr>
+        <tr><td>Troca de fundo</td><td>trocar a parede atrás de você por um cenário</td></tr>
+        <tr><td>Medição de presença</td><td>saber se você olhou para a lente, gesticulou e variou o tom</td></tr>
+        <tr><td>Pexels</td><td>usar fotos e vídeos de banco (cadastro grátis)</td></tr>
+        <tr><td>ElevenLabs e fal.ai</td><td>gerar voz, trilha, imagem e vídeo (pagos)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cuidado"><b>Nunca cole senha nem chave de acesso na conversa</b><p>Alguns opcionais usam uma chave, que funciona como uma senha. O Claude mostra um comando para você digitar a chave direto no terminal.</p></div>
+    <label class="concluir"><input type="checkbox" data-passo="2"><span>Terminei o passo 2: o Claude disse que está pronto para editar</span></label>
+  </div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="section" id="passo-3">
+  <div class="container">
+    <div class="section-number">Passo 3 · uma vez só</div>
+    <h2>Criar o seu perfil</h2>
+    <p class="section-lead">É aqui que os vídeos passam a ter a sua cara. São de 10 a 15 minutos de conversa, e as skills não trabalham sem isso.</p>
+
+    <div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-roteiro Quero criar o meu perfil, já com a parte de edição.</pre></div>
+    <p>O Claude pergunta poucas coisas por vez. Responda como numa conversa, sem capricho no texto.</p>
+
+    <div class="card-grid">
+      <div class="card"><h4>Você</h4><p>Nome, @ e por que ouvir você. Conte experiência real, sem inflar.</p></div>
+      <div class="card"><h4>Objetivo</h4><p>Alcance, autoridade, conversa ou vendas. Escolha um só e a meta de 90 dias.</p></div>
+      <div class="card"><h4>Público</h4><p>Uma pessoa real. Pense em alguém que já agradeceu por uma dica sua.</p></div>
+      <div class="card"><h4>Conteúdo</h4><p>Seus temas e o que não pode aparecer, como clientes e assuntos internos.</p></div>
+      <div class="card"><h4>Voz</h4><p>Como você fala e o que nunca diria. Cole um texto seu, se tiver.</p></div>
+      <div class="card"><h4>Rotina</h4><p>Duração, quantos vídeos por semana e onde grava. Prefira pouco e constante.</p></div>
+    </div>
+
+    <h3>As cores da sua marca</h3>
+    <p>Você escolhe quatro cores: a do <strong>fundo</strong>, a do <strong>texto</strong>, a de <strong>destaque</strong> e a do <strong>texto em cima do destaque</strong>. Não existe cor padrão, e a edição não começa sem elas. Se não souber escolher, peça ajuda:</p>
+    <ul class="fala">
+      <li>"Tira as cores do meu logo. Ele está na pasta marca."</li>
+      <li>"Não tenho marca. Me sugere três paletas a partir do verde e me mostra."</li>
+      <li>"Quero ver a prévia antes de decidir."</li>
+    </ul>
+    <p>Cores difíceis de ler no celular são recusadas, e o Claude explica o motivo.</p>
+
+    <h3>Como abrir a sua pasta para colocar arquivos</h3>
+    <p>Para colocar o logo ou, mais tarde, a gravação, peça ao Claude: <strong>"Abre a pasta marca para mim."</strong> A janela de arquivos aparece, e você arrasta o que quiser para dentro.</p>
+
+    <div class="deve"><b>Deve acontecer</b><p>No final, o Claude mostra o perfil inteiro. Leia tudo, corrija o que estiver errado e só então confirme. Para mudar depois, basta pedir: "Muda a cor de destaque do meu perfil."</p></div>
+    <label class="concluir"><input type="checkbox" data-passo="3"><span>Terminei o passo 3: li e confirmei o meu perfil</span></label>
+  </div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section class="section" id="passo-4">
+  <div class="container">
+    <div class="section-number">Passo 4 · a cada vídeo</div>
+    <h2>Roteiro</h2>
+    <p class="section-lead">Você escolhe o tema e aprova o texto. O Claude pesquisa, confere os fatos e escreve no seu jeito de falar.</p>
+
+    <div class="workflow">
+      <div class="workflow-step"><div class="step-number">1</div><div class="step-content">
+        <h4>Peça ideias, ou dê o tema</h4>
+        <p>Se ainda não tem assunto:</p>
+        <div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-roteiro Me dá pautas para esta semana.</pre></div>
+        <p>Se já tem, troque o final pelo seu tema:</p>
+        <div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-roteiro Faz um roteiro sobre lente suja no celular.</pre></div>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">2</div><div class="step-content">
+        <h4>Escolha a pauta</h4>
+        <p>Ele mostra de 3 a 5 opções e recomenda uma. Responda, por exemplo: <strong>"Vamos com a 2."</strong></p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
+        <h4>Leia o roteiro em voz alta e aprove</h4>
+        <p>Se você travar numa frase, ela não é sua. Peça a troca:</p>
+        <ul class="fala">
+          <li>"Eu não falo assim. Deixa mais simples."</li>
+          <li>"Usa o gancho 2."</li>
+          <li>"Corta para 40 segundos."</li>
+          <li>"De onde veio esse número?"</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="deve"><b>O que você recebe</b><p>Uma pasta para este vídeo, dentro de <span class="mono">pecas</span>, com a data e o nome do tema. Nela estão <span class="mono">teleprompter.txt</span> (o texto para ler na gravação), <span class="mono">guia-de-gravacao.md</span> (como gravar este vídeo) e <span class="mono">legenda.txt</span> (o texto do post).</p></div>
+    <p><strong>Gancho</strong> é a primeira frase do vídeo, a que faz a pessoa parar de rolar a tela.</p>
+    <label class="concluir"><input type="checkbox" data-passo="4"><span>Terminei o passo 4: aprovei o roteiro</span></label>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section class="section" id="passo-5">
+  <div class="container">
+    <div class="section-number">Passo 5 · a cada vídeo</div>
+    <h2>Gravação</h2>
+    <p class="section-lead">Esta parte é sua. Uma gravação boa vale mais que qualquer edição.</p>
+
+    <h3>Prepare o celular e o lugar</h3>
+    <div class="enquadrar">
+      <svg viewBox="0 0 240 426" role="img" aria-label="Desenho do enquadramento: celular na vertical, pessoa do peito para cima, com folga acima da cabeça e olhos na altura da lente">
+        <rect x="3" y="3" width="234" height="420" rx="26" fill="#1a1a26" stroke="#818cf8" stroke-width="3"/>
+        <circle cx="120" cy="22" r="5" fill="#06b6d4"/>
+        <path d="M38 420c0-86 34-118 82-118s82 32 82 118z" fill="#6366f1"/>
+        <rect x="104" y="262" width="32" height="52" rx="14" fill="#c9a08a"/>
+        <ellipse cx="120" cy="214" rx="46" ry="58" fill="#dcb39c"/>
+        <path d="M72 208c-4-44 18-68 48-68s52 24 48 68c-8-26-22-36-48-36s-40 10-48 36z" fill="#2f2a3a"/>
+        <circle cx="103" cy="212" r="4.500" fill="#222"/><circle cx="137" cy="212" r="4.500" fill="#222"/>
+        <path d="M106 242q14 10 28 0" stroke="#8a4b45" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M22 46v88M16 52l6-8 6 8M16 128l6 8 6-8" stroke="#22c55e" stroke-width="3" fill="none"/>
+        <text x="36" y="86" fill="#22c55e" font-family="Inter,sans-serif" font-size="15" font-weight="700">folga acima</text>
+        <text x="36" y="105" fill="#22c55e" font-family="Inter,sans-serif" font-size="15" font-weight="700">da cabeça</text>
+      </svg>
+      <ul>
+        <li><strong>Celular em pé,</strong> apoiado, na altura dos olhos.</li>
+        <li><strong>Do peito para cima,</strong> com espaço acima da cabeça: é ali que entram os títulos.</li>
+        <li><strong>Lente limpa.</strong> Passe um pano macio.</li>
+        <li><strong>Luz na sua frente ou de lado,</strong> nunca atrás de você. Uma janela já resolve.</li>
+        <li><strong>Lugar sem eco.</strong> Cômodo com cortina, sofá ou tapete é melhor.</li>
+        <li><strong>Nas configurações da câmera:</strong> 1080p ou 4K, 30 quadros por segundo (fps) e HDR desligado.</li>
+      </ul>
+    </div>
+
+    <div class="workflow">
+      <div class="workflow-step"><div class="step-number">1</div><div class="step-content">
+        <h4>Grave um teste de 10 segundos</h4>
+        <p>Passe o arquivo para a pasta deste vídeo no computador e peça, trocando o nome do arquivo:</p>
+        <div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-edicao Mede este teste de gravação e me diz o que ajustar: teste.mov</pre></div>
+        <p>Olhe também se você gostou da sua aparência e do seu tom. É melhor descobrir agora do que com o vídeo pronto.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">2</div><div class="step-content">
+        <h4>Grave o texto inteiro, de 2 a 3 vezes</h4>
+        <p>Use um aplicativo de teleprompter com o texto de <span class="mono">teleprompter.txt</span>. Olhe para a lente e faça 2 segundos de silêncio entre os blocos.</p>
+        <p><strong>Errou? Não pare de gravar.</strong> Respire e repita a frase inteira. O Claude corta o erro e escolhe a melhor leitura.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
+        <h4>Passe os vídeos para o computador</h4>
+        <p>Use cabo, <span data-so="mac">AirDrop, </span>Google Drive ou outra nuvem. <strong>Não use WhatsApp:</strong> ele reduz a qualidade.</p>
+        <p>Coloque os arquivos na pasta <span class="mono">gravacao</span>, que já existe dentro da pasta deste vídeo. Se não achar, peça ao Claude: <strong>"Abre a pasta de gravação deste vídeo para mim."</strong></p>
+      </div></div>
+    </div>
+    <label class="concluir"><input type="checkbox" data-passo="5"><span>Terminei o passo 5: a gravação está na pasta</span></label>
+  </div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section class="section" id="passo-6">
+  <div class="container">
+    <div class="section-number">Passo 6 · a cada vídeo</div>
+    <h2>Edição</h2>
+    <p class="section-lead">O Claude faz o trabalho e para em três momentos para você decidir.</p>
+
+    <p>Troque <span class="mono">AAAA-MM-DD-nome</span> pelo nome da pasta do seu vídeo, como <span class="mono">2026-12-28-lente-suja</span>:</p>
+    <div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-edicao A gravação da peça AAAA-MM-DD-nome está pronta. Edita para mim.</pre></div>
+
+    <div class="workflow">
+      <div class="workflow-step"><div class="step-number">1</div><div class="step-content">
+        <h4>Aprove o plano</h4>
+        <p>O Claude transcreve a sua fala, corta erros e pausas e mostra o que vai aparecer em cada momento do vídeo. Aprove ou peça mudanças. Na primeira vez, ele baixa mais 1,5 GB para transcrever a sua voz.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">2</div><div class="step-content">
+        <h4>Assista à prévia, com som</h4>
+        <p>O Claude mede o vídeo e olha imagens paradas, mas <strong>não assiste nem escuta</strong>. Ritmo, graça e som dependem de você. Diga o segundo e o problema:</p>
+        <ul class="fala">
+          <li>"No segundo 12, a imagem entra tarde."</li>
+          <li>"Aos 8 segundos, prefiro o meu rosto em vez da lista."</li>
+          <li>"A música está alta."</li>
+          <li>"A legenda escreveu errado o nome da empresa: é Fulana."</li>
+        </ul>
+        <p>Peça quantos ajustes quiser. A sua gravação original nunca é alterada.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
+        <h4>Aprove o final e escolha a capa</h4>
+        <p>Quando gostar, responda: <strong>"Aprovado, gera o final."</strong> Ele cria o vídeo e mostra opções de capa.</p>
+      </div></div>
+    </div>
+
+    <div class="deve"><b>O que você recebe, na pasta <span class="mono">saida</span> deste vídeo</b><p>O vídeo final em <span class="mono">.mp4</span>, a capa em <span class="mono">capa.jpg</span> e um relatório com o texto de todas as legendas, para você conferir a escrita.</p></div>
+    <label class="concluir"><input type="checkbox" data-passo="6"><span>Terminei o passo 6: assisti com som e aprovei</span></label>
+  </div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section class="section" id="passo-7">
+  <div class="container">
+    <div class="section-number">Passo 7 · a cada vídeo</div>
+    <h2>Publicação</h2>
+    <p class="section-lead">Quem publica é você, pelo celular. O mesmo vídeo serve para o Instagram, o TikTok e o YouTube Shorts.</p>
+
+    <h3>Antes de postar</h3>
+    <ul class="confere">
+      <li><label><input type="checkbox"><span>Assisti ao vídeo inteiro, com som, no celular</span></label></li>
+      <li><label><input type="checkbox"><span>Li todas as legendas</span></label></li>
+      <li><label><input type="checkbox"><span>O texto do post tem as fontes e os créditos das imagens</span></label></li>
+      <li><label><input type="checkbox"><span>Quem aparece no vídeo autorizou</span></label></li>
+      <li><label><input type="checkbox"><span>Sei se preciso ligar o rótulo de IA ou de publicidade (veja abaixo)</span></label></li>
+    </ul>
+
+    <h3>Leve o vídeo para o celular</h3>
+    <p>Passe o vídeo final e a <span class="mono">capa.jpg</span> por cabo, <span data-so="mac">AirDrop, </span>Google Drive ou outra nuvem, e salve os dois na galeria. Não use WhatsApp. Leve também o texto de <span class="mono">legenda.txt</span>: mande para você por e-mail ou por um aplicativo de notas e copie no celular.</p>
+
+    <div class="abas"><a href="#instagram">Instagram</a><a href="#tiktok">TikTok</a><a href="#youtube">YouTube Shorts</a></div>
+
+    <h3 id="instagram">Instagram</h3>
+    <ol>
+      <li>Toque em <strong>Criar</strong> e depois em <strong>REEL</strong>.</li>
+      <li>Toque no <strong>rolo da câmera</strong> e escolha o seu vídeo.</li>
+      <li>Toque em <strong>Avançar</strong>. Não acrescente música, texto nem legenda automática: o vídeo já tem.</li>
+      <li>Toque em <strong>Avançar</strong> de novo e em <strong>Editar capa</strong>. Adicione a <span class="mono">capa.jpg</span> do seu dispositivo.</li>
+      <li>Cole o texto do post.</li>
+      <li>Se for o caso, ligue <strong>Adicionar rótulo de IA</strong>.</li>
+      <li>Toque em <strong>Compartilhar</strong>.</li>
+    </ol>
+
+    <h3 id="tiktok">TikTok</h3>
+    <ol>
+      <li>Toque no botão <strong>+</strong>, na parte de baixo, e em <strong>Carregar</strong>. Escolha o seu vídeo.</li>
+      <li>Toque em <strong>Avançar</strong>, sem acrescentar som nem texto.</li>
+      <li>Cole o texto do post na descrição.</li>
+      <li>Toque em <strong>Selecionar capa</strong>, escolha um momento do vídeo e toque em <strong>Salvar</strong>.</li>
+      <li>Confira quem pode ver a publicação: o TikTok repete a escolha do post anterior.</li>
+      <li>Se for o caso, toque em <strong>Mais opções</strong> e ligue <strong>conteúdo gerado por IA</strong>.</li>
+      <li>Toque em <strong>Publicar</strong>.</li>
+    </ol>
+
+    <h3 id="youtube">YouTube Shorts</h3>
+    <ol>
+      <li>No aplicativo do YouTube, toque em <strong>Criar</strong> e em <strong>Enviar um vídeo</strong>. Escolha o seu vídeo.</li>
+      <li>Toque em <strong>Avançar</strong> e depois em <strong>Próxima</strong>.</li>
+      <li>Escreva um título de até 100 caracteres. O gancho do vídeo costuma servir.</li>
+      <li>Escolha a privacidade e, em <strong>Selecionar público</strong>, diga se o vídeo é ou não para crianças.</li>
+      <li>Toque em <strong>Enviar</strong>.</li>
+    </ol>
+    <p>Para trocar a capa ou declarar uso de IA, use o aplicativo <strong>YouTube Studio</strong>. A capa própria exige uma conta verificada.</p>
+
+    <h3>Preciso ligar o rótulo de IA?</h3>
+    <p>As três redes pedem o rótulo quando a IA criou ou alterou bastante algo que <strong>parece real</strong>.</p>
+    <div class="rolar"><table>
+      <thead><tr><th>O seu vídeo tem</th><th>Rótulo</th></tr></thead>
+      <tbody>
+        <tr><td>Voz artificial que parece de uma pessoa</td><td><strong>Sim</strong></td></tr>
+        <tr><td>Imagem ou vídeo realista gerado por IA</td><td><strong>Sim</strong></td></tr>
+        <tr><td>Você falando, com cortes, legendas e ajuste de cor</td><td>Não</td></tr>
+        <tr><td>Desenhos e animações que ninguém confunde com a realidade</td><td>Não</td></tr>
+        <tr><td>Fundo trocado por um cenário realista</td><td>Na dúvida, ligue</td></tr>
+      </tbody>
+    </table></div>
+    <p>Se alguém pagou ou deu algo em troca do vídeo, ligue também a opção de parceria paga ou publicidade da rede.</p>
+
+    <h3>Depois de alguns dias, traga os números</h3>
+    <p>É assim que as próximas pautas melhoram. Troque pelos números do seu vídeo:</p>
+    <div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-roteiro O vídeo da lente teve 3.200 views, 58% de pulo nos 3 segundos e 41 envios. Registra e me diz o que aprendemos.</pre></div>
+    <label class="concluir"><input type="checkbox" data-passo="7"><span>Terminei o passo 7: o meu vídeo está no ar</span></label>
+  </div>
+</section>
+
+<!-- ===== PRÓXIMOS ===== -->
+<section class="section" id="proximos">
+  <div class="container">
+    <div class="section-number">Do segundo vídeo em diante</div>
+    <h2>Folha rápida</h2>
+    <p class="section-lead">Os passos 1 a 3 já estão feitos. Agora é só isto.</p>
+    <div class="workflow">
+      <div class="workflow-step"><div class="step-number">1</div><div class="step-content"><h4>Abra o terminal, entre na pasta e chame o Claude</h4>
+        <div class="code" data-so="mac"><span class="onde">No terminal do Mac</span><pre>cd ~/Movies/meus-reels
+claude</pre></div>
+        <div class="code" data-so="win"><span class="onde">No PowerShell</span><pre>cd "$HOME\Videos\meus-reels"
+claude</pre></div>
+        <div class="code" data-so="linux"><span class="onde">No terminal do Linux</span><pre>cd ~/meus-reels
+claude</pre></div></div></div>
+      <div class="workflow-step"><div class="step-number">2</div><div class="step-content"><h4>Peça as pautas, escolha uma e aprove o roteiro</h4><p>Volte ao <a href="#passo-4">passo 4</a> para copiar o pedido.</p></div></div>
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content"><h4>Grave e coloque os arquivos na pasta</h4><p>De 2 a 3 vezes, repetindo a frase quando errar.</p></div></div>
+      <div class="workflow-step"><div class="step-number">4</div><div class="step-content"><h4>Peça a edição, assista com som e aprove</h4><p>Volte ao <a href="#passo-6">passo 6</a> para copiar o pedido.</p></div></div>
+      <div class="workflow-step"><div class="step-number">5</div><div class="step-content"><h4>Publique e, dias depois, traga os números</h4></div></div>
+    </div>
+
+    <h3>Outras coisas que você pode pedir</h3>
+    <div class="rolar"><table>
+      <thead><tr><th>Você quer</th><th>Escreva para o Claude</th></tr></thead>
+      <tbody>
+        <tr><td>Vídeo só com a sua voz, sem rosto</td><td>"Quero este roteiro narrado, sem o meu rosto. O áudio é voz.m4a."</td></tr>
+        <tr><td>Terminar no CapCut</td><td>"Cria o projeto no CapCut com o nome Lente v1."</td></tr>
+        <tr><td>Trocar o fundo</td><td>"Troca o fundo por esta imagem. Testa num trecho antes."</td></tr>
+        <tr><td>Editar sem ter roteiro</td><td>"Tenho esta gravação, sem roteiro. Transcreve e me ajuda a montar."</td></tr>
+        <tr><td>Continuar outro dia</td><td>"Continua a peça AAAA-MM-DD-nome de onde parou."</td></tr>
+      </tbody>
+    </table></div>
+    <p>A troca de fundo é a etapa mais demorada: pode passar de uma hora.</p>
+
+    <h3>Atualizar as skills</h3>
+    <p>De vez em quando, rode os dois comandos, um por vez. Depois, feche e abra o Claude.</p>
+    <div class="code"><span class="onde">No terminal, fora do Claude</span><pre>claude plugin marketplace update reels-kit</pre></div>
+    <div class="code"><span class="onde">No terminal, fora do Claude</span><pre>claude plugin update reels@reels-kit</pre></div>
+  </div>
+</section>
+
+<!-- ===== OUTROS PROGRAMAS ===== -->
+<section class="section" id="outros">
+  <div class="container">
+    <div class="section-number">Alternativas</div>
+    <h2>Usar em outro programa</h2>
+    <p class="section-lead">Este manual usa o Claude Code no terminal, o único lugar em que as skills já foram testadas. Elas seguem um <a href="https://agentskills.io">formato aberto</a>, que outros programas também leem.</p>
+
+    <div class="rolar"><table>
+      <thead><tr><th>Onde</th><th>Roteiro</th><th>Edição do vídeo</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#outros-code">Aplicativo do Claude, aba Code, ou VS Code</a></td><td>Sim</td><td>Sim</td></tr>
+        <tr><td><a href="#outros-chat">Claude no navegador, no chat do aplicativo ou no Cowork</a></td><td>Sim</td><td><strong>Não</strong></td></tr>
+        <tr><td><a href="#outros-agentes">Codex, Cursor, Antigravity ou GitHub Copilot</a></td><td>Compatível</td><td>Compatível</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Sim</strong> e <strong>não</strong> seguem a documentação do Claude. <strong>Compatível</strong> quer dizer que o programa lê o mesmo formato e trabalha no seu computador, mas o resultado pode mudar, porque o modelo de IA pode ser outro.</p>
+
+    <h3 id="outros-code">Aplicativo do Claude (aba Code) ou VS Code</h3>
+    <p>É o mesmo Claude Code, sem a janela do terminal. O que você instalou no <a href="#passo-1">passo 1</a> já vale para os dois. No aplicativo, abra a aba <strong>Code</strong>, escolha rodar no seu computador (<strong>Local</strong>) e abra a sua pasta de vídeos. Os pedidos deste manual são os mesmos.</p>
+
+    <h3 id="outros-chat">Claude no navegador, no chat ou no Cowork</h3>
+    <p>Serve para pauta e roteiro. A edição não funciona ali, porque precisa das ferramentas instaladas no seu computador.</p>
+    <ol>
+      <li>Nas configurações do Claude, deixe ligada a <strong>execução de código e criação de arquivos</strong>.</li>
+      <li>Abra <a href="https://claude.ai/customize">claude.ai/customize</a> e vá em <strong>Plugins</strong>.</li>
+      <li>Clique em <strong>Add</strong>, em <strong>Add marketplace</strong> e em <strong>Add from a repository</strong>. Escreva <span class="mono">daniellins/reels-kit</span>.</li>
+      <li>Adicione o plugin <strong>reels</strong> e peça: "Quero criar o meu perfil de Reels."</li>
+      <li>No final, peça para baixar o <span class="mono">reels-perfil.json</span> e guarde. No chat, <strong>anexe esse arquivo em cada conversa nova</strong>, para não responder tudo de novo.</li>
+    </ol>
+    <p>Para editar depois no computador, baixe também o <span class="mono">roteiro.json</span> da peça.</p>
+
+    <h3 id="outros-agentes">Codex, Cursor, Antigravity ou GitHub Copilot</h3>
+    <p>Esses programas leem as skills de uma pasta dentro da sua pasta de trabalho. Você precisa do Git, instalado no <a href="#passo-1">passo 1</a>.</p>
+    <div class="workflow">
+      <div class="workflow-step"><div class="step-number">1</div><div class="step-content">
+        <h4>Entre na sua pasta de vídeos</h4>
+        <p>Use o comando <span class="mono">cd</span> do <a href="#passo-2">passo 2</a>.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">2</div><div class="step-content">
+        <h4>Baixe e copie as três skills</h4>
+        <div class="code" data-so="mac linux"><span class="onde">No terminal, dentro da sua pasta</span><pre>git clone --depth 1 https://github.com/daniellins/reels-kit.git ~/.reels-skills
+mkdir -p .agents/skills
+cp -R ~/.reels-skills/skills/* .agents/skills/</pre></div>
+        <div class="code" data-so="win"><span class="onde">No PowerShell, dentro da sua pasta</span><pre>git clone --depth 1 https://github.com/daniellins/reels-kit.git "$HOME\.reels-skills"
+New-Item -ItemType Directory -Force .agents\skills
+Copy-Item -Recurse -Force "$HOME\.reels-skills\skills\*" .agents\skills\</pre></div>
+        <p>No <strong>GitHub Copilot</strong>, troque <span class="mono">.agents</span> por <span class="mono">.github</span> nas duas últimas linhas. Copie sempre as três skills juntas, porque uma usa arquivos da outra.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
+        <h4>Abra o programa nessa pasta e chame a skill</h4>
+        <p>Os pedidos deste manual continuam valendo. Só muda o começo:</p>
+        <div class="rolar"><table>
+          <thead><tr><th>Programa</th><th>No lugar de <span class="mono">/reels:reels-roteiro</span>, escreva</th></tr></thead>
+          <tbody>
+            <tr><td>Codex</td><td><span class="mono">$reels-roteiro</span></td></tr>
+            <tr><td>Cursor, Antigravity e GitHub Copilot</td><td><span class="mono">/reels-roteiro</span></td></tr>
+          </tbody>
+        </table></div>
+        <p>Vale o mesmo para <span class="mono">reels-preparar</span> e <span class="mono">reels-edicao</span>. Se o atalho não aparecer, peça por escrito: "Usa a skill reels-roteiro."</p>
+      </div></div>
+    </div>
+    <p>Para atualizar, baixe a versão nova e copie de novo:</p>
+    <div class="code" data-so="mac linux"><span class="onde">No terminal, dentro da sua pasta</span><pre>git -C ~/.reels-skills pull
+cp -R ~/.reels-skills/skills/* .agents/skills/</pre></div>
+    <div class="code" data-so="win"><span class="onde">No PowerShell, dentro da sua pasta</span><pre>git -C "$HOME\.reels-skills" pull
+Copy-Item -Recurse -Force "$HOME\.reels-skills\skills\*" .agents\skills\</pre></div>
+    <p>O preço e o plano de cada programa são os dele. A conta do Claude só é necessária para usar o Claude.</p>
+  </div>
+</section>
+
+<!-- ===== AJUDA ===== -->
+<section class="section" id="ajuda">
+  <div class="container">
+    <div class="section-number">Ajuda</div>
+    <h2>Se algo der errado</h2>
+    <p class="section-lead">Se o Claude já abre no seu computador, copie a mensagem de erro, cole na conversa e pergunte: "O que eu faço?". Isso resolve a maioria dos casos. Para o resto:</p>
+
+    <h3>Na instalação</h3>
+    <details><summary>O terminal diz que não encontrou o comando claude</summary><div><p>Feche todas as janelas do terminal e abra uma nova. Se continuar, siga a <a href="https://code.claude.com/docs/en/troubleshoot-install">página oficial de solução de problemas</a> (em inglês).</p></div></details>
+    <details data-so="mac"><summary>O Mac diz que não encontrou o comando brew</summary><div><p>Faltou o final da instalação do Homebrew. Rode a instalação de novo, procure o trecho <strong>Next steps</strong> e cole as linhas que ele mostrar.</p></div></details>
+    <details data-so="win"><summary>O Windows diz que não reconhece o winget</summary><div><p>Abra a Microsoft Store, procure <strong>Instalador de Aplicativo</strong> e atualize. Se não puder, baixe o <a href="https://git-scm.com/install/windows">Git</a> e o <a href="https://www.python.org/downloads/">Python 3.12</a> pelos sites oficiais.</p></div></details>
+    <details><summary>O repositório não foi encontrado</summary><div><p>Confira se o nome está escrito assim: <span class="mono">daniellins/reels-kit</span>. Se estiver, veja se a internet funciona e se a rede da empresa não bloqueia o GitHub.</p></div></details>
+    <details><summary>A instalação parou no meio</summary><div><p>Rode de novo: o que já foi baixado é aproveitado. Rede de empresa pode bloquear os downloads. Tente em casa ou pela internet do celular.</p></div></details>
+
+    <h3>No uso</h3>
+    <details><summary>Escrevo /reels: e nada aparece</summary><div><p>Feche o Claude com <span class="mono">/exit</span> e abra de novo. Para conferir a instalação, rode <span class="mono">claude plugin list</span> no terminal e procure <span class="mono">reels@reels-kit</span>.</p></div></details>
+    <details><summary>Ele diz que não achou o meu perfil</summary><div><p>Você abriu o Claude em outra pasta. Saia com <span class="mono">/exit</span> e siga o primeiro item da <a href="#proximos">folha rápida</a>.</p></div></details>
+    <details><summary>Ele diz que o perfil está incompleto</summary><div><p>É uma proteção. Responda às perguntas que faltam e confirme.</p></div></details>
+    <details><summary>Falta um programa</summary><div><div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-preparar Vê o que está pendente e resolve.</pre></div></div></details>
+
+    <h3>No vídeo</h3>
+    <details><summary>O título parece cortado em cima</summary><div><p>Aumente a janela do player: a barra dela cobre o topo do vídeo. Se continuar cortado, diga o segundo ao Claude.</p></div></details>
+    <details><summary>Uma palavra foi cortada</summary><div><p>Diga o segundo e a palavra que faltou. Ele ajusta o corte.</p></div></details>
+    <details><summary>A imagem saiu espelhada</summary><div><p>Peça: "A imagem está espelhada. Desfaz."</p></div></details>
+
+    <h3>Seus dados</h3>
+    <p>A edição acontece no seu computador, e a gravação não é enviada a serviços de edição. O Claude lê, durante a conversa, os textos e algumas imagens do vídeo. As buscas de pauta e de imagem passam pela internet. Os serviços opcionais recebem o que você mandar gerar.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong>Manual do plugin reels</strong> · versão 0.3.0<br>
+    Skills e manual criados por <a href="https://github.com/daniellins">Daniel Lins da Silva</a><br><br>
+    Botões das redes sociais conferidos em 28/12/2026 nas centrais de ajuda do
+    <a href="https://help.instagram.com/225190788256708/?cms_platform=iphone-app&amp;locale=pt_BR">Instagram</a>, do
+    <a href="https://support.tiktok.com/pt_BR/using-tiktok/creating-videos/making-a-post">TikTok</a> e do
+    <a href="https://support.google.com/youtube/answer/12779649?hl=pt-BR">YouTube</a>. Os aplicativos mudam: se um nome for diferente, procure o mais parecido.<br>
+    Regras de IA: <a href="https://help.instagram.com/761121959519495/?cms_platform=iphone-app&amp;locale=pt_BR">Instagram</a>,
+    <a href="https://support.tiktok.com/pt_BR/using-tiktok/creating-videos/ai-generated-content">TikTok</a>,
+    <a href="https://support.google.com/youtube/answer/14328491?hl=pt-BR">YouTube</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var raiz = document.documentElement, todos = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var guarda = { ler: function (k) { try { return localStorage.getItem('manual-reels-' + k); } catch (e) { return null; } },
+                 por: function (k, v) { try { localStorage.setItem('manual-reels-' + k, v); } catch (e) {} } };
+  raiz.classList.add('js');
+
+  // computador
+  function sistema(s) {
+    raiz.setAttribute('data-sistema', s); guarda.por('so', s);
+    todos('[data-escolhe]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.escolhe === s); });
+  }
+  var ua = navigator.userAgent;
+  sistema(guarda.ler('so') || (/Windows/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac'));
+  todos('[data-escolhe]').forEach(function (b) { b.onclick = function () { sistema(b.dataset.escolhe); }; });
+
+  // copiar
+  todos('.code').forEach(function (c) {
+    var b = document.createElement('button'), pre = c.querySelector('pre');
+    b.type = 'button'; b.textContent = 'Copiar'; c.appendChild(b);
+    function pronto(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copiar'; }, 1800); }
+    function reserva() {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      pronto(document.execCommand('copy') ? 'Copiado' : 'Selecionado');
+    }
+    b.onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(function () { pronto('Copiado'); }, reserva);
+      else reserva();
+    };
+  });
+
+  // progresso
+  todos('[data-passo],[data-salva]').forEach(function (x) {
+    var k = x.dataset.passo ? 'p' + x.dataset.passo : x.dataset.salva;
+    var a = x.dataset.passo && document.querySelector('.barra a[href="#passo-' + x.dataset.passo + '"]');
+    function pinta() { if (a) a.classList.toggle('feito', x.checked); }
+    x.checked = guarda.ler(k) === '1'; pinta();
+    x.onchange = function () { guarda.por(k, x.checked ? '1' : '0'); pinta(); };
+  });
+  if ('IntersectionObserver' in window) {
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { document.querySelector('.barra a[href="#' + e.target.id + '"]').classList.toggle('aqui', e.isIntersecting); });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    todos('section[id^="passo-"]').forEach(function (s) { o.observe(s); });
+  }
+})();
+</script>
+</body>
 </html>

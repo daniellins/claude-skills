@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s testes
-      - run: python -m compileall -q plugins
+      - run: python -m compileall -q skills ferramentas
   motions:
     runs-on: ubuntu-latest
     env:
@@ -31,9 +31,9 @@ jobs:
           node-version: "22"
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: instala o essencial, confere e desenha de verdade
-        run: python plugins/reels/skills/reels-edicao/scripts/ambiente.py --instalar
+        run: python skills/reels-edicao/scripts/ambiente.py --instalar
       - name: tipos das cenas
         run: |
-          cp -r plugins/reels/skills/reels-edicao/assets/motions/src ~/.reels-kit/motions/src
+          cp -r skills/reels-edicao/assets/motions/src ~/.reels-kit/motions/src
           cd ~/.reels-kit/motions && npx tsc --noEmit -p .
-      - run: node plugins/reels/skills/reels-edicao/scripts/validar_cena.mjs plugins/reels/skills/reels-edicao/assets/exemplo/cenas
+      - run: node skills/reels-edicao/scripts/validar_cena.mjs skills/reels-edicao/assets/exemplo/cenas

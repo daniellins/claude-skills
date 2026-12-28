@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-SK = RAIZ / "plugins" / "reels" / "skills" / "reels-roteiro"
+SK = RAIZ / "skills" / "reels-roteiro"
 PERFIL, ROTEIRO = SK / "scripts" / "perfil.py", SK / "scripts" / "roteiro.py"
 EXEMPLO = json.loads((SK / "assets" / "exemplo" / "roteiro.json").read_text(encoding="utf-8"))
 RESPOSTAS = {

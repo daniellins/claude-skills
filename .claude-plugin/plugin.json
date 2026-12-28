@@ -1,11 +1,13 @@
 {
   "name": "reels",
   "description": "Reels do tema ao vídeo pronto: pesquisa, roteiro e edição, no perfil de quem usa.",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "author": {
     "name": "Daniel Lins da Silva",
     "url": "https://github.com/daniellins"
   },
+  "homepage": "https://daniellins.github.io/reels-kit/",
+  "repository": "https://github.com/daniellins/reels-kit",
   "license": "MIT",
   "keywords": [
     "reels",

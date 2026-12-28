@@ -2,7 +2,7 @@
 
 Criado por [Daniel Lins da Silva](https://github.com/daniellins).
 
-Este manual leva você da instalação ao vídeo publicado. **Nunca usou o Claude Code ou o terminal?** Use o [manual ilustrado](https://daniellins.github.io/claude-skills/reels/): ele explica cada clique, com botões de copiar.
+Este manual leva você da instalação ao vídeo publicado. **Nunca usou o Claude Code ou o terminal?** Use o [manual ilustrado](https://daniellins.github.io/reels-kit/): ele explica cada clique, com botões de copiar.
 
 Siga na ordem na primeira vez. Depois, use só a [folha rápida](#folha-rápida) do final.
 
@@ -36,17 +36,17 @@ Separe também, se tiver: o logo, as cores e a fonte da sua marca, uma foto sua 
 **Você faz.** Abra o terminal e rode, uma linha por vez:
 
 ```
-claude plugin marketplace add daniellins/claude-skills
-claude plugin install reels@claude-skills
+claude plugin marketplace add daniellins/reels-kit
+claude plugin install reels@reels-kit
 ```
 
-**Deve acontecer.** Cada linha termina com uma confirmação. Para conferir, rode `claude plugin list` e procure `reels@claude-skills`.
+**Deve acontecer.** Cada linha termina com uma confirmação. Para conferir, rode `claude plugin list` e procure `reels@reels-kit`.
 
 **Para atualizar depois:**
 
 ```
-claude plugin marketplace update claude-skills
-claude plugin update reels@claude-skills
+claude plugin marketplace update reels-kit
+claude plugin update reels@reels-kit
 ```
 
 Se o Claude Code estiver aberto, feche e abra de novo depois de instalar ou atualizar.
@@ -242,7 +242,7 @@ Quem publica é você. Antes, confira:
 - [ ] Marquei o rótulo de IA ou de publicidade, se for o caso
 - [ ] Quem aparece no vídeo autorizou
 
-O passo a passo de cada rede, com os nomes dos botões, está no [manual ilustrado](https://daniellins.github.io/claude-skills/reels/#passo-7).
+O passo a passo de cada rede, com os nomes dos botões, está no [manual ilustrado](https://daniellins.github.io/reels-kit/#passo-7).
 
 **Rótulo de IA.** Instagram, TikTok e YouTube pedem o rótulo quando a IA criou ou alterou bastante algo que parece real: voz artificial, imagem ou vídeo realista gerado. Cortes, legendas e animações não pedem.
 
@@ -274,22 +274,22 @@ As skills seguem o [formato aberto Agent Skills](https://agentskills.io). Só o 
 | Claude no navegador, no chat ou no Cowork | sim | não: precisa das ferramentas do seu computador |
 | Codex, Cursor, Antigravity e GitHub Copilot | compatível, ainda sem teste | compatível, ainda sem teste |
 
-**Claude no navegador, no chat ou no Cowork.** Em [claude.ai/customize](https://claude.ai/customize), abra Plugins, *Add*, *Add marketplace*, *Add from a repository*, escreva `daniellins/claude-skills` e adicione o plugin **reels**. A execução de código precisa estar ligada. No final do onboarding, baixe o `reels-perfil.json` e anexe em cada conversa nova do chat.
+**Claude no navegador, no chat ou no Cowork.** Em [claude.ai/customize](https://claude.ai/customize), abra Plugins, *Add*, *Add marketplace*, *Add from a repository*, escreva `daniellins/reels-kit` e adicione o plugin **reels**. A execução de código precisa estar ligada. No final do onboarding, baixe o `reels-perfil.json` e anexe em cada conversa nova do chat.
 
 **Codex, Cursor e Antigravity.** Dentro da sua pasta de trabalho, no Mac ou no Linux:
 
 ```
-git clone --depth 1 https://github.com/daniellins/claude-skills.git ~/.reels-skills
+git clone --depth 1 https://github.com/daniellins/reels-kit.git ~/.reels-skills
 mkdir -p .agents/skills
-cp -R ~/.reels-skills/plugins/reels/skills/* .agents/skills/
+cp -R ~/.reels-skills/skills/* .agents/skills/
 ```
 
 No Windows (PowerShell):
 
 ```
-git clone --depth 1 https://github.com/daniellins/claude-skills.git "$HOME\.reels-skills"
+git clone --depth 1 https://github.com/daniellins/reels-kit.git "$HOME\.reels-skills"
 New-Item -ItemType Directory -Force .agents\skills
-Copy-Item -Recurse -Force "$HOME\.reels-skills\plugins\reels\skills\*" .agents\skills\
+Copy-Item -Recurse -Force "$HOME\.reels-skills\skills\*" .agents\skills\
 ```
 
 No **GitHub Copilot**, troque `.agents` por `.github`. Copie sempre as três skills juntas. No lugar de `/reels:reels-roteiro`, escreva `$reels-roteiro` no Codex e `/reels-roteiro` nos outros.
@@ -299,7 +299,7 @@ No **GitHub Copilot**, troque `.agents` por `.github`. Copie sempre as três ski
 | O que aconteceu | O que fazer |
 |---|---|
 | `/reels:` não aparece no Claude Code | feche e abra o Claude Code; confira com `claude plugin list` |
-| O repositório não foi encontrado na instalação | confira o nome, `daniellins/claude-skills`, e se a rede não bloqueia o GitHub |
+| O repositório não foi encontrado na instalação | confira o nome, `daniellins/reels-kit`, e se a rede não bloqueia o GitHub |
 | Ele diz que o onboarding está incompleto | é a proteção funcionando: responda às perguntas que faltam |
 | Ele não acha o perfil | abra o Claude Code dentro da pasta `meus-reels` |
 | Falta um programa | `/reels:reels-preparar Vê o que está pendente e resolve.` |
