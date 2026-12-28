@@ -8,7 +8,11 @@ loadFont({family: 'Fraunces', url: staticFile('fonts/Fraunces.ttf'), weight: '10
 
 export type Marca = {fundo?: string; texto?: string; destaque?: string; sobre?: string; fonte?: string};
 
+/** estilo de animação do vídeo: motions desenhados, 3D ou 3D com luz e tecido mais fiéis (e render mais longo) */
+export type Animacao = 'padrao' | '3d-simples' | '3d-premium';
+
 export const tema = {
+  animacao: '3d-simples' as Animacao,   // quem escolhe é o plano da peça; numa cena 3D, 'padrao' desenha como '3d-simples'
   escuro: '#10131A',      // fundo
   claro: '#FFFFFF',       // texto
   destaque: '#2F6FED',    // destaque

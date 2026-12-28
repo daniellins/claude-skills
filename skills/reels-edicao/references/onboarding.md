@@ -20,6 +20,7 @@ O perfil (`reels-perfil.json`) fica na pasta de trabalho da pessoa e é o mesmo 
 | `pexels` | banco gratuito, exige chave dela (`chaves.py`) |
 | `web` | outros sites, só com autorização ou como citação, caso a caso |
 
-6. Grave (`perfil.py gravar campo "valor"`), mostre tudo (`mostrar`), inclusive os padrões que ela não escolheu, e só depois do "sim" rode `confirmar`.
+6. Pergunte se ela quer um **estilo de animação** fixo (`producao.animacao`): `padrao`, `3d-simples`, `3d-premium` ou `perguntar`. Explique em uma frase cada (`references/estilos-de-animacao.md`) e recomende `perguntar` a quem está começando: a cada Reel com motion você sugere o melhor.
+7. Grave (`perfil.py gravar campo "valor"`), mostre tudo (`mostrar`), inclusive os padrões que ela não escolheu, e só depois do "sim" rode `confirmar`.
 
 Chave de API nunca entra no perfil, no roteiro nem na conversa: a pessoa a digita num terminal dela, com `python3 <skill>/scripts/chaves.py definir NOME`.

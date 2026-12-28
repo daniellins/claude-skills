@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Baixa e prepara as pessoas usadas nas cenas 3D (cerca de 170 MB baixados, 15 MB guardados em ~/.reels-kit/3d).
+"""Baixa e prepara as pessoas usadas nas cenas 3D (cerca de 230 MB baixados, 22 MB guardados em ~/.reels-kit/3d).
 
 Uso: python modelos3d.py               baixa o que falta e confere
      python modelos3d.py --conferir    só confere: sai com 0 se está pronto
-Origem: Microsoft Rocketbox, licença MIT (github.com/microsoft/Microsoft-Rocketbox): dois atletas com esqueleto e movimentos
-captados de pessoas reais. A versão é fixa e cada arquivo é conferido pela assinatura. As máscaras separam camisa, calção,
-meias e detalhes, para a cena vestir a pessoa com as cores do perfil, sem marca nem patrocinador.
+Origens, com versão fixa e cada arquivo conferido pela assinatura:
+- Microsoft Rocketbox, licença MIT (github.com/microsoft/Microsoft-Rocketbox): dois atletas, dois rostos juvenis com expressão e
+  movimentos captados de pessoas reais. As máscaras separam camisa, calção, meias e detalhes, para a cena vestir a pessoa com as
+  cores do perfil, sem marca nem patrocinador.
+- CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), na conversão BVH de Bruce Hahne: chute, arremesso, marcação e
+  freada captados. Uso livre em pesquisa e em projetos comerciais, conforme o READMEFIRST da conversão, guardado junto.
 """
 import concurrent.futures as cf
 import hashlib
@@ -43,13 +46,38 @@ TEXTURAS = {
     "atleta-b-rosto-relevo": (T3 + "head_normal.tga", "465b2f0a2b877006486bed46e13631ea93d7469c"),
     "atleta-b-cabelo": (T3 + "opacity_color.tga", "7cc874572152015161e98069bd1400dc301b6ebd"),
 }
+CRIANCA = "Assets/Avatars/Children/"
+MODELOS |= {
+    "rosto-menino-a.fbx": (CRIANCA + "Male_Child_01/Export/Male_Child_01_facial.fbx", "d9f79aaf4cd610f14f6cea4c53b709614835fa8c"),
+    "rosto-menino-b.fbx": (CRIANCA + "Male_Child_02/Export/Male_Child_02_facial.fbx", "fba813068626d76c1440b313836b80c83ad55d3b"),
+}
+C1, C2 = CRIANCA + "Male_Child_01/Textures/cm001_", CRIANCA + "Male_Child_02/Textures/cm012_"
+TEXTURAS |= {
+    "rosto-menino-a": (C1 + "head_color.tga", "aa7d4cb1931eab13a6227562038b1ecb34110dbb"),
+    "rosto-menino-a-relevo": (C1 + "head_normal.tga", "9c72c998d9e4e7704ae15ac2dbfd38a9fdc6fbc2"),
+    "rosto-menino-b": (C2 + "head_color.tga", "899fac07d89cf85696beb33ee0b782a6056420f3"),
+    "rosto-menino-b-relevo": (C2 + "head_normal.tga", "8ba1f8002f94f8dca163cd68be0608ac9e06bb16"),
+}
+# movimentos captados que a Rocketbox não tem
+VERSAO_CMU = "09a07f54f3bbb58797325f009282d0b2048a2871"
+BASE_CMU = f"https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/{VERSAO_CMU}/"
+MOVIMENTOS = {
+    "chutar.bvh": ("data/011/11_01.bvh", "33b5e4f725cc674f316f88e5d420453f71ec6116"),
+    "chutar-2.bvh": ("data/010/10_03.bvh", "2fcb456f8ba5f1c54a665370aa8eba9edb87242a"),
+    "arremessar.bvh": ("data/124/124_01.bvh", "5cdb0a5b53cb7bd37c22fe1e7ca453145be6eef8"),
+    "marcar.bvh": ("data/078/78_28.bvh", "979bdafd190ab2fb77babeefbf39b8ea3383c179"),
+    "frear.bvh": ("data/127/127_05.bvh", "a840db01c7cb300556fdd9ea3e654b504ea3f63e"),
+    "LICENCA-cmu.txt": ("READMEFIRST.txt", "99201529aa794a4fcb2a58696bebe9a5418dddd1"),
+}
 LADO = 1024
+# muda sozinha quando a lista muda: quem baixou uma versão antiga baixa de novo
+LISTA = hashlib.sha1(json.dumps([VERSAO, VERSAO_CMU, MODELOS, TEXTURAS, MOVIMENTOS, LADO], sort_keys=True).encode()).hexdigest()
 
 
-def baixar(caminho, sha):
+def baixar(caminho, sha, base=BASE):
     for tentativa in range(3):
         try:
-            b = urllib.request.urlopen(urllib.request.Request(BASE + caminho, headers={"User-Agent": "reels-kit"}), timeout=120).read()
+            b = urllib.request.urlopen(urllib.request.Request(base + caminho, headers={"User-Agent": "reels-kit"}), timeout=120).read()
             break
         except OSError:
             if tentativa == 2:
@@ -106,7 +134,7 @@ def textura(nome):
 
 
 def esperados():
-    f = [*MODELOS]
+    f = [*MODELOS, *MOVIMENTOS]
     for n in TEXTURAS:
         f += [f"{n}.png"] if n.endswith("cabelo") else [f"{n}.jpg"]
         f += [f"{n}-mascara.png", f"{n}-detalhe.png"] if n.endswith("corpo") else []
@@ -115,7 +143,7 @@ def esperados():
 
 def pronto():
     v = DEST / "versao.json"
-    return v.exists() and json.loads(v.read_text(encoding="utf-8")).get("versao") == VERSAO and all((DEST / f).exists() for f in esperados())
+    return v.exists() and json.loads(v.read_text(encoding="utf-8")).get("lista") == LISTA and all((DEST / f).exists() for f in esperados())
 
 
 def main():
@@ -125,16 +153,17 @@ def main():
         print("modelos 3D prontos em" if pronto() else "faltam os modelos 3D. Rode: python modelos3d.py. Pasta:", DEST)
         sys.exit(not pronto())
     DEST.mkdir(parents=True, exist_ok=True)
-    print("baixando cerca de 170 MB da Microsoft Rocketbox (licença MIT)...", flush=True)
+    print("baixando cerca de 230 MB: Microsoft Rocketbox (licença MIT) e movimentos da CMU (uso livre)...", flush=True)
     with cf.ThreadPoolExecutor(6) as ex:
         fs = {ex.submit(lambda n=n, c=c, s=s: (DEST / n).write_bytes(baixar(c, s))): n for n, (c, s) in MODELOS.items()}
+        fs |= {ex.submit(lambda n=n, c=c, s=s: (DEST / n).write_bytes(baixar(c, s, BASE_CMU))): n for n, (c, s) in MOVIMENTOS.items()}
         fs |= {ex.submit(textura, n): n for n in TEXTURAS}
         for f in cf.as_completed(fs):
             f.result()
             print("  ok", fs[f], flush=True)
     lic = urllib.request.urlopen(BASE + "LICENSE.md", timeout=60).read()
     (DEST / "LICENCA-rocketbox.md").write_bytes(lic)
-    (DEST / "versao.json").write_text(json.dumps(dict(versao=VERSAO, origem="https://github.com/microsoft/Microsoft-Rocketbox", licenca="MIT")) + "\n", encoding="utf-8")
+    (DEST / "versao.json").write_text(json.dumps(dict(lista=LISTA, versao=[VERSAO, VERSAO_CMU], origem=["https://github.com/microsoft/Microsoft-Rocketbox", "https://mocap.cs.cmu.edu"], licenca=["MIT", "uso livre, ver LICENCA-cmu.txt"])) + "\n", encoding="utf-8")
     print("prontos em", DEST)
 
 

@@ -7,7 +7,7 @@ Há quatro níveis. Suba de nível quando a ideia pedir:
 1. **Cena pronta:** rápida, para lista, número, passos, comparação.
 2. **Cena visual:** ícone 3D, esquema, imagem, vídeo ou Lottie no centro, com 1 a 3 palavras.
 3. **Cena própria** em TSX: um cenário com ação e câmera, feito para aquela fala. É o que separa um vídeo marcante de um slide. Faça pelo menos uma por vídeo, no momento mais importante.
-4. **Cena 3D realista** com `@kit/3d`: objeto, lugar ou pessoa em ação, com luz, foco e movimento de câmera de cinema. Só quando ver a coisa acontecendo explica melhor que um desenho. Leia `references/3d-realista.md` antes.
+4. **Cena 3D realista** com `@kit/3d`: objeto, lugar ou pessoa em ação, com luz, foco e movimento de câmera de cinema. Só com o estilo `3d-simples` ou `3d-premium` escolhido (`references/estilos-de-animacao.md`) e quando ver a coisa acontecendo explica melhor que um desenho. Leia `references/3d-realista.md` antes.
 
 ## Âncoras
 Em `dados`, qualquer campo `em` (ou que termine em `Em`) aceita a **palavra falada** ou o segundo, contado do início do plano. `[palavra]` entre colchetes recebe a cor de destaque. `icone` usa o nome do Lucide em inglês (`Camera`, `Sun`, `Timer`).

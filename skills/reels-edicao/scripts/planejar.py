@@ -67,10 +67,14 @@ def main():
     plano = dict(titulo=dict(linhas=r.get("gancho_tela", []), selo=r.get("selo", ""), segundos=3.0),
                  trilha=pc.cfg("producao.trilha", "calma"), fecho=r.get("fecho") or pc.cfg("formato.fecho", "cartao"),
                  palavras_destaque=r.get("palavras_destaque", []), grafia={}, planos=planos)
+    if (pc.cfg("producao.animacao") or "perguntar") != "perguntar":
+        plano = dict(animacao=pc.cfg("producao.animacao"), **plano)
     gravar_json(destino, plano)
     print(f"plano.json criado com {len(planos)} planos")
     for f in falta:
         print("sem imagem ainda, entrou cena provisória:", f)
+    if "animacao" not in plano:
+        print("Estilo de animação ainda não escolhido: python estilo.py <peca>")
     print("Confira os tempos com: python montar.py <peca> --tabela")
 
 

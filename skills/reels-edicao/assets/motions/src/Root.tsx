@@ -38,7 +38,7 @@ export const SOBRE: Record<string, [Comp, object]> = {
 };
 
 // os dados de exemplo só entram no Studio e nas amostras: no vídeo, motion.py manda exemplo: false
-const comMarca = (C: Comp, amostra: object): Comp => ({marca, segundos, tamanho, exemplo, ...p}) => { aplicarMarca(marca); return <C {...(exemplo ? amostra : {})} {...p} />; };
+const comMarca = (C: Comp, amostra: object): Comp => ({marca, animacao, segundos, tamanho, exemplo, ...p}) => { aplicarMarca(marca); tema.animacao = animacao ?? '3d-simples'; return <C {...(exemplo ? amostra : {})} {...p} />; };
 const Uma: React.FC<{id: string; c: Comp}> = ({id, c}) => (
   <Composition id={id} component={c} width={1080} height={1920} fps={tema.fps} durationInFrames={120} defaultProps={{segundos: 4, tamanho: 'cheio', exemplo: true} as Record<string, unknown>}
     calculateMetadata={({props: p}) => ({durationInFrames: Math.max(1, Math.round(Number(p.segundos ?? 4) * tema.fps)), height: alturaDe(p.tamanho as string)})} />

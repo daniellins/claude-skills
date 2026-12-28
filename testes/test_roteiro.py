@@ -64,6 +64,22 @@ class Onboarding(Base):
         for campo, valor in (("marca.cor_destaque", "amarelo"), ("objetivo.principal", "fama"), ("campo.inexistente", "x")):
             self.assertNotEqual(self.roda(PERFIL, "gravar", campo, valor)[0], 0, campo)
 
+    def test_estilo_de_animacao_e_opcional(self):
+        self.preencher()
+        self.roda(PERFIL, "confirmar")
+        arq = self.d / "reels-perfil.json"
+        perfil = json.loads(arq.read_text(encoding="utf-8"))
+        self.assertEqual(perfil["producao"]["animacao"], "perguntar")
+        del perfil["producao"]["animacao"]                      # perfil criado antes de o campo existir
+        arq.write_text(json.dumps(perfil), encoding="utf-8")
+        self.assertEqual(self.roda(PERFIL, "checar", "--skill", "edicao")[0], 0)
+        for estilo in ("padrao", "3d-simples", "3d-premium", "perguntar"):
+            self.assertEqual(self.roda(PERFIL, "gravar", "producao.animacao", estilo)[0], 0, estilo)
+        self.assertNotEqual(self.roda(PERFIL, "gravar", "producao.animacao", "4d")[0], 0)
+
+    def test_perfil_py_igual_nas_duas_skills(self):
+        self.assertEqual(PERFIL.read_bytes(), (RAIZ / "skills" / "reels-edicao" / "scripts" / "perfil.py").read_bytes())
+
     def test_edicao_exige_as_quatro_cores(self):
         cores = [k for k in RESPOSTAS if k.startswith("marca.cor_")]
         self.assertEqual(len(cores), 4)

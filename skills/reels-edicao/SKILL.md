@@ -34,8 +34,9 @@ Leia também o `aprendizados.md` ao lado do perfil.
 ## 2. Plano
 
 1. `<py> <skill>/scripts/planejar.py <peca>` cria o `plano.json`, um rascunho.
-2. **Edite o plano.** O rascunho só garante que nada quebra. Siga `references/plano-de-edicao.md` para ritmo e âncoras, `references/motions.md` para as cenas (inclua ao menos uma **cena própria** no momento mais importante) e `references/broll-e-direitos.md` para imagens reais.
-3. `<py> <skill>/scripts/montar.py <peca> --tabela` mostra os tempos sem gerar vídeo.
+2. **Estilo de animação.** O Reel tem motion? `<py> <skill>/scripts/estilo.py <peca>` diz se a pessoa já escolheu. Se não, pergunte antes de criar as cenas: **padrão, 3D simples ou 3D premium**, com a sua sugestão para este Reel, o motivo e o tempo de cada um. Grave com `--usar`, e com `--sempre` só se ela quiser o mesmo em todos. Como sugerir: `references/estilos-de-animacao.md`.
+3. **Edite o plano.** O rascunho só garante que nada quebra. Siga `references/plano-de-edicao.md` para ritmo e âncoras, `references/motions.md` para as cenas (inclua ao menos uma **cena própria** no momento mais importante) e `references/broll-e-direitos.md` para imagens reais.
+4. `<py> <skill>/scripts/montar.py <peca> --tabela` mostra os tempos sem gerar vídeo.
 
 **Parada 1:** mostre a tabela em linguagem comum (o que aparece em cada momento) e as imagens escolhidas com a origem. Siga se a pessoa aprovar, ou direto se `regras.aprovacao` dispensar.
 
@@ -87,6 +88,7 @@ Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizado
 | `references/onboarding.md` | perfil ausente ou incompleto |
 | `references/receber-material.md` | ao receber gravação ou roteiro |
 | `references/plano-de-edicao.md` | ao editar o `plano.json` |
+| `references/estilos-de-animacao.md` | antes de criar cenas: padrão, 3D simples ou 3D premium |
 | `references/motions.md` | ao criar ou ajustar cenas |
 | `references/3d-realista.md` | antes de qualquer cena 3D com objeto, lugar ou pessoa em ação |
 | `references/broll-e-direitos.md` | ao buscar imagem, vídeo ou print |

@@ -120,6 +120,9 @@ CAMPOS = [
     ("producao.broll", "lista", EDI, ["commons", "arquivo"],
      "De onde podem vir imagens: commons (livre), pexels (grátis, exige chave), arquivo (suas), web (com permissão ou citação)?",
      "define o que posso buscar sem perguntar", '["commons", "pexels", "arquivo"]'),
+    ("producao.animacao", "opcao:perguntar|padrao|3d-simples|3d-premium", (), "perguntar",
+     "Qual estilo de animação usar sempre: padrão, 3D simples ou 3D premium? Ou prefere que eu pergunte a cada Reel, com uma sugestão?",
+     "muda o visual das cenas de ação e o tempo para desenhar o vídeo", "perguntar"),
     # regras
     ("regras.fonte_obrigatoria", "sim_nao", ROT, True, "Todo número e fato precisa de fonte com data?",
      "recomendo que sim: um erro nos comentários custa mais que o alcance", "true"),
