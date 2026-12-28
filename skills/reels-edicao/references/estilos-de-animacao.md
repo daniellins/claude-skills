@@ -42,7 +42,7 @@ Medido num Apple M4 com 16 GB, em dezembro de 2026, no mesmo Reel de 42 s com 21
 
 | Estilo | Render por segundo de cena | Reel completo, sem cache | Cobrança |
 |---|---|---|---|
-| Padrão | 1,7 s | não medido nesta comparação | zero |
+| Padrão | 1,7 s | 1 min 05 s | zero |
 | 3D simples | 13,6 s | 5 min 49 s | zero |
 | 3D premium | 78 s | 28 min 24 s | zero |
 
