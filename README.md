@@ -7,8 +7,8 @@
 Skills em português para o [Claude Code](https://claude.com/claude-code). Cada uma ensina o Claude a fazer um trabalho completo, com método, ferramentas e conferência, e começa conhecendo quem vai usar.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/demonstracao.png">
-  <img src="docs/img/demonstracao.webp" alt="Quatro trechos de um Reel sobre IA para negócios: gancho com título, documento com a frase grifada, cartões conferidos um a um e chamada final com checklist, sempre com o autor falando e legenda na tela">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/reel-ia-negocios.png">
+  <img src="docs/img/reel-ia-negocios.webp" alt="Quatro trechos de um Reel sobre IA para negócios: gancho com título, documento com a frase grifada, cartões conferidos um a um e chamada final com checklist, sempre com o autor falando e legenda na tela">
 </picture>
 
 <sub>Trechos de um Reel publicado pelo autor, feito com o processo que deu origem ao plugin <code>reels</code>. As cores são da marca do autor; nos seus vídeos, elas vêm do seu perfil.</sub>
