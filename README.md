@@ -18,7 +18,7 @@ Roteiro e edição se ligam por um arquivo, o `roteiro.json`. Dá para usar só 
 
 **Primeira vez?** Siga o manual, da instalação ao vídeo publicado:
 
-- **[Manual em HTML](reels-manual.html)**, para quem nunca usou o Claude Code. Baixe o arquivo (botão *Download raw file*) e abra no navegador.
+- **[Manual ilustrado](https://daniellins.github.io/claude-skills/reels-manual.html)**, para quem nunca usou o Claude Code. Abre direto no navegador.
 - **[Manual em texto](MANUAL.md)**, para ler aqui mesmo.
 
 No Claude Code:
