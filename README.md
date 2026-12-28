@@ -8,10 +8,10 @@ Skills em português para o [Claude Code](https://claude.com/claude-code). Cada 
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/demonstracao.png">
-  <img src="docs/img/demonstracao.webp" alt="Quatro trechos de vídeos verticais gerados pela skill: título, lente de celular em close, lista de passos e comparação em 2.5D, em duas identidades visuais">
+  <img src="docs/img/demonstracao.webp" alt="Quatro trechos de um Reel sobre IA para negócios: gancho com título, documento com a frase grifada, cartões conferidos um a um e chamada final com checklist, sempre com o autor falando e legenda na tela">
 </picture>
 
-<sub>Trechos gerados pelo plugin <code>reels</code> a partir do roteiro de exemplo, com duas marcas fictícias. As cores vêm do perfil de cada pessoa.</sub>
+<sub>Trechos de um Reel publicado pelo autor, feito com o processo que deu origem ao plugin <code>reels</code>. As cores são da marca do autor; nos seus vídeos, elas vêm do seu perfil.</sub>
 
 ## Plugins
 
