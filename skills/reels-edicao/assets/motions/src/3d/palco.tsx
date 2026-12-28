@@ -16,7 +16,8 @@ export type Cor3D = {exposicao?: number; contraste?: number; saturacao?: number;
 export type Cena3D = {cena: THREE.Scene; camera: THREE.PerspectiveCamera; atualizar: (t: number) => void;
   /** distância do foco, em metros, no segundo t */ foco?: (t: number) => number;
   /** luzes que projetam sombra: o tamanho da fonte (userData.tamanho, em metros) amacia a sombra */ luzes?: THREE.Light[];
-  /** segundos em que a câmera corta: o obturador não atravessa o corte, senão as duas imagens se misturam num quadro */ cortes?: number[]};
+  /** segundos em que a câmera corta: o obturador não atravessa o corte, senão as duas imagens se misturam num quadro */ cortes?: number[];
+  /** quanto a imagem sobe, em fração da altura (0.1 = 192 px), sem mudar a perspectiva: tira a ação de trás da legenda */ subir?: (t: number) => number};
 export type Ctx3D = {renderer: THREE.WebGLRenderer; largura: number; altura: number; dur: number; fps: number};
 
 // amostras: qualidade; obturador: fração do quadro com a lente aberta; abertura: raio da lente, em metros
@@ -85,11 +86,12 @@ class Motor {
     this.mat.uniforms.k.value = 1 / amostras;
     let de = Math.max(0, t - obturador / fps / 2), ate = t + obturador / fps / 2;
     for (const x of c.cortes ?? []) { if (x <= t) de = Math.max(de, x); else ate = Math.min(ate, x - 1e-4); }
+    const sobe = (c.subir?.(t) ?? 0) * h;
     for (let i = 0; i < amostras; i++) {
       c.atualizar(de + ((i + 0.5) / amostras) * (ate - de));
       const luzes = (c.luzes ?? []).map((l) => [l, l.position.clone()] as const);
       luzes.forEach(([l], j) => { const a = halton(i + 1, 5) * 6.2832 + j * 1.7, m = Math.sqrt(halton(i + 1, 7)) * ((l.userData.tamanho as number) ?? 0); l.position.x += Math.cos(a) * m; l.position.y += Math.sin(a) * m; });
-      cam.aspect = w / h; cam.setViewOffset(w, h, halton(i + 1, 2) - 0.5, halton(i + 1, 3) - 0.5, w, h); cam.updateMatrixWorld(true);
+      cam.aspect = w / h; cam.setViewOffset(w, h, halton(i + 1, 2) - 0.5, halton(i + 1, 3) - 0.5 + sobe, w, h); cam.updateMatrixWorld(true);
       if (abertura > 0 && c.foco) {   // a câmera anda na lente e a projeção compensa: só o plano do foco fica parado
         const a = i * 2.39996, m = Math.sqrt((i + 0.5) / amostras) * abertura, x = Math.cos(a) * m, y = Math.sin(a) * m, d = Math.max(0.2, c.foco(t));
         const alto = 2 * d * Math.tan((cam.fov * Math.PI) / 360) / cam.zoom;
