@@ -9,6 +9,7 @@ O código das cenas é MIT, como o resto do repositório. O que vem de terceiros
 | `public/fonts/Fraunces.ttf` | The Fraunces Project Authors | SIL OFL 1.1 (`Fraunces-OFL.txt`) |
 | `public/sfx/whoosh.wav` | "Woosh", de 1bob, freesound.org/s/831936 | CC0 |
 | `public/sfx/mouse-click.wav` | "Mouse Click Sound", de Pixeliota, freesound.org/s/678248 | CC0 |
+| pessoas e movimentos das cenas 3D (não estão nesta pasta: `modelos3d.py` baixa para `~/.reels-kit/3d`) | Microsoft Rocketbox, github.com/microsoft/Microsoft-Rocketbox | MIT (a licença vai junto) |
 | `public/sfx/falha.wav` | sintetizado com ffmpeg para este projeto | MIT |
 
 Os pacotes instalados por `ambiente.py` (Remotion, React, Three.js, Lucide e outros) não estão nesta pasta e seguem a licença de cada um.

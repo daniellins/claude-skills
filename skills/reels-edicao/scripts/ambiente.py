@@ -4,7 +4,7 @@
 Uso: python ambiente.py                        confere e lista pendências, com o comando que resolve cada uma
      python ambiente.py --testar               confere e ainda desenha um quadro de motion e um trecho com legenda, de verdade
      python ambiente.py --instalar             instala o essencial: Python da skill, transcrição e Remotion (cerca de 2 GB)
-     python ambiente.py --instalar --fundo --presenca --capcut     inclui os opcionais pedidos
+     python ambiente.py --instalar --fundo --presenca --capcut --3d     inclui os opcionais pedidos
      python ambiente.py --instalar --tudo      essencial e todos os opcionais (cerca de 5 GB)
      python ambiente.py --json                 o mesmo resultado, para o Claude ler
 Tudo fica em ~/.reels-kit. Sai com 0 se o essencial está pronto e 1 se há pendência. O ffmpeg e o Node são programas do sistema:
@@ -31,7 +31,7 @@ VECTCUT = "48f8ff9155f4fae37bc8896c57c580cf91c4132a"                 # versão t
 FFMPEG = {"Darwin": "brew install ffmpeg-full && brew link --force ffmpeg-full", "Windows": "winget install Gyan.FFmpeg"}.get(SO, "sudo apt install ffmpeg")
 NODE = {"Darwin": "brew install node", "Windows": "winget install OpenJS.NodeJS.LTS"}.get(SO, "https://nodejs.org (versão 18 ou mais nova)")
 INST = "python ambiente.py --instalar"
-OPCOES = {"--instalar", "--tudo", "--fundo", "--presenca", "--capcut", "--testar", "--json"}
+OPCOES = {"--instalar", "--tudo", "--fundo", "--presenca", "--capcut", "--3d", "--testar", "--json"}
 
 
 def roda(*a, **k):
@@ -85,6 +85,8 @@ def instalar(quer):
     tentar("Remotion (motions)", instalar_remotion)
     if quer("capcut") and PY.exists():
         tentar("Projetos do CapCut (VectCutAPI)", instalar_vectcut)
+    if quer("3d") and PY.exists():
+        tentar("Pessoas para cenas 3D", lambda: subprocess.run([str(PY), str(AQUI / "modelos3d.py")], check=True))
 
 
 def instalar_python(quer):
@@ -173,6 +175,8 @@ def conferir(testar=False):
     item("opcional", "medição de presença (mediapipe)", importa("mediapipe"), INST + " --presenca", "mede olhar, gesto e tom na gravação")
     item("opcional", "projetos do CapCut (VectCutAPI)", (CAPCUT / "create_draft.py").exists() and importa("flask", "json5"), INST + " --capcut",
          "abre a edição no CapCut em trilhas")
+    item("opcional", "pessoas para cenas 3D", roda(meu_python(), AQUI / "modelos3d.py", "--conferir").returncode == 0, INST + " --3d",
+         "jogador e figurante com movimento real nas cenas 3D (baixa 170 MB, guarda 15 MB)")
     sys.path.insert(0, str(AQUI))
     from chaves import SERVICOS, tem
     for n, (serve, onde) in SERVICOS.items():

@@ -17,6 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import modelos3d
 from comum import FPS, SKILL, Peca, argumentos, fonte_marca, gravar_json
 
 CODIGO = SKILL / "assets" / "motions"
@@ -104,6 +105,10 @@ def preparar(pc, tsx=()):
     (publico / "marca").mkdir(exist_ok=True)
     f = fonte_marca(pc)[0]
     shutil.copy2(f, publico / "marca" / f.name)
+    if any("carregarElenco" in pc.arquivo(t).read_text(encoding="utf-8") for t in tsx):
+        if not modelos3d.pronto():
+            sys.exit("a cena usa pessoas em 3D e os modelos ainda não foram baixados. Rode: python modelos3d.py")
+        shutil.copytree(modelos3d.DEST, publico / "3d", dirs_exist_ok=True)
     linhas = ["import {registrar} from '@kit/Root';"]
     for i, t in enumerate(tsx):
         linhas.append(f"import P{i} from {json.dumps(pc.arquivo(t).as_posix())};")
@@ -147,6 +152,8 @@ def chamar(trab, publico, cenas):
     log = []
     for linha in p.stdout:
         log.append(linha)
+        if linha.startswith('{"medida3d"'):
+            print("  " + linha.strip(), flush=True)
         if linha.startswith('{"pronta"'):
             d = json.loads(linha)
             print(f"  motion {Path(d['pronta']).name.split('.')[0]}: {d['quadros']} quadros", flush=True)

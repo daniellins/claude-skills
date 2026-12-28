@@ -24,8 +24,10 @@ const serveUrl = await bundle({
   webpackOverride: (c) => ({...c, resolve: {...c.resolve, modules: [path.join(p.kit, 'node_modules'), 'node_modules'],
     alias: {...(c.resolve?.alias ?? {}), '@kit$': path.join(aqui, 'src', 'kit.ts'), '@kit': path.join(aqui, 'src')}}}),
 });
+const medidas = new Set();
 for (const c of p.cenas) {
-  const comum = {serveUrl, inputProps: c.props, chromiumOptions, logLevel: 'error', ...nav};
+  const comum = {serveUrl, inputProps: c.props, chromiumOptions, logLevel: 'error', timeoutInMilliseconds: 180000, ...nav,
+    onBrowserLog: (l) => { if (l.text.startsWith('{"medida3d"') && !medidas.has(c.saida)) { medidas.add(c.saida); console.log(l.text); } }};
   const composition = await selectComposition({...comum, id: c.id});
   if (c.quadro !== undefined) {
     await renderStill({...comum, composition, output: c.saida, frame: Math.min(c.quadro, composition.durationInFrames - 1), imageFormat: 'png'});
