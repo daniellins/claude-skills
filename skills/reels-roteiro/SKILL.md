@@ -40,6 +40,7 @@ Leia `references/pesquisa-e-pauta.md`.
 
 1. `python3 <skill>/scripts/roteiro.py novo pecas/AAAA-MM-DD-slug` cria o `roteiro.json`.
 2. Escreva a fala corrida primeiro, na voz do perfil. Depois divida em blocos, com `intencao`, `estado`, `texto_tela` e `visual`.
+   Em `visual`, descreva **o que acontece na tela**, não o tipo de gráfico ("o celular cai no bolso e a lente embaça", e não "lista de lugares"). Pergunte antes se existe a coisa real: `broll` para foto e vídeo, `documento` quando a fala cita pesquisa, notícia ou lei, com a frase exata a grifar em `busca`. `cena` é para ação ou ideia que precisa ser desenhada. A mistura depende do conteúdo.
 3. Capa, CTA e legenda do post: `references/legenda-cta-capa.md`.
 4. `python3 <skill>/scripts/roteiro.py conferir pecas/.../roteiro.json`. Corrija todo erro e avalie cada aviso.
 5. Faça a revisão de conteúdo de `references/revisao.md`. A conferência automática não julga se o roteiro é bom.

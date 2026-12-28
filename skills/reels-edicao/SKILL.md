@@ -11,7 +11,7 @@ Recebe `roteiro.json` e os vídeos em `gravacao/`. Entrega `saida/<slug>.mp4`, `
 
 ## 0. Portões
 
-1. **Perfil:** `python3 <skill>/scripts/perfil.py checar --skill edicao`. Saiu com 1? Faça o onboarding de `references/onboarding.md` antes de qualquer edição, mesmo com pressa. Não preencha por suposição.
+1. **Perfil:** de dentro da pasta de trabalho da pessoa, `python3 <skill>/scripts/perfil.py checar --skill edicao`. Saiu com 1? Faça o onboarding de `references/onboarding.md` antes de qualquer edição, mesmo com pressa. Não preencha por suposição.
 2. **Computador:** `python3 <skill>/scripts/ambiente.py`. Se houver pendência, siga a skill `reels-preparar`: explica, pede autorização, instala e testa. O script informa qual Python usar: chame-o de `<py>` nas etapas abaixo.
 3. **Material:** `references/receber-material.md`. Sem vídeo em `gravacao/`, diga a pasta exata onde a pessoa deve colocar. Sem `roteiro.json`, monte um a partir do texto da pessoa ou da transcrição e peça que ela confirme.
 
@@ -35,8 +35,12 @@ Leia também o `aprendizados.md` ao lado do perfil.
 
 1. `<py> <skill>/scripts/planejar.py <peca>` cria o `plano.json`, um rascunho.
 2. **Estilo de animação.** O Reel tem motion? `<py> <skill>/scripts/estilo.py <peca>` diz se a pessoa já escolheu. Se não, pergunte antes de criar as cenas: **padrão, 3D simples ou 3D premium**, com a sua sugestão para este Reel, o motivo e o tempo de cada um. Grave com `--usar`, e com `--sempre` só se ela quiser o mesmo em todos. Como sugerir: `references/estilos-de-animacao.md`.
-3. **Edite o plano.** O rascunho só garante que nada quebra. Siga `references/plano-de-edicao.md` para ritmo e âncoras, `references/motions.md` para as cenas (inclua ao menos uma **cena própria** no momento mais importante) e `references/broll-e-direitos.md` para imagens reais.
-4. `<py> <skill>/scripts/montar.py <peca> --tabela` mostra os tempos sem gerar vídeo.
+3. **Leia `references/qualidade.md`, sempre.** A qualidade é a mesma em todo Reel e em qualquer estilo; a forma muda com o conteúdo. A primeira versão mostrada já é a caprichada.
+4. **Edite o plano.** O rascunho só guarda lugar: o que vem marcado como `provisoria` precisa ser trocado. Decida bloco a bloco o que mostrar: a coisa real (foto, vídeo, documento com o trecho grifado na fala), uma ação desenhada, texto ou só o rosto. `references/plano-de-edicao.md` traz ritmo e âncoras, `references/motions.md` as cenas e `references/broll-e-direitos.md` as imagens reais.
+5. Tire a tira de cada cena (`motion.py --amostra ... --tira 8`, com `--alto` no plano C), escreva os três pontos mais fracos e conserte.
+6. `<py> <skill>/scripts/montar.py <peca> --tabela` mostra os tempos e a composição sem gerar vídeo. Cada `ATENÇÃO` é uma pergunta: responda para si mesmo antes de seguir.
+
+A gravação ainda não chegou? Dá para adiantar as cenas: estime 2,6 palavras por segundo, ponha esses segundos como valor inicial das propriedades `...Em` e deixe a palavra falada no `plano.json`. Os tempos se acertam sozinhos depois da etapa 1. A tabela do `montar.py` só funciona com a fala pronta.
 
 **Parada 1:** mostre a tabela em linguagem comum (o que aparece em cada momento) e as imagens escolhidas com a origem. Siga se a pessoa aprovar, ou direto se `regras.aprovacao` dispensar.
 
@@ -89,6 +93,7 @@ Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizado
 | `references/receber-material.md` | ao receber gravação ou roteiro |
 | `references/plano-de-edicao.md` | ao editar o `plano.json` |
 | `references/estilos-de-animacao.md` | antes de criar cenas: padrão, 3D simples ou 3D premium |
+| `references/qualidade.md` | sempre, antes de decidir o que aparece na tela |
 | `references/motions.md` | ao criar ou ajustar cenas |
 | `references/3d-realista.md` | antes de qualquer cena 3D com objeto, lugar ou pessoa em ação |
 | `references/broll-e-direitos.md` | ao buscar imagem, vídeo ou print |
@@ -98,4 +103,4 @@ Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizado
 | `references/25d-text-and-reveals.md` | texto de impacto e revelações |
 | `references/25d-game-techniques.md` | isométrico, Mode 7, raycasting, sprites |
 | `references/problemas.md` | quando algo falha ou a pessoa reclama |
-| `assets/exemplo/` | roteiro, plano e cena própria (`cenas/lente.tsx` e, em 3D, `cenas/lente3d.tsx`) fictícios completos |
+| `assets/exemplo/` | roteiro, plano e cenas próprias fictícios completos (`cenas/lente3d.tsx` é a versão em 3D) |

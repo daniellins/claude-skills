@@ -13,6 +13,7 @@ import sys
 from PIL import ImageFont
 
 import cenas
+import composicao
 import imagens
 import motion
 import som
@@ -97,8 +98,10 @@ def resolver(pc, plano, tempo, cortes):
         for i, (x, y) in enumerate(zip(lim, lim[1:])):
             out.append({**p, "q0": x, "q1": y, "zoom": z if i % 2 == 0 else (z + 0.12 if z < 1.1 else z - 0.12)})
     for p in out:
-        if p["estado"] != "A" and p["fonte"]["tipo"] == "cena":
+        if p["estado"] != "A" and p["fonte"]["tipo"] in ("cena", "documento"):
             ancorar(p["fonte"].get("dados", {}), p, tempo)
+            if p["fonte"].get("grifosEm"):                    # a palavra em que cada trecho grifado é falado
+                ancorar(p["fonte"], p, tempo)
     return out, total, fim_fala, sobre
 
 
@@ -136,6 +139,30 @@ def ancorar(d, p, tempo):
             d["t"] = d["em"]                               # nome usado pelas cenas em HTML
 
 
+def citados(d):
+    """arquivos de broll/ usados dentro dos dados de uma cena"""
+    if isinstance(d, dict):
+        d = list(d.values())
+    if isinstance(d, list):
+        return [x for v in d for x in citados(v)]
+    return [d.split("/", 1)[1]] if isinstance(d, str) and d.startswith("broll/") else []
+
+
+def documento(arq, f):
+    """página com trecho grifado vira cena, para o grifo passar na palavra falada; None se não há trecho ou Remotion"""
+    lado = arq.with_suffix(".json")
+    if arq.suffix.lower() in VIDEOS or not lado.exists() or not motion.pronto():
+        return None
+    d = ler_json(lado)
+    trechos = d.get("trechos") or ([dict(caixas=d["caixas"])] if d.get("caixas") else [])
+    if not trechos:
+        return None
+    g = f.get("grifosEm") or []
+    larg, alt, escuro = imagens.medidas(arq, [c for t in trechos for c in t["caixas"]])
+    return dict(tipo="cena", cena="documento", dados=dict(src=str(arq), largura=larg, altura=alt, escuro=escuro,
+                                                         trechos=[dict(caixas=t["caixas"]) for t in trechos], grifosEm=g if isinstance(g, list) else [g]))
+
+
 def fontes_visuais(pc, ps):
     """arquivo de imagem de cada plano B e C, com o crédito"""
     reg = ler_json(pc.broll / "creditos.json") if (pc.broll / "creditos.json").exists() else {}
@@ -145,8 +172,11 @@ def fontes_visuais(pc, ps):
             continue
         f, alto, dur = p["fonte"], p["estado"] == "C", (p["q1"] - p["q0"]) / FPS
         if f["tipo"] == "cena":
+            usados = citados(f.get("dados", {}))
+            sem += [n for n in usados if n not in reg]
+            f.setdefault("credito", " · ".join(dict.fromkeys(c for n in usados if (c := (reg.get(n) or {}).get("credito")))))
             jobs.append((f, alto, dur))
-            donos.append(p)
+            donos.append((p, f))
             continue
         arq = pc.arquivo(f["arquivo"])
         c = reg.get(arq.name)
@@ -154,13 +184,17 @@ def fontes_visuais(pc, ps):
             sem.append(arq.name)
             continue
         p["credito"] = f.get("credito", c.get("credito", ""))
+        if cena := documento(arq, f):
+            jobs.append((cena, alto, dur))
+            donos.append((p, dict(credito=p["credito"])))
+            continue
         p["arq"] = arq if arq.suffix.lower() in VIDEOS else imagens.animar(pc, arq, alto, dur, f.get("foco"))
         p["animado"] = p["arq"] != arq
     if sem:
         sys.exit("imagem sem origem registrada: " + ", ".join(sorted(set(sem))) + "\nRegistre com: python broll.py <peca> registrar <arquivo> "
                  "--credito \"...\" --licenca \"...\"")
-    for p, s in zip(donos, cenas.desenhar(pc, jobs) if jobs else []):
-        p["arq"], p["animado"], p["credito"] = s, True, p["fonte"].get("credito", "")
+    for (p, f), s in zip(donos, cenas.desenhar(pc, jobs) if jobs else []):
+        p["arq"], p["animado"], p["credito"] = s, True, f.get("credito", "")
 
 
 def filtro_rosto(cortes, p, larg, alt):
@@ -354,11 +388,18 @@ def main():
     tem_motion, estilo = bool(sobre) or any(map(eh_motion, ps)), motion.animacao(pc)
     if tem_motion:
         print("estilo de animação:", estilo or "não escolhido")
+    resumo, avisos = composicao.ler(ps, FPS, pc.roteiro.get("fontes") or [], narrado(pc), bool(pc.cfg("producao.broll", [])))
+    print("composição:", resumo)
+    for x in avisos:
+        print("ATENÇÃO:", x)
     if a.tabela:
         return
     if tem_motion and not estilo:
         sys.exit("falta escolher o estilo de animação deste Reel (padrao, 3d-simples ou 3d-premium). Veja os tempos com: python estilo.py <peca>\n"
                  "e grave a escolha da pessoa com: python estilo.py <peca> --usar <estilo>")
+    if not a.previa and any(p.get("provisoria") for p in ps):
+        sys.exit("o plano ainda tem cena provisória do rascunho. Troque por ação desenhada ou material real; se a cena pronta for mesmo a melhor escolha, "
+                 "apague a linha \"provisoria\" desse plano.")
     fontes_visuais(pc, ps)
     arqs = motion.renderizar(pc, [(s["fonte"], True, (s["q1"] - s["q0"]) / FPS, "alfa") for s in sobre]) if sobre else []
     print(legenda(pc, plano, ps, pal, fim, cortes), "páginas de legenda")
@@ -366,7 +407,7 @@ def main():
     # som pronto antes da imagem: juntar os dois no mesmo filtro já fez o ffmpeg descartar pedaços da voz
     evs = [("passagem", p["q0"] / FPS - 0.2, 0.10) for p, q in zip(ps[1:], ps) if p["estado"] != "A" and p["fonte"]["tipo"] == "cena" and q["estado"] == "A"
            and not som.tem_audio(p["arq"])]                # as cenas do Remotion já trazem o próprio som
-    faixas = [(p["arq"], p["q0"] / FPS, (p["q1"] - p["q0"]) / FPS) for p in ps if p["estado"] != "A" and p["fonte"]["tipo"] == "cena" and som.tem_audio(p["arq"])]
+    faixas = [(p["arq"], p["q0"] / FPS, (p["q1"] - p["q0"]) / FPS) for p in ps if p["estado"] != "A" and p["animado"] and som.tem_audio(p["arq"])]
     if ps[-1]["bloco"] == "(fecho)":
         t = ps[-1]["q0"] / FPS + 1.55
         evs += [("clique", t, 0.5), ("sino", t + 0.05, 0.22)]
@@ -409,7 +450,7 @@ def main():
     if enc.wait():
         sys.exit("ffmpeg falhou ao gravar o vídeo final")
     gravar_json(pc.trab / "planos.json", dict(total=total, fim_fala=fim_fala, fundo_trocado=bool(plano.get("fundo_trocado")), arquivo=str(destino), planos=[
-        dict(q0=p["q0"], q1=p["q1"], estado=p["estado"], bloco=p["bloco"], animado=bool(p.get("animado"))) for p in ps]))
+        dict(tipo=composicao.tipo_de(p), q0=p["q0"], q1=p["q1"], estado=p["estado"], bloco=p["bloco"], animado=bool(p.get("animado"))) for p in ps]))
     print("ok", destino)
 
 

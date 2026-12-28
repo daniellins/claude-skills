@@ -5,6 +5,8 @@ O código das cenas fica em assets/motions (na skill) e em cenas/*.tsx (na peça
 instalados por ambiente.py. Uso direto, para ver sem montar o vídeo:
   python motion.py <peca> --lista                          nomes das cenas
   python motion.py <peca> --amostra '{"cena":"passos","dados":{...}}' [--alto] [--em 2.5] [--estilo 3d-premium]
+  python motion.py <peca> --amostra '{"tsx":"cenas/x.tsx","dados":{}}' --tira 8 --dur 5 [--alto] [--de 1.2 --ate 2]     quadros da cena numa imagem só: é assim que se julga movimento
+  python motion.py <peca> --amostra '{"tsx":"cenas/x.tsx","dados":{}}' --video --dur 5 [--alto]     só essa cena, em vídeo
   python motion.py <peca> --studio                         abre o Remotion Studio no navegador
 """
 import hashlib
@@ -22,7 +24,7 @@ from comum import FPS, SKILL, Peca, argumentos, fonte_marca, gravar_json, ler_js
 
 CODIGO = SKILL / "assets" / "motions"
 KIT = Path.home() / ".reels-kit" / "motions"
-CENAS = ("frase", "lista", "passos", "numero", "comparacao", "citacao", "cartao", "texto", "visual", "objeto", "fluxo", "blocos")
+CENAS = ("frase", "lista", "passos", "numero", "comparacao", "citacao", "cartao", "texto", "visual", "objeto", "fluxo", "blocos", "documento", "anotada")
 SOBRE = ("gancho", "lateral", "destaque", "faixa")
 ESTILOS = ("padrao", "3d-simples", "3d-premium")
 CUSTOS = Path.home() / ".reels-kit" / "custos.json"
@@ -224,21 +226,57 @@ def testar(d):
             sys.exit(f"o quadro '{i}' saiu vazio")
 
 
+def nome(f):
+    return Path(f["tsx"]).stem if f.get("tsx") else f["cena"]
+
+
+def tira(pc, trab, publico, f, props, n, de, ate):
+    """n quadros espalhados pelo trecho, lado a lado, com o segundo de cada um"""
+    from PIL import Image, ImageDraw, ImageFont
+    from comum import FONTES
+    ts = [round(de + (ate - de) * (i + 0.5) / n, 2) for i in range(n)]
+    arqs = [pc.trab / f"tira-{i}.png" for i in range(n)]
+    chamar(trab, publico, [dict(id=ident(f), props=props, saida=str(s), quadro=round(t * FPS)) for t, s in zip(ts, arqs)])
+    ims = [Image.open(s).convert("RGB") for s in arqs]
+    por = 4 if ims[0].height < 1500 else 8
+    col = -(-n // -(-n // por))
+    w = 1680 // col
+    h = round(w * ims[0].height / ims[0].width)
+    folha = Image.new("RGB", (col * (w + 4), -(-n // col) * (h + 26)), (20, 20, 24))
+    d, fnt = ImageDraw.Draw(folha), ImageFont.truetype(str(FONTES / "Montserrat.ttf"), 18)
+    for i, (t, im, s) in enumerate(zip(ts, ims, arqs)):
+        x, y = i % col * (w + 4), i // col * (h + 26)
+        folha.paste(im.resize((w, h)), (x, y + 24))
+        d.text((x + 4, y + 2), f"{t:.2f} s", font=fnt, fill=(255, 255, 255))
+        im.close()
+        s.unlink()
+    out = pc.trab / f"tira-{nome(f)}.jpg"
+    folha.save(out, quality=90)
+    return out
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--testar":
         return testar(sys.argv[2])
     a = argumentos(__doc__, [("--lista", dict(action="store_true")), ("--amostra", {}), ("--alto", dict(action="store_true")),
-                             ("--em", dict(type=float, default=2.5)), ("--estilo", dict(choices=ESTILOS[1:])), ("--studio", dict(action="store_true"))])
+                             ("--em", dict(type=float, default=2.5)), ("--tira", dict(type=int, default=0)), ("--dur", dict(type=float, default=4.0)),
+                             ("--de", dict(type=float, default=0.0)), ("--ate", dict(type=float)), ("--video", dict(action="store_true")), ("--estilo", dict(choices=ESTILOS[1:])), ("--studio", dict(action="store_true"))])
     pc = Peca(a.peca)
     if a.amostra:
         f = json.loads(a.amostra)
+        if a.video:
+            s = pc.trab / f"cena-{nome(f)}.mp4"
+            shutil.copy(renderizar(pc, [(f, a.alto, a.dur, "opaco")])[0], s)
+            return print(s)
         trab, publico = preparar(pc, [f["tsx"]] if f.get("tsx") else [])
         sobre = f.get("cena") in SOBRE
         dados, _ = publicar(pc, publico, f.get("dados", {}))
         s = pc.trab / "amostra.png"
-        props = {**dados, "marca": marca(pc), "exemplo": not dados, "segundos": max(a.em + 1, 4), "tamanho": "cheio" if a.alto or sobre else "metade"}
+        props = {**dados, "marca": marca(pc), "exemplo": not dados, "segundos": a.dur if a.tira else max(a.em + 1, 4), "tamanho": "cheio" if a.alto or sobre else "metade"}
         if usa_3d(pc, f):
             props["animacao"] = a.estilo or animacao(pc) or "3d-simples"
+        if a.tira:
+            return print(tira(pc, trab, publico, f, props, a.tira, a.de, min(a.ate or a.dur, a.dur)))
         chamar(trab, publico, [dict(id=ident(f), props=props, saida=str(s), quadro=round(a.em * FPS))])
         print(s)
     elif a.studio:

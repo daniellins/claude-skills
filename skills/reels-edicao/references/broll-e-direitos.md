@@ -7,7 +7,7 @@ Comece pelo campo `visual.busca` de cada bloco. Dê o `--bloco` para o plano ach
 
 ```
 <py> <skill>/scripts/broll.py <peca> buscar "phone camera lens" --bloco causa [--fonte commons|pexels] [--tipo foto|video] [--n 4]
-<py> <skill>/scripts/broll.py <peca> pagina <url> --trecho "frase exata" --credito "Veículo, 10/02/2026" --bloco prova
+<py> <skill>/scripts/broll.py <peca> pagina <url> --trecho "frase exata" [--trecho "outra"] --credito "Veículo, 10/02/2026" --bloco prova
 <py> <skill>/scripts/broll.py <peca> pdf relatorio.pdf --pag 3 --trecho "frase exata" --credito "Instituto, 2026, p. 3" --bloco prova
 <py> <skill>/scripts/broll.py <peca> baixar <url> --trecho 01:10-01:18 --licenca "autorizado por ..." --credito "Vídeo: ..." --bloco prova
 <py> <skill>/scripts/broll.py <peca> registrar foto.jpg --licenca "foto própria" --credito ""
@@ -16,7 +16,9 @@ Comece pelo campo `visual.busca` de cada bloco. Dê o `--bloco` para o plano ach
 - Busque o **objeto**, não a ideia ("chave de fenda", não "solução"). Em inglês há mais resultado.
 - **Olhe cada arquivo** antes de usar. O nome engana. Procure marca d'água, logotipo, rosto de criança e dado pessoal.
 - Prefira 1080 de largura ou mais. Vídeo curto é esticado até 2 vezes e depois congela: escolha trecho mais longo que o plano.
-- `pagina` e `pdf` geram um print com o trecho grifado, em movimento. É a melhor prova para notícia e pesquisa. Use uma frase completa.
+- `pagina` e `pdf` guardam a página e a posição do trecho. No vídeo, ela entra inteira, a câmera vai ao trecho e o marca-texto passa na palavra falada (`grifosEm` no plano). É a melhor prova para notícia, pesquisa, lei e contrato: **se a fala cita, mostre.**
+- Mais de um trecho da mesma página: repita `--trecho`, na ordem da fala, e dê uma âncora para cada um. Escolha o pedaço que prova o que é dito, com as palavras próximas da fala. Página em outro idioma: grife o original e deixe a legenda com a fala.
+- A pessoa mandou o print pronto? `registrar print.png --caixa x0,y0,x1,y1`, em pixels da imagem, uma `--caixa` por linha de texto.
 - Faltou imagem? Peça à pessoa um vídeo de 5 segundos do celular. Quase sempre é melhor que banco.
 
 ## O que pode

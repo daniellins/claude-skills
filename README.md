@@ -1,7 +1,7 @@
 # reels-kit
 
 [![tests](https://github.com/daniellins/reels-kit/actions/workflows/testes.yml/badge.svg)](https://github.com/daniellins/reels-kit/actions/workflows/testes.yml)
-[![version](https://img.shields.io/badge/version-0.4.0%20beta-f59e0b)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.5.0%20beta-f59e0b)](CHANGELOG.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6366f1)](https://agentskills.io)
 
@@ -66,11 +66,13 @@ Before creating the scenes, the skill suggests a style for that Reel, with the r
 
 | Style | What it looks like | Render time* |
 |---|---|---|
-| Standard | graphic scenes in your brand: lists, numbers, comparisons, icons | about 1 min |
+| Standard | illustration in motion in your brand: drawn objects that react to your words, camera moves, text | about 1 min |
 | Simple 3D | people and objects in action, with captured movement, facial expression and camera focus | about 6 min |
 | Premium 3D | the same scene with moving clothes, softer light, livelier skin and denser grass | about 28 min |
 
 <sub>* A 42-second Reel with 21 seconds of 3D scenes, on an Apple M4 with 16 GB. A computer without a graphics card can take much longer. None of the three has a usage fee: everything is drawn on your computer.</sub>
+
+In any style, scenes are mixed with real photos, videos and documents when the content calls for it. If you quote a study or a news story, the page appears with the passage highlighted as you say it.
 
 ## How the kit works
 

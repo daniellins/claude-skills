@@ -2,6 +2,16 @@
 
 As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## 0.5.0, 28/12/2026
+
+- **Mudou:** o motion já sai caprichado na primeira versão, em qualquer estilo. A skill ganhou um padrão de qualidade próprio (`qualidade.md`): a forma depende do conteúdo, o acabamento não. Antes de mostrar, ela mesma revê a cena e conserta os pontos fracos.
+- **Novo:** documento com vários trechos grifados, cada um na palavra em que é falado. A página entra inteira e a câmera vai ao trecho.
+- **Novo:** foto ou vídeo real com círculo, seta e rótulo presos à fala.
+- **Novo:** peças de desenho para cenas próprias: fundo com profundidade, volume, sombra, traço que se desenha, medida, lupa, poeira e celular detalhado.
+- **Novo:** `motion.py --tira` mostra vários quadros da cena numa imagem só, para julgar o movimento.
+- **Novo:** a tabela do plano mostra quanto do vídeo é rosto, desenho, texto e material real, e pergunta quando algo parece esquecido.
+- **Mudou:** o exemplo tem três cenas novas, no lugar das listas prontas. Cena provisória do rascunho não vai mais para o vídeo final.
+
 ## 0.4.0, 28/12/2026
 
 - **Novo:** três estilos de animação, **padrão**, **3D simples** e **3D premium**. A cada Reel com motion, a skill sugere um, com o motivo e o tempo estimado, e só para de perguntar se você salvar a preferência.

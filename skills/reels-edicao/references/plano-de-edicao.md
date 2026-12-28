@@ -27,10 +27,11 @@
 | `alternar` | `false` desliga a troca automática de zoom nas emendas |
 | `sobre` | motions por cima do rosto, só em A: `[{"cena": "destaque", "em": "palavra", "segundos": 2.5, "dados": {}}]` |
 | `fonte` | obrigatória em B e C: `cena`, `broll` ou `documento` |
+| `provisoria` | posta pelo rascunho em cena que só guarda lugar. O vídeo final não sai com ela: troque a cena, ou apague a linha se a cena pronta for a melhor escolha |
 
 `animacao` no topo é o estilo das cenas: `padrao`, `3d-simples` ou `3d-premium`. Grave com `estilo.py`, depois de perguntar (`references/estilos-de-animacao.md`).
 
-Em `fonte`: `ini` é o segundo inicial do vídeo de apoio; `foco` é o ponto de interesse, `[x, y]` de 0 a 1; `credito` troca o texto do crédito registrado. No topo do plano, `"fundo_trocado": true` usa o resultado do `fundo.py`, e `trilha` também aceita o caminho de um arquivo da peça (música própria, licenciada ou gerada).
+Em `fonte`: `ini` é o segundo inicial do vídeo de apoio; `foco` é o ponto de interesse, `[x, y]` de 0 a 1; `credito` troca o texto do crédito registrado; `grifosEm` diz em que palavra cada trecho do documento é marcado. No topo do plano, `"fundo_trocado": true` usa o resultado do `fundo.py`, e `trilha` também aceita o caminho de um arquivo da peça (música própria, licenciada ou gerada).
 
 ## Ritmo
 - Abra em A. O título já está na tela no quadro 0 e some antes da primeira imagem.
@@ -42,10 +43,13 @@ Em `fonte`: `ini` é o segundo inicial do vídeo de apoio; `foco` é o ponto de 
 - Nada de transição enfeitada. Corte seco.
 
 ## Imagem certa para cada momento
-1. **Real primeiro:** a coisa, o lugar, a tela, o documento.
-2. **Cena própria** (TSX) para o momento mais importante: a ação acontecendo, não um texto sobre ela.
-3. **Cena pronta** para lista, passos, número, comparação, citação.
-4. Banco de imagem genérico (pessoa sorrindo no computador) quase nunca ajuda.
+Vale para os três estilos de animação. A tabela que liga a fala à forma está em `references/qualidade.md`.
+
+1. **Existe a coisa real?** O lugar, o objeto, a tela, a reportagem, a página da pesquisa. Se cabe na fala, ela entra, sozinha ou combinada com motion.
+2. **A fala cita uma fonte?** Mostre o documento com o trecho grifado na palavra: `{"tipo": "documento", "arquivo": "broll/prova-doc.png", "grifosEm": ["gordura", "a luz se espalha"]}`, uma âncora por trecho.
+3. **É ação, causa ou ideia abstrata?** Cena própria (TSX), com a ação acontecendo.
+4. **O texto é o conteúdo?** Lista, número, citação: cena pronta ou desenhada.
+5. Banco de imagem genérico (pessoa sorrindo no computador) quase nunca ajuda.
 
 Texto da tela rotula o que a fala explica. Até 7 palavras por item.
 

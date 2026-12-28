@@ -1,7 +1,7 @@
 # reels-kit
 
 [![pruebas](https://github.com/daniellins/reels-kit/actions/workflows/testes.yml/badge.svg)](https://github.com/daniellins/reels-kit/actions/workflows/testes.yml)
-[![versión](https://img.shields.io/badge/versi%C3%B3n-0.4.0%20beta-f59e0b)](CHANGELOG.md)
+[![versión](https://img.shields.io/badge/versi%C3%B3n-0.5.0%20beta-f59e0b)](CHANGELOG.md)
 [![licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-6366f1)](https://agentskills.io)
 
@@ -66,11 +66,13 @@ Antes de crear las escenas, la skill sugiere un estilo para ese Reel, con el mot
 
 | Estilo | Cómo se ve | Tiempo de render* |
 |---|---|---|
-| Estándar | escenas gráficas con tu marca: listas, números, comparaciones, íconos | cerca de 1 min |
+| Estándar | ilustración en movimiento con tu marca: objetos dibujados que reaccionan a lo que dices, cámara, texto | cerca de 1 min |
 | 3D simple | personas y objetos en acción, con movimiento capturado, expresión en el rostro y foco de cámara | cerca de 6 min |
 | 3D premium | la misma escena con ropa que se mueve, luz más suave, piel más viva y césped más denso | cerca de 28 min |
 
 <sub>* Reel de 42 segundos con 21 segundos de escenas 3D, en un Apple M4 con 16 GB. Una computadora sin tarjeta gráfica puede tardar mucho más. Ninguno de los tres cobra por uso: todo se dibuja en tu computadora.</sub>
+
+En cualquier estilo, las escenas se mezclan con fotos, videos y documentos reales cuando el contenido lo pide. Si citas un estudio o una noticia, la página aparece con el fragmento resaltado en el momento en que lo dices.
 
 ## Cómo trabaja el kit
 

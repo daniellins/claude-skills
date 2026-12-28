@@ -11,6 +11,7 @@ import {Gancho} from './Gancho';
 import {Lista} from './Lista';
 import {Destaque} from './Destaque';
 import {Faixa} from './Faixa';
+import {AnotadaCena, DocumentoCena} from './documento';
 import {Cartao, CitacaoCena, Comparacao, Frase, ListaCena, NumeroCena, PassosCena} from './Prontas';
 
 type Comp = React.FC<any>;
@@ -27,6 +28,8 @@ export const CENAS: Record<string, [Comp, object]> = {
   visual: [CenaVisual, {titulo: ['Limpe', 'a lente'], visual: {tipo: 'icone3d', icone: 'Camera', em: 0.2}}],
   objeto: [Reforco, {titulo: ['Um objeto', 'e a ideia'], realce: [1]}],
   fluxo: [Diagrama, {titulo: 'O caminho', nos: ['Gravar', 'Cortar', 'Publicar']}],
+  documento: [DocumentoCena, {src: 'exemplo/pagina.svg', largura: 900, altura: 1300, trechos: [{caixas: [[80, 470, 780, 508], [80, 524, 520, 562]]}], grifosEm: [1.2]}],
+  anotada: [AnotadaCena, {src: 'exemplo/pagina.svg', titulo: 'Olhe [aqui]', marcas: [{x: 0.4, y: 0.45, texto: 'o detalhe', em: 1}]}],
   blocos: [Blocos, {titulo: ['Como se monta'], blocos: [{texto: 'Ideia'}, {texto: 'Roteiro'}, {texto: 'Vídeo'}], destaque: 2}],
 };
 /** Sobreposições: fundo transparente, por cima do rosto (plano A) */

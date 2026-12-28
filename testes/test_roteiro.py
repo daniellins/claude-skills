@@ -154,6 +154,28 @@ class Legenda(unittest.TestCase):
         self.assertEqual(grafar(pal, None), pal)
 
 
+class Composicao(unittest.TestCase):
+    """Os avisos perguntam; nenhum obriga uma forma"""
+    def setUp(self):
+        sys.path.insert(0, str(SK.parent / "reels-edicao" / "scripts"))
+        self.addCleanup(sys.path.pop, 0)
+        from composicao import ler
+        self.ler = lambda ps, **k: ler([dict(bloco="x", q0=a * 30, q1=b * 30, **p) for a, b, p in ps], 30, **k)
+
+    def test_so_texto_pergunta_e_mistura_passa(self):
+        texto = dict(estado="C", fonte=dict(tipo="cena", cena="lista"))
+        acao = dict(estado="C", fonte=dict(tipo="cena", tsx="cenas/a.tsx"))
+        doc = dict(estado="B", fonte=dict(tipo="documento", arquivo="broll/a.png"))
+        fonte = [dict(url="https://exemplo.org")]
+        self.assertEqual(len(self.ler([(0, 5, dict(estado="A")), (5, 20, texto)], fontes=fonte)[1]), 3)
+        resumo, avisos = self.ler([(0, 5, dict(estado="A")), (5, 12, acao), (12, 16, doc), (16, 20, texto)], fontes=fonte)
+        self.assertEqual(avisos, [])
+        self.assertIn("documento 4 s", resumo)
+
+    def test_video_so_de_rosto_curto_nao_reclama(self):
+        self.assertEqual(self.ler([(0, 14, dict(estado="A"))])[1], [])
+
+
 class Repositorio(unittest.TestCase):
     def test_verificador(self):
         r = subprocess.run([sys.executable, RAIZ / "ferramentas" / "verificar_repo.py"], capture_output=True, text=True, encoding="utf-8")

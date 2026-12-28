@@ -4,11 +4,13 @@ Todo Reel com motion usa um destes três estilos. Quem escolhe é a pessoa. Voc�
 
 | Estilo | `animacao` | O que é |
 |---|---|---|
-| **Padrão** | `padrao` | Cenas prontas, 2.5D e cenas próprias desenhadas em Remotion, com Three.js para ícones e formas. Visual gráfico, na cara da marca |
+| **Padrão** | `padrao` | Ilustração em movimento feita em Remotion, na cara da marca: objetos desenhados com volume, câmera, 2.5D, texto e material real |
 | **3D simples** | `3d-simples` | Pessoas e objetos em 3D com movimento captado de gente real, rosto com expressão, cabelo em mechas, grama, foco e desfoque de câmera |
 | **3D premium** | `3d-premium` | Tudo do simples, mais: roupa que balança e faz dobra, pele que deixa passar luz, luz do ambiente com sombra própria, luz dos refletores no ar, grama mais densa que cede sob o pé e o triplo de amostras por quadro |
 
 Vídeo gerado por IA não faz parte de nenhum dos três: é pago por uso e só entra a pedido, por `gerar.py`.
+
+**Padrão não quer dizer simples.** Os três têm o mesmo nível de acabamento (`references/qualidade.md`), e os três se misturam com foto, vídeo e documento reais quando couber. O que muda é a técnica do desenho.
 
 O estilo vale para as **cenas de ação**: um lance, um produto em uso, uma máquina, um lugar. Lista, passos, número, comparação e citação ficam no padrão mesmo num Reel 3D, porque ali o 3D atrasa a leitura.
 
@@ -18,7 +20,7 @@ Faça depois do rascunho do plano e antes de criar qualquer cena.
 1. Rode `<py> <skill>/scripts/estilo.py <peca> --acao <segundos>`, com a soma das cenas que mostram ação ou objeto. Ele diz o que já está decidido, o tempo estimado de cada estilo e se faltam os modelos 3D.
 2. **Já há estilo no plano ou no perfil?** Siga com ele e avise em uma frase. Não pergunte. **O Reel não tem motion?** Também não pergunte.
 3. Senão, pergunte assim, com a sua sugestão em primeiro lugar:
-   > Este Reel tem 25 s de animação, e 20 s mostram a jogada acontecendo. Sugiro **3D simples**, porque o lance só se entende vendo os corpos em movimento. O desenho leva cerca de X min. O **premium** melhora roupa, pele e luz e leva cerca de Y min. O **padrão** fica pronto em Z s, com visual de desenho gráfico. Qual você prefere? E quer usar sempre esse, ou prefere que eu pergunte a cada Reel?
+   > Este Reel tem 25 s de animação, e 20 s mostram a jogada acontecendo. Sugiro **3D simples**, porque o lance só se entende vendo os corpos em movimento. O desenho leva cerca de X min. O **premium** melhora roupa, pele e luz e leva cerca de Y min. O **padrão** fica pronto em Z s, com ilustração em movimento. Qual você prefere? E quer usar sempre esse, ou prefere que eu pergunte a cada Reel?
 4. Grave: `--usar 3d-simples`. Só acrescente `--sempre` se a pessoa disser que quer esse estilo em todos. Escolher para este Reel não é escolher para sempre.
 
 Quer mudar depois? `--usar` troca neste Reel, `--sempre` troca no perfil e `--perguntar` volta a perguntar. Sem escolha, `montar.py` para e avisa.
@@ -46,7 +48,7 @@ Medido num Apple M4 com 16 GB, em dezembro de 2026, no mesmo Reel de 42 s com 21
 | 3D simples | 13,6 s | 5 min 49 s | zero |
 | 3D premium | 78 s | 28 min 24 s | zero |
 
-O arquivo final tem quase o mesmo tamanho nos dois 3D.
+O arquivo final tem quase o mesmo tamanho nos dois 3D. No padrão, cena própria ilustrada custa o mesmo que cena pronta: no exemplo da skill, 20 s de motion levaram 25 s de render.
 
 - `estilo.py` começa com a referência de um Apple M4 e passa a usar a medida deste computador depois do primeiro Reel (`~/.reels-kit/custos.json`). Diga à pessoa se o número é medido ou de referência.
 - Computador sem placa de vídeo pode levar muitas vezes mais. Desenhe um quadro antes (`motion.py --amostra ... --estilo 3d-premium`) e conte o tempo real.

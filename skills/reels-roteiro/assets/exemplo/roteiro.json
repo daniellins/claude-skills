@@ -30,7 +30,7 @@
       "texto_tela": "bolso; bolsa; mão",
       "visual": {
         "tipo": "cena",
-        "descricao": "lista de onde a lente suja",
+        "descricao": "o celular passa pelo bolso, pela bolsa e pela mão, e a lente suja um pouco em cada lugar",
         "busca": ""
       },
       "intencao": "tranquila, mostrando o celular"
@@ -42,7 +42,7 @@
       "texto_tela": "pano macio; janela; teste",
       "visual": {
         "tipo": "cena",
-        "descricao": "os três passos",
+        "descricao": "o pano limpa a lente, o celular vai para a janela e grava o teste",
         "busca": ""
       },
       "intencao": "prática, uma pausa entre os passos"

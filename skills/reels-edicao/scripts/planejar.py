@@ -45,16 +45,18 @@ def main():
         v = b.get("visual") or {}
         estado, fonte = "C" if narrado(pc) else b.get("estado", "A"), None
         if estado != "A":
+            prov = False
             if v.get("tipo") == "cena":
                 fonte = v.get("cena_pronta") or cena_padrao(b)
+                prov = not v.get("cena_pronta")
             else:
                 meu = [m for m in midias if m.stem.startswith(b["id"])]          # broll/<id do bloco>-*.mp4
                 if meu:
                     fonte = dict(tipo=v["tipo"], arquivo=f"broll/{meu[0].name}")
                 else:
                     falta.append(f"{b['id']}: {v.get('tipo')} ({v.get('descricao') or v.get('busca')})")
-                    fonte = cena_padrao(b)
-            planos.append(dict(bloco=b["id"], estado=estado, fonte=fonte))
+                    fonte, prov = cena_padrao(b), True
+            planos.append(dict(bloco=b["id"], estado=estado, fonte=fonte, **(dict(provisoria=True) if prov else {})))
         else:                                              # rosto: aproxima de leve a cada frase
             for i, f in enumerate(frases(b["fala"])):
                 if i and len(f.split()) < 4:
@@ -73,6 +75,8 @@ def main():
     print(f"plano.json criado com {len(planos)} planos")
     for f in falta:
         print("sem imagem ainda, entrou cena provisória:", f)
+    if any(p.get("provisoria") for p in planos):
+        print("Cenas marcadas como provisórias são só um lugar guardado. Troque cada uma por ação desenhada ou material real: references/motions.md")
     if "animacao" not in plano:
         print("Estilo de animação ainda não escolhido: python estilo.py <peca>")
     print("Confira os tempos com: python montar.py <peca> --tabela")

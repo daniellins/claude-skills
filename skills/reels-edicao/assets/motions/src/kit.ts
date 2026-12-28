@@ -3,6 +3,8 @@ export * from './tema';
 export * from './movimento';
 export * from './apoio';
 export * from './Prontas';
+export * from './desenho';
+export * from './documento';
 export {CenaPro, Titulo, Sobretitulo, Icone, Numero} from './CenaPro';
 export {CenaVisual} from './CenaVisual';
 export {Reforco} from './Reforco';

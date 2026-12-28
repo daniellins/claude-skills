@@ -12,6 +12,14 @@ def suave(x):
     return x * x * (3 - 2 * x)
 
 
+def medidas(arq, caixas):
+    """(largura, altura, a página é escura?) para o marca-texto clarear ou escurecer"""
+    from PIL import Image, ImageStat
+    im = Image.open(arq).convert("L")
+    x0, y0, x1, y1 = (f(c[i] for c in caixas) for i, f in enumerate((min, min, max, max)))
+    return *im.size, ImageStat.Stat(im.crop((int(x0), int(y0), int(x1), int(y1)))).median[0] < 110
+
+
 def animar(peca, arq, alto, dur, foco=None):
     """Foto: aproximação lenta até `foco` [x, y] (0 a 1). Documento (com .json do trecho): aproxima e passa o grifo."""
     from PIL import Image, ImageDraw

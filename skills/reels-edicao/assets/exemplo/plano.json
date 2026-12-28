@@ -34,23 +34,13 @@
       "estado": "B",
       "fonte": {
         "tipo": "cena",
-        "cena": "lista",
+        "tsx": "cenas/suja.tsx",
         "dados": {
-          "titulo": "Onde a lente [suja]",
-          "numeros": false,
-          "itens": [
-            {
-              "texto": "Bolso",
-              "em": "bolso"
-            },
-            {
-              "texto": "Bolsa",
-              "em": "bolsa"
-            },
-            {
-              "texto": "Mão",
-              "em": "mão"
-            }
+          "bolsoEm": "bolso",
+          "bolsaEm": "bolsa",
+          "maoEm": "mão",
+          "titulo": [
+            "Onde a lente [suja]"
           ]
         }
       }
@@ -81,25 +71,15 @@
       "estado": "C",
       "fonte": {
         "tipo": "cena",
-        "cena": "passos",
+        "tsx": "cenas/passos.tsx",
         "dados": {
-          "titulo": "Faz assim",
-          "itens": [
-            {
-              "texto": "[Pano] macio e seco",
-              "em": "pano",
-              "icone": "Hand"
-            },
-            {
-              "texto": "Olhe contra a [janela]",
-              "em": "olha",
-              "icone": "Sun"
-            },
-            {
-              "texto": "Dez segundos de [teste]",
-              "em": "dez",
-              "icone": "Timer"
-            }
+          "panoEm": "pano",
+          "janelaEm": "olha",
+          "testeEm": "dez",
+          "passos": [
+            "[Pano] macio e seco",
+            "Contra a [janela]",
+            "[10 s] de teste"
           ]
         }
       }
@@ -109,24 +89,11 @@
       "estado": "B",
       "fonte": {
         "tipo": "cena",
-        "cena": "comparacao",
+        "tsx": "cenas/compare.tsx",
         "dados": {
-          "titulo": "Compare",
-          "destaque": 1,
-          "lados": [
-            {
-              "titulo": "Ontem",
-              "itens": [
-                "luz espalhada"
-              ]
-            },
-            {
-              "titulo": "Hoje",
-              "itens": [
-                "contorno firme"
-              ]
-            }
-          ]
+          "viraEm": "diferença",
+          "antes": "ontem",
+          "depois": "hoje"
         }
       }
     },

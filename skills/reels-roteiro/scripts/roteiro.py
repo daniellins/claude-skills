@@ -120,6 +120,8 @@ def conferir(r, perfil):
         avisos.append("mais de 5 hashtags na legenda")
     if palavras(" ".join((r.get("capa") or {}).get("frase") or [])) > 8:
         avisos.append("a frase da capa passa de 8 palavras")
+    if any((f.get("url") or "").strip() for f in fatos) and not any((b.get("visual") or {}).get("tipo") == "documento" for b in r["blocos"]):
+        avisos.append("há fonte com link e nenhum bloco mostra o documento: cabe a página, com o trecho grifado enquanto é falado?")
     if len([b for b in r["blocos"] if b.get("estado") == "A"]) == len(r["blocos"]) and len(r["blocos"]) > 3:
         avisos.append("todos os blocos são só rosto: planeje ao menos uma imagem real ou cena")
     return erros, avisos, resumo

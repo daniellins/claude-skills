@@ -73,6 +73,16 @@ for (const file of args.flatMap(collect)) {
       text: "",
     });
   }
+  // Cena com cara de primeira versão: vale para a cena da peça, não para as peças do kit. Ver references/qualidade.md
+  if (/export default/.test(src) && !/@kit\/3d|Canvas/.test(src)) {
+    const conta = (re) => (src.match(re) || []).length;
+    const pergunta = (msg) => findings.push({ level: "aviso", line: 0, msg, text: "" });
+    const midia = /<(Img|OffthreadVideo|Video|Lottie|Recorte)\b|mundo\.Recorte/.test(src);
+    const formas = conta(/<(path|circle|ellipse|polygon|line|rect)\b/g) + 6 * conta(/<(Celular|Icone)\b/g);
+    if (!midia && formas < 8) pergunta(`só ${formas} formas desenhadas: é escolha, ou o objeto ainda está em rascunho?`);
+    if (!/<(\w+\.)?(Mundo|Camera|CameraMotionBlur)\b|Stage25D|scale\(\$\{|scale:/.test(src)) pergunta("a câmera não se move e nada se aproxima: é escolha?");
+    if (new Set(src.match(/\b\w+Em\b(?=\??\s*[:=,}])/g) || []).size < 1) pergunta("nenhum momento preso à fala (propriedade ...Em): a cena reage a alguma palavra?");
+  }
   if (findings.length === 0) continue;
   console.log(`\n${file}`);
   for (const f of findings) {

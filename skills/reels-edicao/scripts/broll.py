@@ -5,9 +5,9 @@ montar.py recusa imagem sem origem registrada. Nomeie com o id do bloco (--bloco
 Uso:
   python broll.py <peca> buscar "xícara de café" [--fonte commons|pexels] [--tipo foto|video] [--n 4] [--bloco id]
   python broll.py <peca> baixar <url> --licenca "CC BY 4.0" --credito "Vídeo: Fulano" [--trecho 01:10-01:18] [--bloco id]
-  python broll.py <peca> pagina <url> --trecho "frase exata da página" --credito "Site, 10/02/2026" [--bloco id]
+  python broll.py <peca> pagina <url> --trecho "frase exata da página" [--trecho "outra frase"] --credito "Site, 10/02/2026" [--bloco id]
   python broll.py <peca> pdf <arquivo.pdf> --pag 3 --trecho "frase exata" --credito "Relatório X, 2026, p. 3" [--bloco id]
-  python broll.py <peca> registrar <arquivo> --licenca "gravação própria" [--credito ""]
+  python broll.py <peca> registrar <arquivo> --licenca "gravação própria" [--credito ""] [--caixa x0,y0,x1,y1]   (grifo num print que a pessoa mandou)
 
 --licenca diz por que você pode usar: a licença livre, "gravação própria", "autorizado por ..." ou "citação: ...".
 Pexels exige a chave gratuita PEXELS_API_KEY (chaves.py). A chave nunca vai para arquivo da peça.
@@ -119,7 +119,7 @@ def baixar(pc, a):
     cmd = [sys.executable, "-m", "yt_dlp", "-q", "--no-playlist", "-f", "bv*[height<=2160][ext=mp4]/bv*/b", "-o", str(pc.broll / nome),
            "--recode-video", "mp4"]
     if a.trecho:
-        cmd += ["--download-sections", f"*{a.trecho}", "--force-keyframes-at-cuts"]
+        cmd += ["--download-sections", f"*{a.trecho[0]}", "--force-keyframes-at-cuts"]
     if subprocess.run(cmd + ["--", a.alvo]).returncode or not (pc.broll / nome).exists():
         sys.exit("não consegui baixar. Se o site pede login ou verificação, peça o arquivo à pessoa; não contorne.")
     registrar(pc, nome, credito=a.credito, licenca=a.licenca, url=a.alvo)
@@ -154,17 +154,38 @@ def pagina(pc, a):
             pag.wait_for_timeout(2500)
         except Exception as e:
             sys.exit(f"não abriu: {str(e).splitlines()[0]}")
-        cx = pag.evaluate(ACHAR, " ".join(a.trecho.split()))
-        if not cx:
+        if not all(pag.evaluate(ACHAR, " ".join(x.split())) for x in a.trecho):
             nav.close()
             sys.exit("frase não encontrada na página visível. Confira o texto exato; se o site pede verificação humana, peça um print à pessoa.")
         pag.wait_for_timeout(400)
-        cx = pag.evaluate(ACHAR, " ".join(a.trecho.split())) or cx
-        pag.screenshot(path=str(pc.broll / nome))
+        # posição na página inteira: os trechos podem estar longe um do outro
+        cxs = []
+        for x in a.trecho:
+            r = pag.evaluate(ACHAR, " ".join(x.split()))
+            dy = pag.evaluate("scrollY")
+            cxs.append([[c[0], c[1] + dy, c[2], c[3] + dy] for c in r])
+        y0, y1 = min(c[1] for r in cxs for c in r), max(c[3] for r in cxs for c in r)
+        if y1 - y0 > 5000:
+            nav.close()
+            sys.exit("os trechos estão longe demais na página. Faça um print para cada um.")
+        if len(cxs) == 1:
+            topo = dy
+            pag.screenshot(path=str(pc.broll / nome))
+        else:
+            fim = pag.evaluate("document.documentElement.scrollHeight")
+            alt = min(max(1600, y1 - y0 + 700), fim)
+            topo = min(max(0, (y0 + y1) / 2 - alt / 2), fim - alt)
+            pag.screenshot(path=str(pc.broll / nome), full_page=True, clip=dict(x=0, y=topo, width=900, height=alt))
         nav.close()
-    gravar_json((pc.broll / nome).with_suffix(".json"), dict(caixas=juntar([[v * 2 for v in c] for c in cx]), frase=a.trecho))
+    trechos = [dict(frase=x, caixas=juntar([[c[0] * 2, (c[1] - topo) * 2, c[2] * 2, (c[3] - topo) * 2] for c in r])) for x, r in zip(a.trecho, cxs)]
+    lado(pc, nome, trechos)
     registrar(pc, nome, credito=a.credito, licenca=a.licenca or "citação: trecho da fonte", url=a.alvo)
     print("Olhe o print: nada de anúncio, banner de cookies nem dado pessoal no enquadramento.")
+
+
+def lado(pc, nome, trechos):
+    """posição de cada trecho, ao lado da imagem"""
+    gravar_json((pc.broll / nome).with_suffix(".json"), dict(trechos=trechos, caixas=[c for t in trechos for c in t["caixas"]]))
 
 
 def juntar(cx):
@@ -184,12 +205,12 @@ def pdf(pc, a):
     except ImportError:
         sys.exit("falta o pacote PyMuPDF: pip install pymupdf")
     pg = pymupdf.open(a.alvo)[a.pag - 1]
-    cx = pg.search_for(a.trecho or "")
-    if not cx:
+    cxs = [pg.search_for(x) for x in a.trecho]
+    if not cxs or not all(cxs):
         sys.exit("frase não encontrada nessa página. A contagem é a do arquivo, não a do rodapé.")
     nome, z = nome_livre(pc, f"{a.bloco or 'pdf'}-doc", ".png"), 3
     pg.get_pixmap(matrix=pymupdf.Matrix(z, z)).save(str(pc.broll / nome))
-    gravar_json((pc.broll / nome).with_suffix(".json"), dict(caixas=[[c.x0 * z, c.y0 * z, c.x1 * z, c.y1 * z] for c in cx], frase=a.trecho))
+    lado(pc, nome, [dict(frase=x, caixas=juntar([[c.x0 * z, c.y0 * z, c.x1 * z, c.y1 * z] for c in cx])) for x, cx in zip(a.trecho, cxs)])
     registrar(pc, nome, credito=a.credito, licenca=a.licenca or "citação: trecho da fonte", url=a.alvo)
 
 
@@ -202,7 +223,9 @@ def main():
     ap.add_argument("--tipo", choices=["foto", "video"], default="foto")
     ap.add_argument("--n", type=int, default=4)
     ap.add_argument("--pag", type=int, default=1)
-    for o in ("--bloco", "--trecho", "--credito", "--licenca"):
+    ap.add_argument("--trecho", action="append", default=[], help="repita para grifar mais de um trecho, na ordem em que são falados")
+    ap.add_argument("--caixa", action="append", default=[], help="registrar um print com grifo: x0,y0,x1,y1 em pixels, uma por linha de texto")
+    for o in ("--bloco", "--credito", "--licenca"):
         ap.add_argument(o, default="")
     a = ap.parse_args()
     pc = Peca(a.peca)
@@ -216,6 +239,8 @@ def main():
             if not os.path.exists(a.alvo):
                 sys.exit(f"arquivo não encontrado: {a.alvo}")
             shutil.copy(a.alvo, pc.broll / nome)
+        if a.caixa:
+            lado(pc, nome, [dict(frase="", caixas=[[float(v) for v in c.split(",")] for c in a.caixa])])
         registrar(pc, nome, credito=a.credito, licenca=a.licenca)
     else:
         {"buscar": buscar, "baixar": baixar, "pagina": pagina, "pdf": pdf}[a.acao](pc, a)

@@ -220,11 +220,13 @@ Tem fotos ou vídeos seus que ajudam? Coloque em `broll/`, dentro da pasta da pe
 
 | Estilo | Como fica | Escolha quando | Tempo* |
 |---|---|---|---|
-| Padrão | desenho gráfico com as suas cores: lista, número, comparação | o vídeo explica uma ideia, uma notícia ou um passo a passo | cerca de 1 min |
+| Padrão | ilustração em movimento com as suas cores: objetos desenhados que reagem à sua fala | o vídeo explica uma ideia, uma notícia ou um passo a passo | cerca de 1 min |
 | 3D simples | pessoas e objetos em ação, com movimento real | é preciso ver a coisa acontecendo, como um lance de futebol | cerca de 6 min |
 | 3D premium | a mesma cena, com roupa que se mexe, luz e pele mais vivas | é uma peça de destaque, com imagens de perto | cerca de 28 min |
 
 *Medido num Mac com chip M4, num vídeo de 42 segundos com 21 segundos de cenas 3D. Sem placa de vídeo, pode demorar muito mais. Nenhum dos três tem cobrança por uso.
+
+Em qualquer estilo, o vídeo pode misturar animação com foto, vídeo e documento de verdade. Vai citar uma pesquisa, notícia ou lei? Mande o link junto com o roteiro: a página aparece com o trecho grifado na hora em que você fala.
 
 Quer sempre o mesmo? Diga: *"Usa sempre o padrão e não pergunta mais."* Mudou de ideia? *"Volta a perguntar o estilo a cada vídeo."* Para comparar: *"Faz este também em 3D premium."*
 
@@ -234,7 +236,7 @@ Quer sempre o mesmo? Diga: *"Usa sempre o padrão e não pergunta mais."* Mudou 
 - *"Aos 8 segundos, prefiro o meu rosto em vez da lista."*
 - *"A música está alta."*
 - *"A legenda escreveu errado o nome da empresa: é Fulana."*
-- *"Quero um motion mais marcante na parte da causa."*
+- *"Na parte da causa, mostra a página da pesquisa em vez do desenho."*
 
 **O que você recebe,** em `pecas/AAAA-MM-DD-nome/saida/`:
 
