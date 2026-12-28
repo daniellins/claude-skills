@@ -9,7 +9,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 SK = RAIZ / "plugins" / "reels" / "skills"
 AUTOR = "Daniel Lins da Silva"      # a autoria só aparece nestes arquivos; dentro das skills, nenhuma menção
-CREDITO = {"README.md", "MANUAL.md", "reels-manual.html", ".claude-plugin/marketplace.json", "plugins/reels/.claude-plugin/plugin.json",
+CREDITO = {"README.md", "docs/reels/manual.md", "docs/reels/index.html", ".claude-plugin/marketplace.json", "plugins/reels/.claude-plugin/plugin.json",
            "ferramentas/verificar_repo.py"}
 TEXTO = {".md", ".py", ".json", ".html", ".txt", ".yml", ".ts", ".tsx", ".mjs"}
 
@@ -70,23 +70,28 @@ def main():
         for p in sk.glob("references/*.md"):
             if p.name not in s:
                 erros.append(f"{sk.name}: references/{p.name} não é citado no SKILL.md")
-    man = (RAIZ / "MANUAL.md").read_text(encoding="utf-8")
+    man = (RAIZ / "docs/reels/manual.md").read_text(encoding="utf-8")
     for c in set(re.findall(r"/reels:([\w-]+)", man)):
         if not (SK / c / "SKILL.md").exists():
-            erros.append(f"MANUAL.md: cita a skill {c}, que não existe")
-    pag = (RAIZ / "reels-manual.html").read_text(encoding="utf-8")
+            erros.append(f"docs/reels/manual.md: cita a skill {c}, que não existe")
+    pag = (RAIZ / "docs/reels/index.html").read_text(encoding="utf-8")
     pedidos = lambda s: set(re.findall(r"(?:^\s*|`)((?:/reels:[\w-]+|claude plugin (?:marketplace|install|update)) [^`\n]+?)\s*(?:`|$)", s, re.M))
     a, b = pedidos(re.sub(r"</?pre>", "\n", pag)), pedidos(man)
     for c in a ^ b:
-        erros.append(f"{'MANUAL.md' if c in a else 'reels-manual.html'}: falta o comando que está no outro manual: {c}")
+        erros.append(f"{'docs/reels/manual.md' if c in a else 'docs/reels/index.html'}: falta o comando que está no outro manual: {c}")
     for c in set(re.findall(r'href="#([\w-]+)"', pag)) - set(re.findall(r'id="([^"]+)"', pag)):
-        erros.append(f"reels-manual.html: link para #{c}, que não existe")
+        erros.append(f"docs/reels/index.html: link para #{c}, que não existe")
     v = json.loads((RAIZ / "plugins/reels/.claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
     if set(re.findall(r"\b\d+\.\d+\.\d+\b", pag)) != {v}:
-        erros.append(f"reels-manual.html: a versão citada não é a do plugin ({v})")
+        erros.append(f"docs/reels/index.html: a versão citada não é a do plugin ({v})")
     titulos = {re.sub(r"[^\w\s-]", "", x.lower()).strip().replace(" ", "-") for x in re.findall(r"^#+ (.+)$", man, re.M)}
     for c in set(re.findall(r"\]\(#([^)]+)\)", man)) - titulos:
-        erros.append(f"MANUAL.md: link para #{c}, que não existe")
+        erros.append(f"docs/reels/manual.md: link para #{c}, que não existe")
+    for f in [f for f in fs if f.suffix == ".md" and "skills" not in f.relative_to(RAIZ).parts]:
+        t = f.read_text(encoding="utf-8")
+        for c in re.findall(r"\]\((?!https?:|#)([^)#]+)", t) + re.findall(r'(?:src|srcset)="(?!https?:)([^"]+)"', t):
+            if not (f.parent / c).exists():
+                erros.append(f"{f.relative_to(RAIZ)}: link para {c}, que não existe")
     for j in [f for f in fs if f.suffix == ".json"]:
         try:
             json.loads(j.read_text(encoding="utf-8"))

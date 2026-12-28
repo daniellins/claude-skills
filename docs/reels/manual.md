@@ -2,7 +2,7 @@
 
 Criado por [Daniel Lins da Silva](https://github.com/daniellins).
 
-Este manual leva você da instalação ao vídeo publicado. **Nunca usou o Claude Code ou o terminal?** Use o [manual ilustrado](https://daniellins.github.io/claude-skills/reels-manual.html): ele explica cada clique, com botões de copiar.
+Este manual leva você da instalação ao vídeo publicado. **Nunca usou o Claude Code ou o terminal?** Use o [manual ilustrado](https://daniellins.github.io/claude-skills/reels/): ele explica cada clique, com botões de copiar.
 
 Siga na ordem na primeira vez. Depois, use só a [folha rápida](#folha-rápida) do final.
 
@@ -242,7 +242,7 @@ Quem publica é você. Antes, confira:
 - [ ] Marquei o rótulo de IA ou de publicidade, se for o caso
 - [ ] Quem aparece no vídeo autorizou
 
-O passo a passo de cada rede, com os nomes dos botões, está no [manual ilustrado](https://daniellins.github.io/claude-skills/reels-manual.html#passo-7).
+O passo a passo de cada rede, com os nomes dos botões, está no [manual ilustrado](https://daniellins.github.io/claude-skills/reels/#passo-7).
 
 **Rótulo de IA.** Instagram, TikTok e YouTube pedem o rótulo quando a IA criou ou alterou bastante algo que parece real: voz artificial, imagem ou vídeo realista gerado. Cortes, legendas e animações não pedem.
 

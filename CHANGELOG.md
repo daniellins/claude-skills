@@ -1,0 +1,33 @@
+# Histórico de versões
+
+As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+## Documentação, 28/12/2026
+
+- Repositório público, com página do manual, README por plugin, guia de contribuição e modelos de issue.
+- Como usar as skills fora do Claude Code.
+
+## 0.2.3, 28/12/2026
+
+- **Novo:** manual ilustrado para quem nunca usou o Claude Code, com escolha de sistema, botões de copiar e passo a passo de publicação no Instagram, no TikTok e no YouTube.
+- **Corrigido:** a pasta `gravacao/` agora é criada junto com o roteiro.
+
+## 0.2.2, 28/12/2026
+
+- **Novo:** manual em texto, da instalação ao vídeo publicado.
+- **Mudou:** as skills trabalham só na pasta aberta, sem procurar arquivos em outras pastas do computador.
+
+## 0.2.1, 28/12/2026
+
+- **Mudou:** as cores da marca vêm sempre do perfil, sem valor padrão, com conferência de contraste e prévia.
+- **Corrigido:** motions em fundo claro e margem de segurança no topo do vídeo.
+
+## 0.2.0, 27/12/2026
+
+- **Novo:** motions em Remotion, com cenas próprias por vídeo, 2.5D e 3D.
+- **Novo:** skill `reels-preparar`, que confere, instala e testa as ferramentas.
+- **Novo:** ferramentas opcionais: CapCut, troca de fundo, medição de presença, narração, Pexels e geração de mídia.
+
+## 0.1.0, 27/12/2026
+
+- Primeira versão: `reels-roteiro` e `reels-edicao`, com onboarding do perfil.

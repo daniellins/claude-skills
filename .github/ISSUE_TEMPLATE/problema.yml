@@ -1,0 +1,36 @@
+name: Relatar um problema
+description: Algo não funcionou como o manual descreve
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Retire chaves de acesso e dados pessoais antes de colar qualquer mensagem ou imagem."
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu, e o que você esperava?
+      description: Se estava seguindo o manual, diga o passo.
+    validations:
+      required: true
+  - type: textarea
+    id: mensagem
+    attributes:
+      label: Mensagem de erro
+      render: text
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Computador
+      options: [Mac, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: programa
+    attributes:
+      label: Onde você usa as skills
+      placeholder: "Claude Code no terminal, aplicativo do Claude, Codex..."
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do plugin
+      description: "Aparece em: claude plugin list"
