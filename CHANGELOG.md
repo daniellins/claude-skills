@@ -5,6 +5,8 @@ As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https:/
 ## 0.5.1, 28/12/2026
 
 - **Mudou:** o tempo de rosto, de tela dividida e de imagem cheia sai do roteiro, do objetivo do vídeo e do momento do perfil, e não da animação. A tabela do plano mostra os segundos de cada formato, sem meta.
+- **Novo:** `estilo.py --total` estima o tempo de cada estilo antes de a gravação ser cortada.
+- **Novo:** dois cuidados em `qualidade.md`: comparação lado a lado com a câmera aberta e pessoa pública citada sem efeito de condenação.
 - **Corrigido:** o verificador acusava boca fora de sincronia em plano curto com o rosto quase parado. Agora ele tira a dúvida comparando as imagens.
 - **Corrigido:** cena que lia a cor da marca no topo do arquivo saía com a cor padrão. O validador passa a apontar.
 

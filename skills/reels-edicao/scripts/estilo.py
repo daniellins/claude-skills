@@ -2,6 +2,7 @@
 """Estilo de animação do Reel: padrao, 3d-simples ou 3d-premium. Mostra o que já está decidido e quanto cada um demora.
 
 Uso: python estilo.py <peca> [--acao 12]        fatos para a pergunta; --acao: segundos das cenas que mostram uma ação ou um objeto
+     python estilo.py <peca> --total 25 --acao 12          sem a fala cortada ainda: informe os segundos de motion previstos
      python estilo.py <peca> --usar 3d-simples             grava a escolha no plano.json deste Reel
      python estilo.py <peca> --usar 3d-simples --sempre    grava também no perfil: os próximos Reels não perguntam mais
      python estilo.py <peca> --perguntar                   apaga a preferência do perfil: volta a perguntar a cada Reel
@@ -30,7 +31,7 @@ def cenas_do_plano(pc, plano):
 
 
 def main():
-    a = argumentos(__doc__, [("--acao", dict(type=float)), ("--usar", dict(choices=motion.ESTILOS)), ("--sempre", dict(action="store_true")),
+    a = argumentos(__doc__, [("--acao", dict(type=float)), ("--total", dict(type=float)), ("--usar", dict(choices=motion.ESTILOS)), ("--sempre", dict(action="store_true")),
                              ("--perguntar", dict(action="store_true"))])
     if a.sempre and not a.usar:
         sys.exit("--sempre acompanha --usar <estilo>")
@@ -53,7 +54,7 @@ def main():
         return
     plano = ler_json(arq) if arq.exists() else None
     pref = pc.cfg("producao.animacao") or "perguntar"
-    total = cenas_do_plano(pc, plano) if plano else None
+    total = a.total or (cenas_do_plano(pc, plano) if plano else None)
     print("no plano:", (plano or {}).get("animacao", "não definido"), "| no perfil:", pref)
     if total == 0:
         print("este Reel não tem motion além do cartão final: não pergunte o estilo")

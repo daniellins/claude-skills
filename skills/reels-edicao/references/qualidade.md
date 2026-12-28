@@ -48,6 +48,8 @@ Se a coluna do meio só tem "aparece o texto", falta ideia: qual objeto faz isso
 - **Foto e vídeo:** boa resolução, enquadrados para o vertical, com aproximação ou deslize com destino. Cor coerente com o resto. Corte antes de a imagem cansar.
 - **Documento:** a página entra inteira, para a pessoa reconhecer o que é. A câmera chega ao trecho e o marca-texto passa **na palavra falada**.
 - **Texto e lista:** hierarquia clara, um destaque, ritmo na fala, algo acontecendo junto. Lista também merece cenário.
+- **Duas opções lado a lado:** quando a segunda entra, a câmera volta ao plano aberto e fica. Câmera aproximada corta uma delas.
+- **Pessoa pública citada numa crítica:** a foto entra como citação, com crédito e data. Quem reage é o número ou a ideia: nada de rosto cinza, escurecido ou com seta vermelha.
 - **Quadro parado:** pause em qualquer instante. Tem que parecer um cartaz, não um erro: nada cortado, sobreposto, vazio ou desalinhado.
 
 ## A segunda passada é sua, não da pessoa

@@ -6,7 +6,7 @@ O `guia-de-gravacao.md` de cada peça já traz o básico. Adapte ao que a pessoa
 - **Câmera:** vertical, 1080 ou 4K, 30 quadros por segundo, **HDR desligado**, lente limpa, foco e exposição travados no rosto.
 - **Enquadramento:** do peito para cima, olhos no terço de cima e uma folga sobre a cabeça. A edição aproxima; se já vier apertado, não há o que fazer.
 - **Luz:** janela ou lâmpada de lado ou de cima, a uns 45 graus. Só de frente achata o rosto; atrás, escurece.
-- **Fundo:** liso ou arrumado, a 1 metro ou mais. Vai trocar o fundo? Parede clara e lisa, sem cadeira aparecendo atrás do ombro e roupa que contraste com ela.
+- **Fundo:** liso ou arrumado, a 1 metro ou mais. Vai trocar o fundo? Parede clara e lisa, sem cadeira aparecendo atrás do ombro e roupa que contraste com ela. Nada de quadro, luz ou objeto da cor da pele atrás da cabeça: o contorno treme.
 - **Som:** o mais perto possível da boca. Desligue ventilador e ar. Cômodo com tecido (cama, cortina, sofá) soa melhor que cozinha.
 - **Aparência:** confira antes de gravar tudo. Se a pessoa se achar cansada, é mais barato regravar do que editar.
 
