@@ -176,7 +176,7 @@ def conferir(testar=False):
     item("opcional", "projetos do CapCut (VectCutAPI)", (CAPCUT / "create_draft.py").exists() and importa("flask", "json5"), INST + " --capcut",
          "abre a edição no CapCut em trilhas")
     item("opcional", "pessoas para cenas 3D", roda(meu_python(), AQUI / "modelos3d.py", "--conferir").returncode == 0, INST + " --3d",
-         "jogador e figurante com movimento real nas cenas 3D (baixa 170 MB, guarda 15 MB)")
+         "jogador e figurante com movimento real nas cenas 3D (baixa 230 MB, guarda 22 MB)")
     sys.path.insert(0, str(AQUI))
     from chaves import SERVICOS, tem
     for n, (serve, onde) in SERVICOS.items():

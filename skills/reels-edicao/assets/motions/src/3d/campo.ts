@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {ambiente, luzComSombra, pintar, relevoDe, ruidoDe, sorte, texturaDe} from './base';
 import type {Elenco, Movimento} from './pessoas';
+import {ehPremium} from './premium';
 
 export type OpcoesCampo = {largura?: number; comprimento?: number; destaque: string; placa?: string; semente?: string;
   /** retângulo com lâminas de grama de verdade, perto da câmera: [xMin, xMax, zMin, zMax] */ grama?: [number, number, number, number]; tufos?: number;
@@ -40,7 +41,7 @@ const gramado = (g: THREE.Group, o: OpcoesCampo, L: number, C: number, s: string
   faixa(0, 0, L, 0.12); arco(0, 9.15); const p = new THREE.Mesh(new THREE.CircleGeometry(0.14, 24), tinta); p.rotation.x = -Math.PI / 2; p.position.y = 0.004; g.add(p);
   // lâminas: cada tufo tem 7 triângulos finos, repetidos por instância
   if (!o.grama) return;
-  const [x0, x1, z0, z1] = o.grama, n = o.tufos ?? 90000, v: number[] = [], nm: number[] = [], cl: number[] = [];
+  const premium = ehPremium(), ab = premium ? 2.2 : 0, x0 = o.grama[0] - ab, x1 = o.grama[1] + ab, z0 = o.grama[2] - ab, z1 = o.grama[3] + ab, area = (x1 - x0) * (z1 - z0), cheia = (o.grama[1] - o.grama[0]) * (o.grama[3] - o.grama[2]), n = Math.round((o.tufos ?? 90000) * (premium ? Math.min(2.6, (1.35 * area) / cheia) : 1)), v: number[] = [], nm: number[] = [], cl: number[] = [];
   for (let i = 0; i < 7; i++) {
     const a = sorte(`${s}l${i}`, 0, 6.283), d = sorte(`${s}d${i}`, 0, 0.034), x = Math.cos(a * 3) * d, z = Math.sin(a * 3) * d, al = sorte(`${s}a${i}`, 0.022, 0.042), lg = 0.0028, t = 0.016;
     v.push(x - Math.cos(a) * lg, 0, z - Math.sin(a) * lg, x + Math.cos(a) * lg, 0, z + Math.sin(a) * lg, x - Math.sin(a) * t, al, z + Math.cos(a) * t);
@@ -48,13 +49,23 @@ const gramado = (g: THREE.Group, o: OpcoesCampo, L: number, C: number, s: string
     cl.push(0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 2.3, 2.2, 1.9);   // base escura, ponta clara: é o que dá volume
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nm, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3));
-  const m = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide}), n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(), cima = new THREE.Vector3(0, 1, 0);
+  // no premium, a folha tem orvalho: brilha contra a luz dos refletores
+  const folha = premium ? new THREE.MeshPhysicalMaterial({vertexColors: true, side: THREE.DoubleSide, roughness: 0.6, specularIntensity: 0.16, specularColor: new THREE.Color('#B9D68A'), envMapIntensity: 0.35}) : new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide}), m = new THREE.InstancedMesh(geo, folha, n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(), cima = new THREE.Vector3(0, 1, 0);
   for (let i = 0; i < n; i++) {
     const x = sorte(`${s}x${i}`, x0, x1), z = sorte(`${s}z${i}`, z0, z1), borda = Math.min(1, Math.min(x - x0, x1 - x, z - z0, z1 - z) / 1.6), k = Math.max(0.05, borda) * sorte(`${s}k${i}`, 0.65, 1.15);
     q.setFromAxisAngle(cima, sorte(`${s}g${i}`, 0, 6.283)); M.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(1.25, k, 1.25)); m.setMatrixAt(i, M);
     const f = verde(x, z, r), w0 = sorte(`${s}c${i}`, 0.85, 1.5); if (temLinha(x, z, L, C)) c.setRGB(0.6 * w0, 0.62 * w0, 0.58 * w0); else c.setRGB(f[0] * w0 * 1.15, f[1] * w0, f[2] * w0); m.setColorAt(i, c);
   }
   m.receiveShadow = true; m.frustumCulled = false; g.add(m);
+  if (!premium || !o.elenco) return;
+  // a grama deita e abre debaixo de cada pé que está no chão
+  const PES = 24, pes = Array.from({length: PES}, () => new THREE.Vector3(0, 9, 0)), el = o.elenco;
+  folha.onBeforeCompile = (x) => { x.uniforms.pes = {value: pes};
+    x.vertexShader = `uniform vec3 pes[${PES}];\n` + x.vertexShader.replace('#include <project_vertex>', `vec4 mvPosition = instanceMatrix * vec4(transformed, 1.0); vec3 raizTufo = instanceMatrix[3].xyz;
+      for (int i = 0; i < ${PES}; i++) { vec2 d = raizTufo.xz - pes[i].xz; float r = length(d), k = (1.0 - smoothstep(0.045, 0.15, r)) * (1.0 - smoothstep(0.05, 0.13, pes[i].y)); mvPosition.xz += normalize(d + 0.0001) * mvPosition.y * 1.1 * k; mvPosition.y *= 1.0 - 0.82 * k; }
+      mvPosition = modelViewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`); };
+  const pa = new THREE.Vector3();
+  m.onBeforeRender = () => { let i = 0; for (const p of el.todos) { if (!p.raiz.parent || !p.raiz.visible) continue; for (const l of ['L', 'R']) { if (i + 1 >= PES) break; pes[i].setFromMatrixPosition(p.ossos[`${l} Foot`].matrixWorld); pa.setFromMatrixPosition(p.ossos[`${l} Toe0`].matrixWorld); const y = Math.min(pes[i].y - 0.06, pa.y); pes[i].lerp(pa, 0.25).setY(y); pes[i + 1].copy(pa).setY(y); i += 2; } } for (; i < PES; i++) pes[i].set(0, 9, 0); };
 };
 
 /** trave com rede. `bater(ponto, dt)`: dt = segundos desde que a bola tocou a rede naquele ponto */
@@ -137,7 +148,7 @@ export const campo = (renderer: THREE.WebGLRenderer, o: OpcoesCampo) => {
     const w = comp - 16, tx = pintar(2048, 64, (c) => { c.fillStyle = '#050807'; c.fillRect(0, 0, 2048, 64); c.fillStyle = o.destaque; c.font = '900 46px Marca, Inter, sans-serif'; c.textBaseline = 'middle'; const p = o.placa ?? 'FINAL', a = c.measureText(p).width + 190; for (let q = 40; q < 2048 - a + 150; q += a) { c.fillText(p, q, 35); c.fillRect(q + a - 125, 26, 60, 12); } });
     const pl = new THREE.Mesh(new THREE.BoxGeometry(w, 0.85, 0.12), new THREE.MeshStandardMaterial({color: '#050505', roughness: 0.4, emissive: '#FFFFFF', emissiveMap: tx, emissiveIntensity: 0.85})); pl.position.set(0, 0.43, 4.4); b.add(pl);
   }
-  const max = o.torcida ?? 2600, uso = lugares.map((l, i) => [sorte(`${s}o${i}`), l] as const).sort((a, b) => a[0] - b[0]).slice(0, max).map((x) => x[1]);
+  const max = Math.round((o.torcida ?? 2600) * (ehPremium() ? 1.5 : 1)), uso = lugares.map((l, i) => [sorte(`${s}o${i}`), l] as const).sort((a, b) => a[0] - b[0]).slice(0, max).map((x) => x[1]);
   const gente = o.elenco && max > 0 ? torcida(g, renderer, o.elenco, uso, s) : null;
   // torres de luz: lâmpadas que estouram no brilho e um feixe falso no ar
   const [ax, az] = o.acao ?? [0, 0], luzes: THREE.DirectionalLight[] = [], ferro = new THREE.MeshStandardMaterial({color: '#2B3033', roughness: 0.6, metalness: 0.7});
@@ -146,11 +157,14 @@ export const campo = (renderer: THREE.WebGLRenderer, o: OpcoesCampo) => {
     const b = new THREE.Group(); b.position.set(x, alt, z); b.lookAt(0, 0, z * 0.35); g.add(b); const q = new THREE.Mesh(new THREE.BoxGeometry(5.4, 3.4, 0.25), ferro); q.position.z = -0.2; b.add(q);
     const la = new THREE.InstancedMesh(new THREE.CircleGeometry(0.4, 20), new THREE.MeshBasicMaterial({color: new THREE.Color('#EAF3FF').multiplyScalar(22), fog: false}), 15), M = new THREE.Matrix4(); for (let k = 0; k < 15; k++) la.setMatrixAt(k, M.makeTranslation(((k % 5) - 2) * 1.02, (Math.floor(k / 5) - 1) * 1.05, 0)); b.add(la);
     const cone = new THREE.Mesh(new THREE.CylinderGeometry(2, 15, 46, 40, 1, true).translate(0, -23, 0).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: {}, vertexShader: 'varying vec3 n, e; varying float k; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); e = normalize(-p.xyz); k = uv.y; gl_Position = projectionMatrix * p; }',
-      fragmentShader: 'varying vec3 n, e; varying float k; void main(){ float f = pow(abs(dot(normalize(n), normalize(e))), 2.2); gl_FragColor = vec4(vec3(0.75, 0.9, 1.0) * f * pow(k, 2.6) * 0.055, 1.0); }'})); b.add(cone);
+      fragmentShader: 'varying vec3 n, e; varying float k; void main(){ float f = pow(abs(dot(normalize(n), normalize(e))), 2.2); gl_FragColor = vec4(vec3(0.75, 0.9, 1.0) * f * pow(k, 2.6) * 0.055, 1.0); }'})); if (!ehPremium()) b.add(cone);
     const dir = new THREE.Vector3(x - ax, alt, z - az), l = luzComSombra({pos: [x, alt, z], alvo: [ax, 0, az], forca: [1.9, 1.3, 4.6, 1.2][i] * Math.min(1.3, 46 / dir.length()), cor: ['#E6F0FF', '#FFF6E8', '#F3F7FF', '#EAF2FF'][i], area: o.area ?? 16, tamanho: 1.6, mapa: 2048}); cena.add(l, l.target); luzes.push(l);
   });
-  cena.add(new THREE.HemisphereLight('#8FA7B5', '#22361A', 0.16));
-  return {cena, grupo: g, luzes, gols, golZ: -C / 2, largura: L, comprimento: C, medidaGol: GOL,
+  if (!ehPremium()) cena.add(new THREE.HemisphereLight('#8FA7B5', '#22361A', 0.16));
+  // o que o gramado iluminado devolve para cima: verde embaixo do queixo, do braço e da barra da camisa
+  const rebate = new THREE.Color(0, 0, 0); for (const l of luzes) { const k = (l.intensity * alt) / (l.userData.desvio as THREE.Vector3).length() / Math.PI; rebate.r += 0.07 * k * l.color.r; rebate.g += 0.12 * k * l.color.g; rebate.b += 0.034 * k * l.color.b; }
+  const ar = {densidade: 0.011, luzes: torres.map(([x, z], i) => ({pos: new THREE.Vector3(x, alt, z), cor: new THREE.Color('#DCEBFF').multiplyScalar([1, 0.8, 1.6, 0.8][i] * 9)}))};
+  return {cena, rebate, ar, grupo: g, luzes, gols, golZ: -C / 2, largura: L, comprimento: C, medidaGol: GOL,
     /** movimento da torcida: `festa` de 0 a 1 */ torcida: (t: number, festa = 0) => { if (gente) { gente.tempo.value = t; gente.festa.value = festa; } }};
 };
 

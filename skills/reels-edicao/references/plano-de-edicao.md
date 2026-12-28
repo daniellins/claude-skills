@@ -2,6 +2,7 @@
 
 ```json
 {
+  "animacao": "padrao",
   "titulo": {"linhas": ["Seu vídeo sai", "[embaçado]?"], "selo": "", "segundos": 3.0},
   "trilha": "calma",
   "fecho": "cartao",
@@ -26,6 +27,8 @@
 | `alternar` | `false` desliga a troca automática de zoom nas emendas |
 | `sobre` | motions por cima do rosto, só em A: `[{"cena": "destaque", "em": "palavra", "segundos": 2.5, "dados": {}}]` |
 | `fonte` | obrigatória em B e C: `cena`, `broll` ou `documento` |
+
+`animacao` no topo é o estilo das cenas: `padrao`, `3d-simples` ou `3d-premium`. Grave com `estilo.py`, depois de perguntar (`references/estilos-de-animacao.md`).
 
 Em `fonte`: `ini` é o segundo inicial do vídeo de apoio; `foco` é o ponto de interesse, `[x, y]` de 0 a 1; `credito` troca o texto do crédito registrado. No topo do plano, `"fundo_trocado": true` usa o resultado do `fundo.py`, e `trilha` também aceita o caminho de um arquivo da peça (música própria, licenciada ou gerada).
 

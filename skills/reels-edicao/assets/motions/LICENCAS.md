@@ -10,7 +10,10 @@ O código das cenas é MIT, como o resto do repositório. O que vem de terceiros
 | `public/sfx/whoosh.wav` | "Woosh", de 1bob, freesound.org/s/831936 | CC0 |
 | `public/sfx/mouse-click.wav` | "Mouse Click Sound", de Pixeliota, freesound.org/s/678248 | CC0 |
 | pessoas e movimentos das cenas 3D (não estão nesta pasta: `modelos3d.py` baixa para `~/.reels-kit/3d`) | Microsoft Rocketbox, github.com/microsoft/Microsoft-Rocketbox | MIT (a licença vai junto) |
+| chute, arremesso, marcação e freada das cenas 3D (também baixados por `modelos3d.py`) | CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, criada com apoio da NSF EIA-0196217; conversão BVH de Bruce Hahne | uso livre em pesquisa e projeto comercial, conforme o `LICENCA-cmu.txt` guardado junto |
 | `public/sfx/falha.wav` | sintetizado com ffmpeg para este projeto | MIT |
+
+> The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
 Os pacotes instalados por `ambiente.py` (Remotion, React, Three.js, Lucide e outros) não estão nesta pasta e seguem a licença de cada um.
 

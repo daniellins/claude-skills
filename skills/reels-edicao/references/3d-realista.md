@@ -1,6 +1,6 @@
 # 3D realista
 
-Leia antes de criar cena com `@kit/3d`. Serve para o momento em que a pessoa precisa **ver a coisa acontecendo**: um lance, um produto, uma máquina, um lugar. Número, lista e conceito abstrato continuam em `references/motions.md`: 3D ali só atrasa a leitura.
+Leia antes de criar cena com `@kit/3d`, já com o estilo escolhido (`references/estilos-de-animacao.md`). A cena é uma só: o estilo `3d-premium` liga sozinho os recursos a mais. Serve para o momento em que a pessoa precisa **ver a coisa acontecendo**: um lance, um produto, uma máquina, um lugar. Número, lista e conceito abstrato continuam em `references/motions.md`: 3D ali só atrasa a leitura.
 
 O desenho é feito quadro a quadro para vídeo. Não use estas cenas numa página ao vivo: elas não foram medidas para isso.
 
@@ -56,11 +56,11 @@ Exemplo completo, sem baixar nada: `assets/exemplo/cenas/lente3d.tsx`.
 - Cor de marca em uniforme, placa e luz vem do `tema`. Pele, grama, madeira e metal usam a cor real.
 
 ## Pessoas
-`carregarElenco` traz dois atletas com esqueleto e movimento captado (Microsoft Rocketbox, MIT). Baixe uma vez, com autorização: `<py> <skill>/scripts/modelos3d.py` (cerca de 170 MB; ficam 15 MB em `~/.reels-kit/3d`).
+`carregarElenco` traz dois atletas com esqueleto, dois rostos juvenis e movimento captado de gente real (Microsoft Rocketbox, MIT, e CMU, uso livre). Baixe uma vez, com autorização: `<py> <skill>/scripts/modelos3d.py` (cerca de 230 MB; ficam 22 MB em `~/.reels-kit/3d`).
 
 ```ts
 const elenco = await carregarElenco(['correr-rapido', 'correr', 'andar', 'parado']);
-const p = elenco.criar({camisa: tema.destaque, calcao: '#111111', meias: tema.destaque, numero: '7'}, 'a', 0.85, 0);   // corpo a ou b, tom de pele, 0 adulto a 1 juvenil
+const p = elenco.criar({camisa: tema.destaque, calcao: '#111111', meias: tema.destaque, numero: '7'}, 'a', 1, 0, {cabelo: '#2A1C14'});   // corpo a ou b, tom de pele, 0 adulto a 1 juvenil, cor do cabelo
 cena.add(p.raiz);
 p.seguir((s) => [x(s), z(s)], t);        // anda ou corre pelo caminho, com o pé preso ao chão
 p.girar('R Thigh', [1, 0, 0], -0.8);     // por cima do movimento: negativo leva a perna para a frente
@@ -68,11 +68,15 @@ p.bracos('comemorar', fase, 1);          // corre com os braços de outro movime
 ```
 - Movimentos: `correr-rapido`, `correr`, `trotar`, `andar`, `parado`, `agachado`, `comemorar`, `comemorar-2`.
 - Deixe o `seguir` escolher o movimento pela velocidade e mude o caminho, não o corpo. Gente corre de 3 a 7 m/s e não muda de direção sem frear.
-- Um gesto (chute, bote, lançamento) tem três tempos: arma, bate e volta. Sem armar, parece boneco.
+- Acima de 0,5 no juvenil, o corpo ganha o rosto juvenil do mesmo tipo. `{rosto: 'adulto' | 'menino-a' | 'menino-b'}` troca. Quem fica longe da câmera: `{semMechas: true}`, que poupa tempo.
+- **Golpe captado:** `p.golpe('chutar', t - instante, [x, z], rumo, peso)`, depois do `seguir`. O tempo zero é o momento da batida, então ele cai na palavra falada. Existem `chutar`, `chutar-2`, `arremessar`, `marcar` (passo lateral para a esquerda), `marcar-2` (para a direita) e `frear`. Ponha o nome na lista do `carregarElenco`. `peso` vai de 0 a 1 em 0,3 s: é a emenda com a corrida.
+- Para a corrida terminar onde o golpe começa, `p.caminho('chutar', segundos, [x, z], rumo)` diz onde o corpo está em cada instante do golpe.
+- **Rosto:** `p.expressao({esforco, foco, alegria, grito, susto, piscar})`, de 0 a 1. Uma emoção por vez, com entrada de 0,2 s. Só o rosto juvenil tem expressão.
+- Gesto que não foi captado (a defesa do goleiro, por exemplo) se faz com `girar`, em três tempos: arma, bate e volta. Sem armar, parece boneco.
 - São figuras genéricas. **Não tente parecer com alguém de verdade.** Cena que refaz um fato leva o selo `RECONSTITUIÇÃO` na tela, e só mostra o que a pessoa contou.
 
 ## Campo de futebol
-`campo(renderer, {destaque, placa, grama: [xMin, xMax, zMin, zMax], acao: [x, z], elenco})` devolve `{cena, luzes, gols, torcida, golZ}`: gramado com lâminas só na área que a câmera vê, linhas oficiais, traves com rede que cede (`gols[0].bater`), arquibancada e refletores. `bola`, `rolar`, `rastro` e `estilhacos` completam. Desligue `lampadas` se a fileira cruzar o texto.
+`campo(renderer, {destaque, placa, grama: [xMin, xMax, zMin, zMax], acao: [x, z], elenco})` devolve `{cena, luzes, rebate, ar, gols, torcida, golZ}`. Repasse `rebate` e `ar` no que o `montar` devolve: são a luz que volta do gramado e a dos refletores no ar, usadas só no premium. O campo tem gramado com lâminas só na área que a câmera vê, linhas oficiais, traves com rede que cede (`gols[0].bater`), arquibancada e refletores. `bola`, `rolar`, `rastro` e `estilhacos` completam. Desligue `lampadas` se a fileira cruzar o texto.
 
 ## Olhe em movimento
 Quadro parado engana. Depois de renderizar, monte uma tira de quadros seguidos e confira:
@@ -87,12 +91,15 @@ ffmpeg -ss 3.0 -i trabalho/cenas/<cena>.mp4 -vf "fps=15,scale=270:-1,tile=8x2" -
 ## Medir
 Ao renderizar, cada cena imprime `{"medida3d": {"preset", "amostras", "desenhosPorAmostra", "triangulosPorAmostra", "texturas", "geometrias", "primeiroQuadroMs"}}`. Conte à pessoa o tempo real do seu render, medido, e diga "não medido" para o que não mediu. Acima de 2 milhões de triângulos ou 400 desenhos por amostra, repita objeto com `InstancedMesh`, reduza a área de `grama` ou troque multidão distante por imagem, como o `campo` já faz.
 
+## O que o premium liga sozinho
+Roupa com atraso e dobra, pele com luz na borda da sombra, luz do ambiente somada direção por direção com sombra, luz no ar (`ar`), rebate do chão (`rebate`), grama 35% mais densa que cede sob o pé, 1,5 vez a torcida e no mínimo 96 amostras. A luz do ambiente é por **amostragem**, não por traçado de raios completo: não há reflexo de um corpo no outro. Diga isso se a pessoa perguntar. `ehPremium()` serve para a cena ligar um detalhe próprio, como o respingo do gramado no chute.
+
 ## O que fica de fora, e por quê
 | Técnica | Decisão |
 |---|---|
 | Reflexo em espelho e água com refração | só se água ou espelho for o assunto |
-| Luz volumétrica real | névoa e brilho na lâmpada resolvem com menos custo |
-| Pele com luz atravessando | na distância de um Reel, a camada `sheen` basta |
+| Traçado de raios completo | dezenas de vezes mais lento no navegador; a amostragem do premium resolve sombra e contato |
+| Simulação física de roupa | o atraso com dobra do premium dá o balanço sem quadro instável |
 | Oclusão de ambiente por filtro | a sombra de contato e a luz com tamanho já escurecem o encontro com o chão |
 | Níveis de detalhe, compressão de malha, luz pré-calculada | servem para página ao vivo; no vídeo, o tempo de render não aparece para quem assiste |
 

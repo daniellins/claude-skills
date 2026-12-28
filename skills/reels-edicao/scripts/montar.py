@@ -22,6 +22,11 @@ PTS = f"settb=1/{FPS},setpts=N"                # mesmo relógio para todos: cada
 MIN = 0.6                                     # plano mais curto que isso parece erro
 
 
+def eh_motion(p):
+    """cena desenhada, sem contar o cartão final"""
+    return p["estado"] != "A" and p["bloco"] != "(fecho)" and p["fonte"]["tipo"] == "cena"
+
+
 class Tempo:
     """acha o instante das palavras faladas"""
 
@@ -346,8 +351,14 @@ def main():
     teto = pc.cfg("formato.duracao_maxima", 90)
     if fim > teto:
         print(f"ATENÇÃO: passa do teto de {teto} s")
+    tem_motion, estilo = bool(sobre) or any(map(eh_motion, ps)), motion.animacao(pc)
+    if tem_motion:
+        print("estilo de animação:", estilo or "não escolhido")
     if a.tabela:
         return
+    if tem_motion and not estilo:
+        sys.exit("falta escolher o estilo de animação deste Reel (padrao, 3d-simples ou 3d-premium). Veja os tempos com: python estilo.py <peca>\n"
+                 "e grave a escolha da pessoa com: python estilo.py <peca> --usar <estilo>")
     fontes_visuais(pc, ps)
     arqs = motion.renderizar(pc, [(s["fonte"], True, (s["q1"] - s["q0"]) / FPS, "alfa") for s in sobre]) if sobre else []
     print(legenda(pc, plano, ps, pal, fim, cortes), "páginas de legenda")

@@ -53,7 +53,7 @@ export const ambiente = (renderer: THREE.WebGLRenderer, o: {alto: string; horizo
   for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 100, k = y > 0 ? b.clone().lerp(a, Math.min(1, y * 1.6)) : b.clone().lerp(c, Math.min(1, -y * 5)); cs.push(k.r, k.g, k.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(cs, 3)); s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.BackSide})));
   for (const q of o.paineis ?? []) { const m = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.h), new THREE.MeshBasicMaterial({color: new THREE.Color(q.cor ?? '#FFFFFF').multiplyScalar(q.forca), side: THREE.DoubleSide})); m.position.set(...q.pos); m.lookAt(0, 0, 0); s.add(m); }
-  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(s, 0.01, 0.1, 200).texture; pm.dispose(); return t;
+  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(s, 0.01, 0.1, 200).texture; pm.dispose(); t.userData = {ceu: [a, b, c]}; return t;
 };
 
 /** luz com sombra. `area` = metros cobertos em volta do alvo (quanto menor, mais nítida); `tamanho` = tamanho da fonte (quanto maior, mais suave) */

@@ -4,7 +4,7 @@
 O código das cenas fica em assets/motions (na skill) e em cenas/*.tsx (na peça). Os pacotes ficam em ~/.reels-kit/motions,
 instalados por ambiente.py. Uso direto, para ver sem montar o vídeo:
   python motion.py <peca> --lista                          nomes das cenas
-  python motion.py <peca> --amostra '{"cena":"passos","dados":{...}}' [--alto] [--em 2.5]
+  python motion.py <peca> --amostra '{"cena":"passos","dados":{...}}' [--alto] [--em 2.5] [--estilo 3d-premium]
   python motion.py <peca> --studio                         abre o Remotion Studio no navegador
 """
 import hashlib
@@ -18,12 +18,16 @@ import sys
 from pathlib import Path
 
 import modelos3d
-from comum import FPS, SKILL, Peca, argumentos, fonte_marca, gravar_json
+from comum import FPS, SKILL, Peca, argumentos, fonte_marca, gravar_json, ler_json
 
 CODIGO = SKILL / "assets" / "motions"
 KIT = Path.home() / ".reels-kit" / "motions"
 CENAS = ("frase", "lista", "passos", "numero", "comparacao", "citacao", "cartao", "texto", "visual", "objeto", "fluxo", "blocos")
 SOBRE = ("gancho", "lateral", "destaque", "faixa")
+ESTILOS = ("padrao", "3d-simples", "3d-premium")
+CUSTOS = Path.home() / ".reels-kit" / "custos.json"
+# segundos de render por segundo de cena, até este computador ter medida própria: Apple M4, 16 GB, dezembro de 2026
+REFERENCIA = {"padrao": 1.7, "3d-simples": 13.6, "3d-premium": 78.0}
 MIDIA = re.compile(r"\.(png|jpe?g|webp|svg|gif|mp4|mov|webm|json|ttf|otf|woff2?|wav|mp3|glb)$", re.I)
 
 
@@ -56,6 +60,42 @@ def achar_navegador():
 def marca(pc):
     return dict(fundo=pc.cor("fundo"), texto=pc.cor("texto"), destaque=pc.cor("destaque"),
                 sobre=pc.cor("texto_destaque"), fonte="marca/" + fonte_marca(pc)[0].name)
+
+
+def animacao(pc):
+    """estilo escolhido para este Reel: o do plano, senão o preferido do perfil; None se ainda falta perguntar"""
+    arq = pc.dir / "plano.json"
+    e = (ler_json(arq).get("animacao") if arq.exists() else None) or pc.cfg("producao.animacao") or "perguntar"
+    if e == "perguntar":
+        return None
+    return e if e in ESTILOS else sys.exit(f"estilo de animação desconhecido: '{e}'. Use {', '.join(ESTILOS)}")
+
+
+def usa_3d(pc, fonte):
+    return bool(fonte.get("tsx")) and "@kit/3d" in pc.arquivo(fonte["tsx"]).read_text(encoding="utf-8")
+
+
+def custos():
+    """{estilo: {fator, medido}}: quantos segundos de render custa cada segundo de cena"""
+    try:
+        m = json.loads(CUSTOS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        m = {}
+    out = {}
+    for e in ESTILOS:
+        r = m.get(e) or []
+        out[e] = dict(fator=sum(x[1] for x in r) / sum(x[0] for x in r), medido=True) if r else dict(fator=REFERENCIA[e], medido=False)
+    return out
+
+
+def medir(estilo, cena, render):
+    """guarda as 30 últimas medidas de cada estilo neste computador"""
+    try:
+        m = json.loads(CUSTOS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        m = {}
+    m[estilo] = [*(m.get(estilo) or []), [round(cena, 2), round(render, 2)]][-30:]
+    gravar_json(CUSTOS, m)
 
 
 def ident(fonte):
@@ -125,10 +165,18 @@ def renderizar(pc, jobs):
     trab, publico = preparar(pc, tsx)
     pasta, cod = pc.trab / "cenas", codigo_hash(pc)
     pasta.mkdir(exist_ok=True)
-    saidas, cenas = [], {}
+    saidas, cenas, estilo = [], {}, animacao(pc)
+    em_3d = {t for t in tsx if usa_3d(pc, dict(tsx=t))}
+    if em_3d and not estilo:
+        sys.exit("há cena 3D e o estilo de animação não foi escolhido. Rode: python estilo.py <peca>")
+    if em_3d and estilo == "padrao":
+        print("aviso: o estilo é o padrão, mas há cena com @kit/3d:", ", ".join(sorted(em_3d)))
     for fonte, alto, dur, modo in jobs:
         dados, usados = publicar(pc, publico, fonte.get("dados", {}))
         props = {**dados, "marca": marca(pc), "exemplo": False, "segundos": round(dur, 4), "tamanho": "cheio" if alto else "metade"}
+        d3 = fonte.get("tsx") in em_3d
+        if d3:                                            # só a cena 3D muda com o estilo: as outras seguem no cache
+            props["animacao"] = estilo
         if modo == "verde":
             props["fundo"] = "#00FF00"
         n = ident(fonte)
@@ -136,7 +184,7 @@ def renderizar(pc, jobs):
         s = pasta / f"{n}-{hashlib.sha1(base.encode()).hexdigest()[:12]}{'.mov' if modo == 'alfa' else '.mp4'}"
         saidas.append(s)
         if not s.exists():
-            cenas[s] = dict(id=n, props=props, modo=modo, saida=str(s.with_name(s.stem + ".parcial" + s.suffix)))
+            cenas[s] = dict(estilo=estilo if d3 else "padrao", id=n, props=props, modo=modo, saida=str(s.with_name(s.stem + ".parcial" + s.suffix)))
     if cenas:
         chamar(trab, publico, list(cenas.values()))
         for s, c in cenas.items():
@@ -156,7 +204,9 @@ def chamar(trab, publico, cenas):
             print("  " + linha.strip(), flush=True)
         if linha.startswith('{"pronta"'):
             d = json.loads(linha)
-            print(f"  motion {Path(d['pronta']).name.split('.')[0]}: {d['quadros']} quadros", flush=True)
+            print(f"  motion {Path(d['pronta']).name.split('.')[0]}: {d['quadros']} quadros em {d['segundos']:.0f} s", flush=True)
+            if d.get("estilo"):
+                medir(d["estilo"], d["quadros"] / FPS, d["segundos"])
     if p.wait():
         sys.exit("o Remotion falhou:\n" + "".join(log)[-2500:])
 
@@ -178,7 +228,7 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--testar":
         return testar(sys.argv[2])
     a = argumentos(__doc__, [("--lista", dict(action="store_true")), ("--amostra", {}), ("--alto", dict(action="store_true")),
-                             ("--em", dict(type=float, default=2.5)), ("--studio", dict(action="store_true"))])
+                             ("--em", dict(type=float, default=2.5)), ("--estilo", dict(choices=ESTILOS[1:])), ("--studio", dict(action="store_true"))])
     pc = Peca(a.peca)
     if a.amostra:
         f = json.loads(a.amostra)
@@ -187,6 +237,8 @@ def main():
         dados, _ = publicar(pc, publico, f.get("dados", {}))
         s = pc.trab / "amostra.png"
         props = {**dados, "marca": marca(pc), "exemplo": not dados, "segundos": max(a.em + 1, 4), "tamanho": "cheio" if a.alto or sobre else "metade"}
+        if usa_3d(pc, f):
+            props["animacao"] = a.estilo or animacao(pc) or "3d-simples"
         chamar(trab, publico, [dict(id=ident(f), props=props, saida=str(s), quadro=round(a.em * FPS))])
         print(s)
     elif a.studio:

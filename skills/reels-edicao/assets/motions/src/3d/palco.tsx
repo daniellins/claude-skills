@@ -3,11 +3,13 @@
 // a profundidade de campo, a sombra suave e o serrilhado limpo. Depois vêm brilho, cor, vinheta e granulação.
 // Só serve para vídeo renderizado: não foi feito para rodar ao vivo no celular.
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {tema} from '../tema';
 import {AbsoluteFill, cancelRender, continueRender, delayRender, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import {TexturePass} from 'three/examples/jsm/postprocessing/TexturePass.js';
+import {ATRASO_PANO, Ar, Ceu, acertarAntes, ambienteSoNoReflexo, ehPremium, fatiaDoCeu, guardarAntes, passeDoAr, porAr} from './premium';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
 export type Cor3D = {exposicao?: number; contraste?: number; saturacao?: number; temperatura?: number; vinheta?: number; grao?: number;
@@ -17,6 +19,8 @@ export type Cena3D = {cena: THREE.Scene; camera: THREE.PerspectiveCamera; atuali
   /** distância do foco, em metros, no segundo t */ foco?: (t: number) => number;
   /** luzes que projetam sombra: o tamanho da fonte (userData.tamanho, em metros) amacia a sombra */ luzes?: THREE.Light[];
   /** segundos em que a câmera corta: o obturador não atravessa o corte, senão as duas imagens se misturam num quadro */ cortes?: number[];
+  /** luz que o chão devolve, em cor linear: só o premium usa. Sem ela, vale o chão do `ambiente` */ rebate?: THREE.Color;
+  /** luz dos refletores espalhada no ar: só o premium usa */ ar?: Ar;
   /** quanto a imagem sobe, em fração da altura (0.1 = 192 px), sem mudar a perspectiva: tira a ação de trás da legenda */ subir?: (t: number) => number};
 export type Ctx3D = {renderer: THREE.WebGLRenderer; largura: number; altura: number; dur: number; fps: number};
 
@@ -28,6 +32,10 @@ export const PRESETS = {
   tecnico: {amostras: 8, obturador: 0, abertura: 0, cor: {brilho: 0, grao: 0, vinheta: 0}},
 } as const;
 export type Preset3D = keyof typeof PRESETS;
+/** no estilo 3D premium, toda cena usa pelo menos estas amostras: a luz do ambiente é somada direção por direção */
+export const AMOSTRAS_PREMIUM = 96;
+/** embaralha as fatias de luz: sem isso, o começo do desfoque teria luz de cima e o fim, luz de baixo */
+const salto = (n: number) => { const m = (a: number, b: number): number => (b ? m(b, a % b) : a); let k = Math.max(1, Math.round(n * 0.618)); while (m(k, n) !== 1) k++; return k; };
 
 const halton = (i: number, b: number) => { let f = 1, r = 0; for (let n = i; n > 0; n = Math.floor(n / b)) { f /= b; r += f * (n % b); } return r; };
 
@@ -59,14 +67,14 @@ const FINAL = {
 
 class Motor {
   renderer: THREE.WebGLRenderer; quadro: THREE.WebGLRenderTarget; soma: THREE.WebGLRenderTarget; comp: EffectComposer; final: ShaderPass; brilho: UnrealBloomPass;
-  tela = new THREE.Scene(); orto = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); mat: THREE.ShaderMaterial; w: number; h: number;
+  tela = new THREE.Scene(); orto = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); mat: THREE.ShaderMaterial; w: number; h: number; premium = ehPremium(); fatia?: THREE.DirectionalLight; ceu?: Ceu; panos: THREE.SkinnedMesh[] = []; ar = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), passeDoAr()); telaAr = new THREE.Scene();
   constructor(canvas: HTMLCanvasElement, w: number, h: number) {
-    this.w = w; this.h = h;
+    this.w = w; this.h = h; ambienteSoNoReflexo(this.premium);
     const r = this.renderer = new THREE.WebGLRenderer({canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'});
     r.setPixelRatio(1); r.setSize(w, h, false);
     r.outputColorSpace = THREE.LinearSRGBColorSpace; r.toneMapping = THREE.NoToneMapping;    // a cor final é feita no último passo
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.info.autoReset = false;
-    this.quadro = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType});
+    this.quadro = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType}); if (this.premium) this.quadro.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType); this.ar.frustumCulled = false; this.telaAr.add(this.ar);
     this.soma = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, depthBuffer: false});
     this.mat = new THREE.ShaderMaterial({uniforms: {t: {value: this.quadro.texture}, k: {value: 1}}, depthTest: false, depthWrite: false, transparent: true,
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation,
@@ -79,6 +87,16 @@ class Motor {
     this.final = new ShaderPass(FINAL);
     this.comp.addPass(new TexturePass(this.soma.texture)); this.comp.addPass(this.brilho); this.comp.addPass(this.final);
   }
+  /** luz do ambiente com sombra e roupa solta: liga uma vez, com a cena pronta */
+  preparar(c: Cena3D) {
+    if (!this.premium) return;
+    const l = c.luzes?.find((x) => (x as THREE.DirectionalLight).isDirectionalLight && x.castShadow) as THREE.DirectionalLight | undefined, cores = c.cena.environment?.userData?.ceu as THREE.Color[] | undefined, forca = c.cena.environmentIntensity;
+    c.cena.traverse((o) => { if (o.userData.antes) this.panos.push(o as THREE.SkinnedMesh); });
+    if (!l || !cores) { ambienteSoNoReflexo(false); return; }
+    const f = this.fatia = new THREE.DirectionalLight('#FFFFFF', 1), a = l.shadow.camera; f.castShadow = true; f.shadow.mapSize.set(1024, 1024); f.shadow.bias = -0.0006; f.shadow.normalBias = 0.03; f.shadow.radius = 2;
+    Object.assign(f.shadow.camera, {left: a.left, right: a.right, top: a.top, bottom: a.bottom, near: 0.5, far: 60}); c.cena.add(f, f.target);
+    this.ceu = {alto: cores[0], horizonte: cores[1], chao: c.rebate ? c.rebate.clone().multiplyScalar(1 / Math.max(0.01, forca)) : cores[2], forca};
+  }
   desenhar(c: Cena3D, t: number, fps: number, quadro: number, amostras: number, obturador: number, abertura: number, cor: Cor3D) {
     const {renderer: r, w, h} = this, cam = c.camera;
     r.info.reset(); r.setClearColor(0x000000, 1);
@@ -87,8 +105,13 @@ class Motor {
     let de = Math.max(0, t - obturador / fps / 2), ate = t + obturador / fps / 2;
     for (const x of c.cortes ?? []) { if (x <= t) de = Math.max(de, x); else ate = Math.min(ate, x - 1e-4); }
     const sobe = (c.subir?.(t) ?? 0) * h;
+    const pulo = salto(amostras), corte = Math.max(0, ...(c.cortes ?? []).filter((x) => x <= t));
     for (let i = 0; i < amostras; i++) {
-      c.atualizar(de + ((i + 0.5) / amostras) * (ate - de));
+      const ti = de + ((i + 0.5) / amostras) * (ate - de);
+      if (this.panos.length) { c.atualizar(Math.max(corte, ti - ATRASO_PANO)); c.cena.updateMatrixWorld(); guardarAntes(this.panos); }
+      c.atualizar(ti);
+      if (this.panos.length) { c.cena.updateMatrixWorld(); acertarAntes(this.panos, ti); }
+      if (this.fatia && this.ceu) { const l = c.luzes!.find((x) => x.castShadow) as THREE.DirectionalLight; this.fatia.target.position.copy(l.target.position); this.fatia.target.updateMatrixWorld(); fatiaDoCeu(this.fatia, this.ceu, (i * pulo) % amostras, amostras); }
       const luzes = (c.luzes ?? []).map((l) => [l, l.position.clone()] as const);
       luzes.forEach(([l], j) => { const a = halton(i + 1, 5) * 6.2832 + j * 1.7, m = Math.sqrt(halton(i + 1, 7)) * ((l.userData.tamanho as number) ?? 0); l.position.x += Math.cos(a) * m; l.position.y += Math.sin(a) * m; });
       cam.aspect = w / h; cam.setViewOffset(w, h, halton(i + 1, 2) - 0.5, halton(i + 1, 3) - 0.5 + sobe, w, h); cam.updateMatrixWorld(true);
@@ -101,7 +124,9 @@ class Motor {
       }
       r.setRenderTarget(this.quadro); r.render(c.cena, cam);
       luzes.forEach(([l, p]) => l.position.copy(p));
-      r.autoClear = false; r.setRenderTarget(this.soma); r.render(this.tela, this.orto); r.autoClear = true;
+      r.autoClear = false; r.setRenderTarget(this.soma); r.render(this.tela, this.orto);
+      if (this.premium && c.ar) { porAr(this.ar.material, c.ar, cam, this.quadro.depthTexture!, 1 / amostras); r.render(this.telaAr, this.orto); }
+      r.autoClear = true;
     }
     const u = this.final.uniforms;
     for (const k of ['exposicao', 'contraste', 'saturacao', 'temperatura', 'vinheta', 'grao'] as const) if (cor[k] !== undefined) u[k].value = cor[k];
@@ -127,7 +152,7 @@ export const Palco3D: React.FC<Palco3DProps> = ({montar, preset = 'bonito', amos
     (async () => {
       const m = motor.current = new Motor(tela.current!, w, h);
       cena.current = await montar({renderer: m.renderer, largura: w, altura: h, dur: v.durationInFrames / v.fps, fps: v.fps});
-      if (vivo) setPronto(true);
+      m.preparar(cena.current); if (vivo) setPronto(true);
     })().catch(cancelRender);
     return () => { vivo = false; motor.current?.fim(); motor.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -136,13 +161,14 @@ export const Palco3D: React.FC<Palco3DProps> = ({montar, preset = 'bonito', amos
     const m = motor.current, c = cena.current, p = PRESETS[preset];
     if (!pronto || !m || !c) return;
     try {
-      const t0 = performance.now();
-      m.desenhar(c, frame / v.fps, v.fps, frame, amostras ?? p.amostras, obturador ?? p.obturador, abertura ?? p.abertura, {...p.cor, ...cor});
+      // rascunho (menos de 16 amostras) vale como pedido; fora dele, o premium sobe para o mínimo dele
+      const t0 = performance.now(), pede = amostras ?? p.amostras, n = m.premium && !(amostras && amostras < 16) ? Math.max(AMOSTRAS_PREMIUM, pede) : pede;
+      m.desenhar(c, frame / v.fps, v.fps, frame, n, obturador ?? p.obturador, abertura ?? p.abertura, {...p.cor, ...cor});
       if (!medido.current) {
         medido.current = true;
         m.renderer.getContext().finish();
-        const i = m.renderer.info, n = amostras ?? p.amostras;
-        console.log(JSON.stringify({medida3d: {preset, amostras: n, desenhosPorAmostra: Math.round(i.render.calls / n), triangulosPorAmostra: Math.round(i.render.triangles / n),
+        const i = m.renderer.info;
+        console.log(JSON.stringify({medida3d: {estilo: tema.animacao, preset, amostras: n, desenhosPorAmostra: Math.round(i.render.calls / n), triangulosPorAmostra: Math.round(i.render.triangles / n),
           texturas: i.memory.textures, geometrias: i.memory.geometries, primeiroQuadroMs: Math.round(performance.now() - t0)}}));
       }
       continueRender(espera);
