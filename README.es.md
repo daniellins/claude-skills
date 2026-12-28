@@ -114,7 +114,7 @@ Las claves de esos servicios se escriben en tu terminal, nunca en la conversaci�
 
 ## Contribuir
 
-Las dudas, los problemas y las ideas son bienvenidos en los [issues](https://github.com/daniellins/reels-kit/issues), en español, portugués o inglés. Para proponer un cambio, lee la [guía de contribución](CONTRIBUTING.md) (en portugués), que también explica cómo está organizado el repositorio.
+Las dudas, los problemas y las ideas son bienvenidos en los [issues](https://github.com/daniellins/reels-kit/issues), en español, portugués o inglés. Para proponer un cambio, lee la [guía de contribución](CONTRIBUTING.md) (en portugués e inglés), que también explica cómo está organizado el repositorio.
 
 ## Autor
 

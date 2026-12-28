@@ -2,6 +2,11 @@
 
 As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## Contribuições, 28/12/2026
+
+- Modelo de pull request, e guia de contribuição e formulários também em inglês.
+- `verificar_repo.py` roda sozinho em todo pull request, junto com os testes.
+
 ## Documentação, 28/12/2026 (idiomas)
 
 - README em inglês, português e espanhol. As skills e o manual continuam em português.

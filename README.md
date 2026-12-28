@@ -114,7 +114,7 @@ The keys for those services are typed in your terminal, never in the conversatio
 
 ## Contributing
 
-Questions, problems and ideas are welcome in the [issues](https://github.com/daniellins/reels-kit/issues), in English, Portuguese or Spanish. To propose a change, read the [contribution guide](CONTRIBUTING.md) (in Portuguese), which also explains how the repository is organized.
+Questions, problems and ideas are welcome in the [issues](https://github.com/daniellins/reels-kit/issues), in English, Portuguese or Spanish. To propose a change, read the [contribution guide](CONTRIBUTING.md#contributing-in-english). Its Portuguese section also explains how the repository is organized.
 
 ## Author
 

@@ -1,15 +1,15 @@
-name: Sugerir uma melhoria
-description: Uma ideia para as skills ou para o manual
+name: Sugerir uma melhoria / Suggest an improvement
+description: Uma ideia para as skills ou para o manual / An idea for the skills or the manual
 labels: [enhancement]
 body:
   - type: textarea
     id: situacao
     attributes:
-      label: O que você queria fazer?
-      description: Conte a situação real, mais do que a solução.
+      label: O que você queria fazer? / What were you trying to do?
+      description: Conte a situação real, mais do que a solução. / Describe the real situation rather than the solution.
     validations:
       required: true
   - type: textarea
     id: ideia
     attributes:
-      label: Como você imagina que deveria funcionar?
+      label: Como você imagina que deveria funcionar? / How do you think it should work?

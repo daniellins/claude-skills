@@ -1,36 +1,36 @@
-name: Relatar um problema
-description: Algo não funcionou como o manual descreve
+name: Relatar um problema / Report a problem
+description: Algo não funcionou como o manual descreve / Something did not work as the manual describes
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "Retire chaves de acesso e dados pessoais antes de colar qualquer mensagem ou imagem."
+      value: "Retire chaves de acesso e dados pessoais antes de colar qualquer mensagem ou imagem. / Remove access keys and personal data before pasting any message or image."
   - type: textarea
     id: aconteceu
     attributes:
-      label: O que aconteceu, e o que você esperava?
-      description: Se estava seguindo o manual, diga o passo.
+      label: O que aconteceu, e o que você esperava? / What happened, and what did you expect?
+      description: Se estava seguindo o manual, diga o passo. / If you were following the manual, tell us the step.
     validations:
       required: true
   - type: textarea
     id: mensagem
     attributes:
-      label: Mensagem de erro
+      label: Mensagem de erro / Error message
       render: text
   - type: dropdown
     id: sistema
     attributes:
-      label: Computador
+      label: Computador / Computer
       options: [Mac, Windows, Linux]
     validations:
       required: true
   - type: input
     id: programa
     attributes:
-      label: Onde você usa as skills
+      label: Onde você usa as skills / Where you use the skills
       placeholder: "Claude Code no terminal, aplicativo do Claude, Codex..."
   - type: input
     id: versao
     attributes:
-      label: Versão do plugin
-      description: "Aparece em: claude plugin list"
+      label: Versão do plugin / Plugin version
+      description: "Aparece em / Shown by: claude plugin list"
