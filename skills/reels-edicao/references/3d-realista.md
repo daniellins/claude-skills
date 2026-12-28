@@ -50,6 +50,7 @@ Exemplo completo, sem baixar nada: `assets/exemplo/cenas/lente3d.tsx`.
 
 - `atualizar(t)` põe **tudo** no lugar a partir de `t`, sem somar nada de uma chamada para a outra: ela roda várias vezes por quadro.
 - Trocou de câmera no meio da cena? Informe o segundo em `cortes`. Sem isso, um quadro mistura as duas imagens.
+- A legenda ocupa y de 1370 a 1530. Bola, mão ou produto caiu nessa faixa? Devolva `subir: () => 0.1`: a imagem sobe 10% da altura sem mudar a perspectiva.
 - `chaves(t, [[segundo, ...valores], ...])` move câmera, corpo e foco sem tranco. `passo(t, inicio, duracao)` vai de 0 a 1. `naMao(t)` dá o balanço de câmera na mão. `sorte(semente, a, b)` sorteia sempre igual.
 - Texto, contador e placar ficam **por cima**, em SVG, com as cores do `tema`. Nunca dentro da cena 3D, onde o foco e o brilho os borrariam. Escureça de leve o fundo atrás deles.
 - Cor de marca em uniforme, placa e luz vem do `tema`. Pele, grama, madeira e metal usam a cor real.
@@ -79,7 +80,7 @@ Quadro parado engana. Depois de renderizar, monte uma tira de quadros seguidos e
 ffmpeg -ss 3.0 -i trabalho/cenas/<cena>.mp4 -vf "fps=15,scale=270:-1,tile=8x2" -frames:v 1 tira.jpg
 ```
 - As pernas alternam em toda a corrida? Pernas juntas com o corpo avançando é pé escorregando.
-- O assunto fica inteiro no quadro do começo ao fim, longe do contador e da faixa da legenda?
+- O assunto fica inteiro no quadro do começo ao fim, longe do contador? Confira no vídeo **montado**: a legenda não pode cobrir a bola, a mão ou o objeto no instante da ação.
 - Algum quadro mistura duas câmeras, ou algum objeto passa colado na lente e tampa tudo?
 - O rastro e o brilho ajudam a achar a bola ou viram uma mancha na frente dela?
 
