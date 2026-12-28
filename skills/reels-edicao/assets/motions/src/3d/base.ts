@@ -1,5 +1,6 @@
 // Peças básicas das cenas 3D: ruído com semente, texturas feitas por código, ambiente, luz e chaves de movimento.
 import * as THREE from 'three';
+import type {Painel} from './premium';
 import {random} from 'remotion';
 
 /** número entre a e b, sempre igual para a mesma semente */
@@ -47,13 +48,15 @@ export const pintar = (w: number, h: number, f: (c: CanvasRenderingContext2D) =>
   const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 };
 
-/** Ambiente que ilumina e aparece nos reflexos: um céu em degradê e painéis de luz. Substitui um HDRI, sem baixar nada. */
-export const ambiente = (renderer: THREE.WebGLRenderer, o: {alto: string; horizonte: string; chao: string; paineis?: {pos: [number, number, number]; w: number; h: number; cor?: string; forca: number}[]}) => {
+/** Ambiente que ilumina e aparece nos reflexos: um céu em degradê e painéis de luz. Substitui um HDRI, sem baixar nada. `soReflexo`: a cena já tem uma luz no lugar deste painel */
+export const ambiente = (renderer: THREE.WebGLRenderer, o: {alto: string; horizonte: string; chao: string; paineis?: {pos: [number, number, number]; w: number; h: number; cor?: string; forca: number; soReflexo?: boolean}[]}) => {
   const s = new THREE.Scene(), g = new THREE.SphereGeometry(100, 32, 24), p = g.attributes.position, cs: number[] = [], [a, b, c] = [o.alto, o.horizonte, o.chao].map((x) => new THREE.Color(x));
   for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 100, k = y > 0 ? b.clone().lerp(a, Math.min(1, y * 1.6)) : b.clone().lerp(c, Math.min(1, -y * 5)); cs.push(k.r, k.g, k.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(cs, 3)); s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.BackSide})));
-  for (const q of o.paineis ?? []) { const m = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.h), new THREE.MeshBasicMaterial({color: new THREE.Color(q.cor ?? '#FFFFFF').multiplyScalar(q.forca), side: THREE.DoubleSide})); m.position.set(...q.pos); m.lookAt(0, 0, 0); s.add(m); }
-  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(s, 0.01, 0.1, 200).texture; pm.dispose(); t.userData = {ceu: [a, b, c]}; return t;
+  const paineis: Painel[] = [];
+  for (const q of o.paineis ?? []) { const m = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.h), new THREE.MeshBasicMaterial({color: new THREE.Color(q.cor ?? '#FFFFFF').multiplyScalar(q.forca), side: THREE.DoubleSide})); m.position.set(...q.pos); m.lookAt(0, 0, 0); s.add(m);
+    if (!q.soReflexo) { const d = m.position.length(); m.updateMatrixWorld(); paineis.push({centro: m.position.clone(), lado: new THREE.Vector3().setFromMatrixColumn(m.matrixWorld, 0).multiplyScalar(q.w), alto: new THREE.Vector3().setFromMatrixColumn(m.matrixWorld, 1).multiplyScalar(q.h), cor: m.material.color.clone(), angulo: 4 * Math.atan((q.w * q.h) / (2 * d * Math.sqrt(4 * d * d + q.w * q.w + q.h * q.h)))}); } }
+  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(s, 0.01, 0.1, 200).texture; pm.dispose(); t.userData = {ceu: [a, b, c], paineis}; return t;
 };
 
 /** luz com sombra. `area` = metros cobertos em volta do alvo (quanto menor, mais nítida); `tamanho` = tamanho da fonte (quanto maior, mais suave) */

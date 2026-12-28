@@ -24,7 +24,7 @@ Uma camada por vez, com quadro antes e depois. Não passe adiante com a anterior
 
 1. **Câmera e escala.** Tudo em metros. Bonecos de caixa bastam para acertar o enquadramento. O foco da cena fica claro sem luz nem efeito? Então siga.
 2. **Forma e material.** Modelo no lugar de caixa. Cada superfície com aspereza própria: `materialGasto` dá mancha, relevo e brilho desigual. Cor real de objeto real nunca chega a 100% de saturação.
-3. **Luz.** `ambiente` (céu e painéis, no lugar de um HDRI), uma luz principal com `luzComSombra` e, se couber, uma contraluz para recortar a pessoa do fundo. Todo pé e todo objeto apoiado precisa escurecer o chão no contato, senão flutua.
+3. **Luz.** `ambiente` (céu e painéis, no lugar de um HDRI; painel que repete uma luz já criada leva `soReflexo: true`, senão o premium a soma duas vezes), uma luz principal com `luzComSombra` e, se couber, uma contraluz para recortar a pessoa do fundo. Todo pé e todo objeto apoiado precisa escurecer o chão no contato, senão flutua.
 4. **Ar.** Névoa, poeira, `estilhacos`. Pouco.
 5. **Cor e foco.** `foco(t)` segue o assunto. Brilho só na lâmpada.
 6. **Medir.** Leia a linha `medida3d` (abaixo).
