@@ -16,19 +16,17 @@ Roteiro e edição se ligam por um arquivo, o `roteiro.json`. Dá para usar só 
 
 ## Fluxo de um vídeo
 
-```mermaid
-flowchart LR
-    A[Tema] --> B[reels-roteiro]
-    B -- você aprova --> C[Gravação no celular]
-    C --> D[reels-edicao]
-    D -- você assiste e ajusta --> E[Vídeo, capa e texto do post]
-```
+1. **Tema.** Você dá o assunto, ou pede pautas e escolhe uma.
+2. **Roteiro.** A `reels-roteiro` pesquisa, confere os fatos e escreve. Você aprova.
+3. **Gravação.** Você grava no celular, com o texto no teleprompter.
+4. **Edição.** A `reels-edicao` corta, legenda, cria os motions e monta a prévia. Você assiste e pede ajustes.
+5. **Final.** Vídeo, capa e texto do post, prontos para publicar.
 
 No primeiro uso, um onboarding de 10 a 15 minutos cria o `reels-perfil.json`, com objetivo, público, voz e as quatro cores da marca. Não há cor padrão: a escolha é de quem usa.
 
 ## Requisitos
 
-| | |
+| Item | O que precisa |
 |---|---|
 | Sistema | Mac, Windows ou Linux, com 5 GB livres (10 GB com todos os opcionais) |
 | Programas | [ffmpeg](https://ffmpeg.org) com libass, Python 3.10 a 3.13 e [Node](https://nodejs.org) 18 ou mais novo |
