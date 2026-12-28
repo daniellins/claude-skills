@@ -63,7 +63,7 @@
         "tsx": "cenas/lente.tsx",
         "dados": {
           "mergulhoEm": "lente",
-          "panoEm": 2.6,
+          "panoEm": 1.5,
           "titulo": [
             "Lente com",
             "[gordura]"
