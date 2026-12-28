@@ -10,11 +10,12 @@ import io
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from comum import FONTES, VIDEOS, H, W, Peca, argumentos
+from comum import FONTES, VIDEOS, H, W, Peca, argumentos, narrado
 
 TOPO = 920                                    # altura da imagem do assunto na capa dividida
 
@@ -50,6 +51,8 @@ def main():
     c = pc.json("cortes.json", "Rode cortar.py antes.")
     video = pc.trab / "rosto_fundo.mp4"
     video = video if video.exists() else pc.trab / "rosto.mp4"
+    if narrado(pc):                                        # sem rosto, a capa sai de um quadro do vídeo pronto
+        video = Path(pc.json("planos.json", "Rode montar.py antes.")["arquivo"])
     if a.candidatos or a.em is None:
         # fim de cada trecho: é onde a boca fecha
         ts = [t["saida"] + t["quadros"] / 30 - 0.08 for t in c["trechos"]]

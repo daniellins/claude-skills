@@ -5,14 +5,14 @@ description: "Edita Reels, Shorts e TikToks verticais de ponta a ponta: recebe o
 
 # Reels: da gravação ao vídeo pronto
 
-Recebe `roteiro.json` e os vídeos em `gravacao/`. Entrega `saida/<slug>.mp4`, `saida/capa.jpg`, a legenda do post e um relatório de conferência. Tudo roda no computador da pessoa, com ffmpeg, Python e um navegador para desenhar as cenas.
+Recebe `roteiro.json` e os vídeos em `gravacao/`. Entrega `saida/<slug>.mp4`, `saida/capa.jpg`, a legenda do post e um relatório de conferência. Tudo roda no computador da pessoa, com ffmpeg, Python e Remotion. Serviços externos (Pexels, ElevenLabs, fal.ai, Codex) são opcionais.
 
 `<skill>` é a pasta deste arquivo e `<peca>` é a pasta da peça.
 
 ## 0. Portões
 
 1. **Perfil:** `python3 <skill>/scripts/perfil.py checar --skill edicao`. Saiu com 1? Faça o onboarding de `references/onboarding.md` antes de qualquer edição, mesmo com pressa. Não preencha por suposição.
-2. **Computador:** `python3 <skill>/scripts/ambiente.py`. Se faltar algo, explique o que será instalado e o tamanho (cerca de 1,5 GB), peça autorização e rode com `--instalar`. O script informa qual Python usar: chame-o de `<py>` nas etapas abaixo.
+2. **Computador:** `python3 <skill>/scripts/ambiente.py`. Se houver pendência, siga a skill `reels-preparar`: explica, pede autorização, instala e testa. O script informa qual Python usar: chame-o de `<py>` nas etapas abaixo.
 3. **Material:** `references/receber-material.md`. Sem `roteiro.json`, monte um a partir do texto da pessoa ou da transcrição e peça que ela confirme.
 
 Leia também o `aprendizados.md` ao lado do perfil.
@@ -27,12 +27,14 @@ Leia também o `aprendizados.md` ao lado do perfil.
 
 - Leia a tabela do `alinhar.py`. Bloco com nota abaixo de 85: compare o que foi ouvido com o roteiro. Pode ser improviso bom (atualize o roteiro, com a pessoa) ou erro (use outra leitura em `selecao.json`, ou peça para regravar **só aquela frase**).
 - Leia as divergências do `cortar.py`. A legenda usa a grafia do roteiro, então o que a pessoa disse diferente precisa ser corrigido no roteiro.
+- **Sem rosto** (só voz, ou voz sintética)? Comece por `narrar.py`: `references/narracao-e-capcut.md`.
+- Quer uma leitura do olhar, do gesto e do tom antes de editar? `<py> <skill>/scripts/presenca.py <video> <pasta de saída>`. Mede e aponta; não dá nota.
 - Quer trocar o fundo? `fundo.py`, sempre com `--teste` antes (`references/problemas.md`).
 
 ## 2. Plano
 
 1. `<py> <skill>/scripts/planejar.py <peca>` cria o `plano.json`, um rascunho.
-2. **Edite o plano.** O rascunho só garante que nada quebra. Siga `references/plano-de-edicao.md` para ritmo e âncoras, `references/motions.md` para as cenas e `references/broll-e-direitos.md` para imagens reais.
+2. **Edite o plano.** O rascunho só garante que nada quebra. Siga `references/plano-de-edicao.md` para ritmo e âncoras, `references/motions.md` para as cenas (inclua ao menos uma **cena própria** no momento mais importante) e `references/broll-e-direitos.md` para imagens reais.
 3. `<py> <skill>/scripts/montar.py <peca> --tabela` mostra os tempos sem gerar vídeo.
 
 **Parada 1:** mostre a tabela em linguagem comum (o que aparece em cada momento) e as imagens escolhidas com a origem. Siga se a pessoa aprovar, ou direto se `regras.aprovacao` dispensar.
@@ -62,6 +64,8 @@ Leia também o `aprendizados.md` ao lado do perfil.
 
 Confira a capa também no recorte da grade (`capa-grade.jpg`). Entregue o MP4, a `capa.jpg` e o texto de `legenda.txt`, com as fontes e os créditos das imagens usadas. Lembre os rótulos (IA, publicidade), se houver. **Você não publica:** quem publica é a pessoa.
 
+A pessoa prefere terminar no CapCut? `<py> <skill>/scripts/capcut.py <peca> --nome "Nome v1"` cria o projeto com trilhas separadas (`references/narracao-e-capcut.md`).
+
 Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizados.md`.
 
 ## Regras que valem sempre
@@ -84,5 +88,10 @@ Se ela corrigiu algo que vale para as próximas peças, registre em `aprendizado
 | `references/plano-de-edicao.md` | ao editar o `plano.json` |
 | `references/motions.md` | ao criar ou ajustar cenas |
 | `references/broll-e-direitos.md` | ao buscar imagem, vídeo ou print |
+| `references/narracao-e-capcut.md` | reel sem rosto, voz sintética, terminar no CapCut |
+| `references/25d-depth-system.md` | antes de qualquer cena 2.5D |
+| `references/25d-camera-and-motion.md` | câmera virtual e movimento |
+| `references/25d-text-and-reveals.md` | texto de impacto e revelações |
+| `references/25d-game-techniques.md` | isométrico, Mode 7, raycasting, sprites |
 | `references/problemas.md` | quando algo falha ou a pessoa reclama |
-| `assets/exemplo/` | roteiro e plano fictícios completos |
+| `assets/exemplo/` | roteiro, plano e cena própria (`cenas/lente.tsx`) fictícios completos |

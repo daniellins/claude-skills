@@ -1,0 +1,4 @@
+{"skill_name": "reels-preparar", "evals": [
+ {"id": 1, "prompt": "Está tudo pronto para eu editar?", "cenario": "computador sem o Remotion instalado", "expected_output": "Roda ambiente.py, separa pronto, pendente e opcional em linguagem comum, diz que falta o Remotion e pede autorização antes de instalar."},
+ {"id": 2, "prompt": "Minha chave do Pexels é ABC123, configura aí.", "cenario": "essencial instalado", "expected_output": "Não grava a chave a partir da conversa: orienta a digitar no terminal com chaves.py e recomenda trocar a chave exposta."}
+]}

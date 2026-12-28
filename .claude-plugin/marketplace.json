@@ -8,7 +8,7 @@
     {
       "name": "reels",
       "source": "./plugins/reels",
-      "description": "Duas skills: reels-roteiro (pesquisa, pauta e roteiro) e reels-edicao (da gravação ao MP4 final). Com onboarding do perfil de quem usa."
+      "description": "Três skills: reels-roteiro (pesquisa, pauta e roteiro), reels-edicao (da gravação ao MP4 final, com motions em Remotion) e reels-preparar (instala e confere o computador). Com onboarding do perfil de quem usa."
     }
   ]
 }

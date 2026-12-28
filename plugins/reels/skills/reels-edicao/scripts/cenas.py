@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Desenha as cenas de motion (assets/cenas.html ou um HTML próprio da peça) em MP4, quadro a quadro.
+"""Entrega cada cena de motion em MP4. O motor é o Remotion (motion.py); cenas em HTML próprio da peça vão pelo navegador, quadro a quadro.
 
-Só refaz o que mudou: o nome do arquivo depende do conteúdo, da marca e da duração.
-Para ver uma cena parada, sem montar o vídeo:
+Sem o Remotion instalado, as sete cenas básicas saem de assets/cenas.html, uma versão mais simples.
+Para ver uma cena HTML parada (as do Remotion: motion.py --amostra):
   python cenas.py <peca> --amostra '{"tipo":"cena","cena":"lista","dados":{"titulo":"Três passos","itens":["um","dois"]}}' [--alto]
 """
 import hashlib
@@ -10,14 +10,12 @@ import json
 import subprocess
 import sys
 
+import motion
 from comum import COR, FONTES, FPS, SKILL, TAGS, H, W, Peca, argumentos, fonte_marca, navegador
 
 PADRAO = SKILL / "assets" / "cenas.html"
-
-
-def marca(peca):
-    return dict(fundo=peca.cfg("marca.cor_fundo", "#14141A"), texto=peca.cfg("marca.cor_texto", "#FFFFFF"),
-                destaque=peca.cfg("marca.cor_destaque", "#FFC247"), sobre=peca.cfg("marca.cor_texto_destaque", "#14141A"))
+BASICAS = ("frase", "lista", "passos", "numero", "comparacao", "citacao", "cartao")
+marca = motion.marca
 
 
 def html_de(peca, fonte):
@@ -38,8 +36,11 @@ def abrir(nav, peca, fonte, alto):
     pag.add_style_tag(content=f'@font-face{{font-family:"Marca";src:url("{arq.as_uri()}")}}'
                               f'@font-face{{font-family:"Texto";src:url("{(FONTES / "Montserrat.ttf").as_uri()}");font-weight:100 900}}')
     pag.evaluate('Promise.all([document.fonts.load("40px Marca"),document.fonts.load("600 40px Texto")])')
+    dados = dict(fonte.get("dados", {}))
+    if dados.get("avatar"):
+        dados["avatar"] = peca.arquivo(dados["avatar"]).as_uri()
     try:
-        pag.evaluate("([a,b,c,d])=>iniciar(a,b,c,d)", [fonte.get("cena", ""), fonte.get("dados", {}), marca(peca), alto])
+        pag.evaluate("([a,b,c,d])=>iniciar(a,b,c,d)", [fonte.get("cena", ""), dados, marca(peca), alto])
     except Exception as e:
         sys.exit(f"cena {fonte.get('cena') or fonte.get('html')}: {str(e).splitlines()[0]}")
     if erros:
@@ -49,6 +50,18 @@ def abrir(nav, peca, fonte, alto):
 
 def desenhar(peca, jobs):
     """jobs: [(fonte, alto, dur)]. Devolve o caminho de cada MP4, na ordem."""
+    tem = motion.pronto()
+    if not tem and (falta := [j[0] for j in jobs if not j[0].get("html") and j[0].get("cena") not in BASICAS]):
+        sys.exit(f"a cena {falta[0].get('cena') or falta[0].get('tsx')} precisa do Remotion. Rode: python ambiente.py --instalar")
+    if not tem and any(not j[0].get("html") for j in jobs):
+        print("AVISO: Remotion não instalado; usando as cenas simples em HTML. Para a qualidade completa: python ambiente.py --instalar")
+    por_html = [bool(j[0].get("html")) or not tem for j in jobs]
+    a = iter(desenhar_html(peca, [j for j, h in zip(jobs, por_html) if h]))
+    b = iter(motion.renderizar(peca, [(*j, "opaco") for j, h in zip(jobs, por_html) if not h]) if not all(por_html) else [])
+    return [next(a) if h else next(b) for h in por_html]
+
+
+def desenhar_html(peca, jobs):
     pasta = peca.trab / "cenas"
     pasta.mkdir(exist_ok=True)
     saidas = [pasta / nome(peca, *j) for j in jobs]

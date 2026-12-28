@@ -14,9 +14,9 @@ O perfil (`reels-perfil.json`) fica na pasta de trabalho da pessoa e é o mesmo 
 |---|---|
 | `arquivo` | fotos e vídeos da própria pessoa |
 | `commons` | Wikimedia Commons, licença livre com crédito, sem chave |
-| `pexels` | banco gratuito, exige chave dela em `PEXELS_API_KEY` |
+| `pexels` | banco gratuito, exige chave dela (`chaves.py`) |
 | `web` | outros sites, só com autorização ou como citação, caso a caso |
 
 6. Grave (`perfil.py gravar campo "valor"`), mostre tudo (`mostrar`), inclusive os padrões que ela não escolheu, e só depois do "sim" rode `confirmar`.
 
-Chave de API nunca entra no perfil, no roteiro nem na conversa: a pessoa a define como variável de ambiente.
+Chave de API nunca entra no perfil, no roteiro nem na conversa: a pessoa a digita num terminal dela, com `python3 <skill>/scripts/chaves.py definir NOME`.

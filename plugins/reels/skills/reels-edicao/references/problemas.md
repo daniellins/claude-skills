@@ -13,6 +13,8 @@
 | Imagem entra cedo ou tarde | âncora | troque `em` ou use `ajuste` |
 | "não achei a palavra" | expressão diferente da fala | copie a grafia mostrada na mensagem |
 | Cena vazia no começo | itens entram tarde | ponha `titulo`, ou comece o plano mais perto da palavra |
+| Motion não sai, ou sai sem efeito | Remotion ou navegador | `ambiente.py --testar` diz qual; no `visual`, confira o nome do ícone |
+| Motion treme ou muda a cada render | `Math.random`, data ou animação de CSS | `validar_cena.mjs <peca>/cenas` |
 | Trilha alta ou que não combina | clima | troque `trilha` no plano: calma, animada, tensa, nenhuma |
 | Chiado de fundo | gravação | `cortar.py --limpar`, comparando com e sem |
 | Eco de banheiro | cômodo | não há conserto bom: regrave em lugar com tecido |

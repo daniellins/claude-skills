@@ -21,6 +21,7 @@ Comece por `conteudo.fontes` e `conteudo.pilares` do perfil. Faça uma busca por
 
 - As duas últimas camadas valem tanto quanto notícia. Para quem ensina ou vende serviço, costumam ser a melhor fonte.
 - Vídeos que foram bem no nicho mostram **estrutura**: que tipo de gancho, quando vem a resposta, para quem se envia. Compare cada um com a mediana do próprio perfil dele, não com o número absoluto. Não copie texto.
+- **Conectores, se a pessoa já tiver:** Apify (dados públicos de perfis e vídeos), Windsor.ai (métricas da conta dela), Canva ou Figma (marca e capa), ManyChat ou parecido (resposta por palavra-chave). São opcionais e usam a conta dela; peça autorização antes de consulta que gaste crédito.
 - Tenha uma lista de datas do nicho (feiras, prazos legais, sazonalidade) e prepare a pauta na véspera.
 
 ## 2. Triagem (0, 1 ou 2 em cada critério)
@@ -49,7 +50,7 @@ Comece por `conteudo.fontes` e `conteudo.pilares` do perfil. Faça uma busca por
 3. Confira cada número na origem. Preço e contagem envelhecem: atualize e date.
 4. Procure a palavra exata. Se a fonte não diz "primeiro", "maior" ou "comprovado", você também não diz.
 5. Diga o estágio certo: anúncio, protótipo, pré-venda ou à venda; estudo revisado ou versão preliminar; teste ou uso real.
-6. Converta moeda com a cotação oficial do dia e diga a data ("cerca de R$ 2.300, cotação de 19/11, sem impostos").
+6. Converta moeda com a cotação oficial do dia (`python3 <skill>/scripts/ptax.py 395 449 --data 2026-03-10` consulta o Banco Central) e diga a data ("cerca de R$ 2.300, cotação de 19/11, sem impostos").
 7. Só achou fonte secundária? O gancho fica **provisório** até você ler a origem.
 8. Não fechou? Vai para `nao_verificado`, fora da fala.
 

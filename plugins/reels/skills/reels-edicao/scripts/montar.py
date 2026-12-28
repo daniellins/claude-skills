@@ -14,10 +14,11 @@ from PIL import ImageFont
 
 import cenas
 import imagens
+import motion
 import som
-from comum import COR, FPS, TAGS, VIDEOS, H, W, Peca, argumentos, ff, fonte_marca, gravar_json, info, ler_json, norm
+from comum import COR, FPS, TAGS, VIDEOS, H, W, Peca, argumentos, ff, fonte_marca, gravar_json, info, ler_json, narrado, norm
 
-PTS = f"setpts=N/({FPS}*TB)"
+PTS = f"settb=1/{FPS},setpts=N"                # mesmo relógio para todos: cada fonte chega com uma base de tempo diferente
 MIN = 0.6                                     # plano mais curto que isso parece erro
 
 
@@ -75,13 +76,14 @@ def resolver(pc, plano, tempo, cortes):
         ini = round((fim_fala + (0.25 if fecho == "cartao" else -2.0)) * FPS)
         av = pc.cfg("identidade.avatar")
         dados = dict(arroba=pc.cfg("identidade.arroba", ""), nome=pc.cfg("identidade.nome", ""), promessa=pc.cfg("identidade.frase_cartao", ""),
-                     avatar=pc.arquivo(av).as_uri() if av else "", clique=1.55)
+                     avatar=av or "", clique=1.55)
         ps.append(dict(bloco="(fecho)", estado="C", fonte=dict(tipo="cena", cena="cartao", dados=dados), q0=min(ini, total), sem_legenda=False))
         total = ps[-1]["q0"] + round(3.5 * FPS)
     for a, b in zip(ps, ps[1:] + [dict(q0=total)]):
         a["q1"] = b["q0"]
         if a["q1"] - a["q0"] < MIN * FPS:
             sys.exit(f"o plano em {a['q0'] / FPS:.1f} s ({a['bloco']}, {a.get('em', 'início')}) dura {(a['q1'] - a['q0']) / FPS:.2f} s; o mínimo é {MIN} s")
+    sobre = sobreposicoes(ps, tempo)
     # emenda no meio de um plano de rosto: alterna o zoom para o pulo parecer corte de câmera
     out = []
     for p in ps:
@@ -92,19 +94,41 @@ def resolver(pc, plano, tempo, cortes):
     for p in out:
         if p["estado"] != "A" and p["fonte"]["tipo"] == "cena":
             ancorar(p["fonte"].get("dados", {}), p, tempo)
-    return out, total, fim_fala
+    return out, total, fim_fala, sobre
+
+
+def sobreposicoes(ps, tempo):
+    """motions transparentes por cima do rosto: \"sobre\" num plano A"""
+    out = []
+    for p in ps:
+        for s in p.get("sobre") or []:
+            s = copy.deepcopy(s)
+            if p["estado"] != "A":
+                sys.exit(f"'sobre' só vale em plano A ({p['bloco']}); em B e C use a própria cena")
+            ini = tempo.achar(s.pop("em"), p["bloco"], p["q0"] / FPS) - 0.1 if s.get("em") else p["q0"] / FPS
+            q0 = max(p["q0"], round(ini * FPS))
+            q1 = min(p["q1"], q0 + round(s["segundos"] * FPS)) if s.get("segundos") else p["q1"]
+            if q1 - q0 < FPS:
+                sys.exit(f"a sobreposição '{s.get('cena')}' em {p['bloco']} dura {(q1 - q0) / FPS:.1f} s; o mínimo é 1 s")
+            ancorar(s.get("dados", {}), dict(p, q0=q0), tempo)
+            out.append(dict(q0=q0, q1=q1, fonte=s))
+    return out
 
 
 def ancorar(d, p, tempo):
-    """troca "em": "palavra" por "t": segundos desde o início do plano"""
+    """troca a palavra pelo segundo, contado do início do plano, em "em", "tituloEm", "linhaEm": [...]; número fica como está"""
+    seg = lambda w: round(max(0.05, tempo.achar(w, p["bloco"], p["q0"] / FPS) - p["q0"] / FPS - 0.08), 3)
     if isinstance(d, list):
         for x in d:
             ancorar(x, p, tempo)
     elif isinstance(d, dict):
-        if d.get("em"):
-            d["t"] = round(max(0.05, tempo.achar(d.pop("em"), p["bloco"], p["q0"] / FPS) - p["q0"] / FPS - 0.08), 3)
-        for v in list(d.values()):
-            ancorar(v, p, tempo)
+        for k, v in list(d.items()):
+            if k == "em" or k.endswith("Em"):
+                d[k] = [seg(x) if isinstance(x, str) else x for x in v] if isinstance(v, list) else seg(v) if isinstance(v, str) else v
+            else:
+                ancorar(v, p, tempo)
+        if isinstance(d.get("em"), (int, float)):
+            d["t"] = d["em"]                               # nome usado pelas cenas em HTML
 
 
 def fontes_visuais(pc, ps):
@@ -256,19 +280,36 @@ def legenda(pc, plano, ps, pal, fim, cortes):
     # selo com nome e credencial, no primeiro plano de rosto depois do título
     if pc.cfg("identidade.credencial"):
         ini = tit.get("segundos", 3.0) + 0.3 if tit.get("linhas") else 1.0
-        alvo = next((p for p in ps if p["estado"] == "A" and p["q1"] / FPS - max(p["q0"] / FPS, ini) >= 1.8), None)
+        alvo = next((p for p in ps if p["estado"] == "A" and not p.get("sobre") and p["q1"] / FPS - max(p["q0"] / FPS, ini) >= 1.8), None)
         if alvo:
             a = max(alvo["q0"] / FPS, ini)
             b = min(a + 3.2, alvo["q1"] / FPS)
             ev(3, a, b, "Nome", f"{{\\move(20,1270,70,1270,0,220)\\fad(150,150)}}{limpa(pc.cfg('identidade.nome', ''))}")
             ev(3, a, b, "Cargo", f"{{\\move(20,1335,70,1335,0,220)\\fad(150,150)}}{limpa(pc.cfg('identidade.credencial'))}")
         else:
-            print("aviso: nenhum plano de rosto com 1,8 s livres para o selo da credencial")
+            print("aviso: nenhum plano de rosto sem motion por cima e com 1,8 s livres para o selo da credencial")
     for p in ps:
         if p.get("credito"):
             ev(1, p["q0"] / FPS, p["q1"] / FPS, "Credito", f"{{\\pos(1050,{930 if p['estado'] == 'B' else 1530})}}{limpa(p['credito'])}")
     (pc.trab / "legenda.ass").write_text("\n".join(L) + "\n", encoding="utf-8")
     return len(texto_leg)
+
+
+def musica_de(pc, plano, fim, fim_fala):
+    """trilha composta pela skill, arquivo do perfil, arquivo da peça ou nenhuma"""
+    tr = plano.get("trilha", "calma")
+    if tr == "nenhuma":
+        return None
+    if tr == "arquivo":
+        nome = (pc.cfg("producao.arquivo_trilha") or "").split(" (")[0]
+        return pc.arquivo(nome or sys.exit("trilha 'arquivo' sem producao.arquivo_trilha no perfil"))
+    if tr in som.CLIMAS:
+        musica = pc.trab / "trilha.wav"
+        som.trilha(musica, fim, min(fim_fala + 0.2, fim - 0.5), tr, pc.roteiro.get("slug") or pc.roteiro["titulo"])
+        return musica
+    if "." in tr:
+        return pc.arquivo(tr)
+    sys.exit(f"trilha '{tr}' não existe. Use {', '.join(som.CLIMAS)}, arquivo, nenhuma ou o caminho de um arquivo da peça")
 
 
 def main():
@@ -278,12 +319,16 @@ def main():
         sys.exit("falta plano.json. Rode planejar.py antes.")
     plano = ler_json(pc.dir / "plano.json")
     pal, cortes = pc.json("palavras.json", "Rode cortar.py antes."), pc.json("cortes.json", "Rode cortar.py antes.")
-    ps, total, fim_fala = resolver(pc, plano, Tempo(pal), cortes)
+    if narrado(pc) and any(p.get("estado") != "C" for p in plano["planos"]):
+        sys.exit("reel narrado não tem rosto: todos os planos precisam ser C")
+    ps, total, fim_fala, sobre = resolver(pc, plano, Tempo(pal), cortes)
     fim = total / FPS
     for p in ps:
         f = p.get("fonte") or {}
         print(f"{p['q0'] / FPS:6.2f} a {p['q1'] / FPS:6.2f}  {p['estado']}  {p['bloco']:14s} "
-              + (f"zoom {p['zoom']:.2f}" if p["estado"] == "A" else f"{f['tipo']}: {f.get('cena') or f.get('arquivo') or f.get('html')}"))
+              + (f"zoom {p['zoom']:.2f}" if p["estado"] == "A" else f"{f['tipo']}: {f.get('cena') or f.get('tsx') or f.get('arquivo') or f.get('html')}"))
+    for s in sobre:
+        print(f"{s['q0'] / FPS:6.2f} a {s['q1'] / FPS:6.2f}  +  por cima: {s['fonte'].get('cena') or s['fonte'].get('tsx')}")
     print(f"total {fim:.1f} s")
     teto = pc.cfg("formato.duracao_maxima", 90)
     if fim > teto:
@@ -291,25 +336,18 @@ def main():
     if a.tabela:
         return
     fontes_visuais(pc, ps)
+    arqs = motion.renderizar(pc, [(s["fonte"], True, (s["q1"] - s["q0"]) / FPS, "alfa") for s in sobre]) if sobre else []
     print(legenda(pc, plano, ps, pal, fim, cortes), "páginas de legenda")
 
     # som pronto antes da imagem: juntar os dois no mesmo filtro já fez o ffmpeg descartar pedaços da voz
-    evs = [("passagem", p["q0"] / FPS - 0.2, 0.10) for p, q in zip(ps[1:], ps) if p["estado"] != "A" and p["fonte"]["tipo"] == "cena" and q["estado"] == "A"]
+    evs = [("passagem", p["q0"] / FPS - 0.2, 0.10) for p, q in zip(ps[1:], ps) if p["estado"] != "A" and p["fonte"]["tipo"] == "cena" and q["estado"] == "A"
+           and not som.tem_audio(p["arq"])]                # as cenas do Remotion já trazem o próprio som
+    faixas = [(p["arq"], p["q0"] / FPS, (p["q1"] - p["q0"]) / FPS) for p in ps if p["estado"] != "A" and p["fonte"]["tipo"] == "cena" and som.tem_audio(p["arq"])]
     if ps[-1]["bloco"] == "(fecho)":
         t = ps[-1]["q0"] / FPS + 1.55
         evs += [("clique", t, 0.5), ("sino", t + 0.05, 0.22)]
-    som.efeitos(pc.trab / "efeitos.wav", fim, evs)
-    tr, musica = plano.get("trilha", "calma"), None
-    if tr == "arquivo":
-        nome = (pc.cfg("producao.arquivo_trilha") or "").split(" (")[0]
-        if not nome:
-            sys.exit("trilha 'arquivo' sem producao.arquivo_trilha no perfil")
-        musica = pc.arquivo(nome)
-    elif tr != "nenhuma":
-        if tr not in som.CLIMAS:
-            sys.exit(f"trilha '{tr}' não existe. Use {', '.join(som.CLIMAS)}, arquivo ou nenhuma")
-        musica = pc.trab / "trilha.wav"
-        som.trilha(musica, fim, min(fim_fala + 0.2, fim - 0.5), tr, pc.roteiro.get("slug") or pc.roteiro["titulo"])
+    som.efeitos(pc.trab / "efeitos.wav", fim, evs, faixas)
+    musica = musica_de(pc, plano, fim, fim_fala)
     som.mixar(pc.trab / "voz.wav", musica, pc.trab / "efeitos.wav", pc.trab / "som_final.wav", fim)
 
     rosto = pc.trab / ("rosto_fundo.mp4" if plano.get("fundo_trocado") else "rosto.mp4")
@@ -317,9 +355,15 @@ def main():
         sys.exit(f"falta {rosto.name}. Rode fundo.py antes, ou tire 'fundo_trocado' do plano.")
     slug = re.sub(r"[^\w-]", "", pc.roteiro.get("slug") or "reel")
     destino = pc.saida / ("previa.mp4" if a.previa else f"{slug}.mp4")
-    vf = "ass=legenda.ass:fontsdir=fontes" + (",scale=540:960" if a.previa else "")
+    # sobreposições transparentes entram antes da legenda, cada uma no seu instante
+    fc, base, ent = "", "0:v", []
+    for k, (s, arq) in enumerate(zip(sobre, arqs)):
+        ent += ["-i", str(arq)]
+        fc += f"[{k + 2}:v]setpts=PTS-STARTPTS+{s['q0'] / FPS:.5f}/TB[s{k}];[{base}][s{k}]overlay=eof_action=pass:format=yuv420[b{k}];"
+        base = f"b{k}"
+    fc += f"[{base}]ass=legenda.ass:fontsdir=fontes" + (",scale=540:960" if a.previa else "") + "[v]"
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{H}", "-r", str(FPS), *TAGS, "-i", "-",
-                            "-i", "som_final.wav", "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                            "-i", "som_final.wav", *ent, "-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                             "-crf", "27" if a.previa else "17", "-preset", "veryfast" if a.previa else "medium", *TAGS, "-c:a", "aac", "-b:a", "192k",
                             "-frames:v", str(total), "-movflags", "+faststart", str(destino)], stdin=subprocess.PIPE, cwd=pc.trab)
     tam = W * H * 3 // 2

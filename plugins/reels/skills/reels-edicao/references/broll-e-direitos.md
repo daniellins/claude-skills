@@ -36,3 +36,18 @@ Comece pelo campo `visual.busca` de cada bloco. Dê o `--bloco` para o plano ach
 - Não contorne login, bloqueio ou verificação humana de site. Peça o arquivo ou troque a imagem.
 - No print, nada de anúncio, banner de cookies, logotipo grande ou nome de terceiros sem relação.
 - Logotipo de marca na tela pode parecer parceria. Evite, ou deixe claro que não há.
+
+## Mídia gerada por IA
+Última opção, para o que não dá para filmar nem achar. Nunca é a base do vídeo.
+
+```
+<py> <skill>/scripts/gerar.py <peca> imagem "<descrição>" --bloco causa --via codex            usa o plano do ChatGPT da pessoa
+<py> <skill>/scripts/gerar.py <peca> imagem "<descrição>" --bloco causa --via fal --pago-ok
+<py> <skill>/scripts/gerar.py <peca> video "<movimento>" --imagem broll/causa.png --bloco causa --pago-ok
+<py> <skill>/scripts/gerar.py <peca> trilha "<clima, instrumentos>" --seg 45 --pago-ok
+```
+
+- **Diga o custo e espere a autorização** antes de cada `--pago-ok`. Combine um teto por vídeo.
+- O pedido é enviado ao serviço: nada de dado pessoal, nome de cliente ou foto de terceiro.
+- Nunca gere pessoa real nem cena que pareça registro de um fato. Imagem realista leva aviso no post.
+- Para recorte em motion, peça fundo liso e um objeto só. Olhe mãos, texto e proporção antes de usar.

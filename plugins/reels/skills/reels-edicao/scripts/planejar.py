@@ -8,7 +8,7 @@ import re
 import shutil
 import sys
 
-from comum import IMAGENS, VIDEOS, Peca, argumentos, gravar_json, norm
+from comum import IMAGENS, VIDEOS, Peca, argumentos, gravar_json, narrado, norm
 
 
 def frases(fala):
@@ -25,7 +25,8 @@ def cena_padrao(b):
         for it in itens:
             chave = next((w for w in sorted(it.split(), key=len, reverse=True) if norm(w) in ditas), None)
             out.append(dict(texto=it, em=re.sub(r"[^\w-]", "", chave)) if chave else it)
-        return dict(tipo="cena", cena="lista", dados=dict(titulo="", numeros="passo" in (b.get("visual") or {}).get("descricao", "").lower(), itens=out))
+        passos = "passo" in (b.get("visual") or {}).get("descricao", "").lower()
+        return dict(tipo="cena", cena="passos" if passos and len(out) <= 4 else "lista", dados=dict(titulo="", itens=out))
     return dict(tipo="cena", cena="frase", dados=dict(linhas=[tela or frases(b["fala"])[0]]))
 
 
@@ -42,7 +43,7 @@ def main():
     zoom = 0
     for b in r["blocos"]:
         v = b.get("visual") or {}
-        estado, fonte = b.get("estado", "A"), None
+        estado, fonte = "C" if narrado(pc) else b.get("estado", "A"), None
         if estado != "A":
             if v.get("tipo") == "cena":
                 fonte = v.get("cena_pronta") or cena_padrao(b)

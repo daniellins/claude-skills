@@ -12,7 +12,7 @@ from difflib import SequenceMatcher
 import numpy as np
 
 import som
-from comum import FPS, Peca, argumentos, ff, info, ler_json, norm
+from comum import FPS, Peca, argumentos, ff, info, ler_json, narrado, norm
 
 
 def main():
@@ -54,7 +54,7 @@ def main():
     r = cz(org)
     m = np.abs(np.diff(r, axis=0)).mean(axis=(1, 2))
     fora, vistos = [], 0
-    for p in pl["planos"]:
+    for p in pl["planos"] if not narrado(pc) else []:
         a0, a1 = p["q0"] + 1, min(p["q1"] - 2, len(m) - 13)
         if p["estado"] == "C" or a1 - a0 < 25:
             continue
@@ -70,7 +70,7 @@ def main():
         melhor = max(c, key=c.get)
         if c[melhor] < 0.4 or (abs(melhor) > 1 and c[melhor] - c.get(0, 0) > 0.05):
             fora.append(f"{p['q0'] / FPS:.1f} s")
-    ok(not fora, "boca e voz", f"no mesmo quadro em {vistos} planos de rosto" if not fora else "movimento não confere nos planos de " + ", ".join(fora) + ": assista a esses pontos")
+    ok(not fora, "boca e voz", (f"no mesmo quadro em {vistos} planos de rosto" if vistos else "sem plano de rosto") if not fora else "movimento não confere nos planos de " + ", ".join(fora) + ": assista a esses pontos")
     # quadro solto: a imagem salta e volta logo em seguida
     soltos = [k for k in range(1, len(d)) if d[k - 1] > 8 and d[k] > 8 and np.abs(q[k + 1] - q[k - 1]).mean() < 4]
     ok(not soltos, "piscadas", "nenhuma" if not soltos else "em " + ", ".join(f"{k / FPS:.2f} s" for k in soltos[:8]))

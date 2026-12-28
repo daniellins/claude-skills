@@ -6,7 +6,7 @@ pecas/AAAA-MM-DD-slug/
   roteiro.json     da reels-roteiro
   gravacao/        vídeos originais, qualquer nome, em ordem de gravação
   broll/           imagens de apoio e creditos.json
-  cenas/           cenas em HTML feitas para esta peça (opcional)
+  cenas/           cenas próprias, em TSX (Remotion) ou HTML (opcional)
   plano.json       o que aparece em cada momento
   trabalho/        arquivos intermediários (pode apagar)
   saida/           vídeo, capa, relatório
@@ -18,6 +18,9 @@ pecas/AAAA-MM-DD-slug/
 - Pergunte se a pessoa gostou da própria aparência e do tom na gravação. Editar tudo para depois regravar é o erro mais caro.
 - Vídeo vindo de aplicativo de mensagem perde qualidade. Peça o original.
 - Imagem espelhada (texto da roupa ao contrário): `cortar.py --espelhar`.
+
+## Só voz, sem vídeo
+Rode `narrar.py --audio` em vez de copiar o arquivo para `gravacao/`. Veja `references/narracao-e-capcut.md`.
 
 ## Sem roteiro.json
 1. Coloque a gravação em `gravacao/`. O alinhamento precisa do roteiro, então escreva um: pergunte pelo texto; se não houver, transcreva.

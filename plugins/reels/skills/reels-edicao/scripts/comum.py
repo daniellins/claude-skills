@@ -89,6 +89,11 @@ def tomadas(peca):
     return sorted(p for p in (peca.dir / "gravacao").iterdir() if p.suffix.lower() in VIDEOS)
 
 
+def narrado(peca):
+    """a única gravação é a narração criada por narrar.py"""
+    return [t.name for t in tomadas(peca)] == ["narracao.mp4"]
+
+
 def norm(s):
     """palavra sem acento, pontuação nem maiúscula, para comparar"""
     s = unicodedata.normalize("NFD", s.lower())

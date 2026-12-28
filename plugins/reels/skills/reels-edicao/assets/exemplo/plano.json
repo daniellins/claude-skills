@@ -57,8 +57,23 @@
     {
       "bloco": "causa",
       "em": "A lente fica",
-      "estado": "A",
-      "zoom": 1.0
+      "estado": "B",
+      "fonte": {
+        "tipo": "cena",
+        "tsx": "cenas/lente.tsx",
+        "dados": {
+          "mergulhoEm": "lente",
+          "panoEm": 2.6,
+          "titulo": [
+            "Lente com",
+            "[gordura]"
+          ],
+          "depois": [
+            "Lente",
+            "[limpa]"
+          ]
+        }
+      }
     },
     {
       "bloco": "passos",
@@ -71,15 +86,18 @@
           "itens": [
             {
               "texto": "[Pano] macio e seco",
-              "em": "pano"
+              "em": "pano",
+              "icone": "Hand"
             },
             {
               "texto": "Olhe contra a [janela]",
-              "em": "olha"
+              "em": "olha",
+              "icone": "Sun"
             },
             {
               "texto": "Dez segundos de [teste]",
-              "em": "dez"
+              "em": "dez",
+              "icone": "Timer"
             }
           ]
         }

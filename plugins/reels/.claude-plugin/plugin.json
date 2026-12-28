@@ -1,7 +1,7 @@
 {
   "name": "reels",
   "description": "Reels do tema ao vídeo pronto: pesquisa, roteiro e edição, no perfil de quem usa.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "daniellins"
   },
@@ -9,6 +9,7 @@
   "keywords": [
     "reels",
     "shorts",
+    "remotion",
     "tiktok",
     "roteiro",
     "edição de vídeo",

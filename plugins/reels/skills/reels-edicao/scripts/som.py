@@ -88,8 +88,13 @@ def trilha(saida, dur, fim_fala, clima, semente):
     wf.write(saida, SR, (seco.T / np.abs(seco).max() * 0.8 * 32767).astype(np.int16))
 
 
-def efeitos(saida, dur, eventos):
-    """eventos: [(tipo, segundo, volume)] com tipo passagem, clique ou sino"""
+def tem_audio(arq):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=index", "-of", "csv=p=0", str(arq)], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
+def efeitos(saida, dur, eventos, faixas=()):
+    """eventos: [(tipo, segundo, volume)] com tipo passagem, clique ou sino. faixas: [(arquivo, segundo, duração)], o som das cenas"""
     x, rng = np.zeros(int(dur * SR)), np.random.default_rng(7)
     for tipo, t0, g in eventos:
         if tipo == "passagem":
@@ -103,6 +108,11 @@ def efeitos(saida, dur, eventos):
             s = (0.3 * np.sin(2 * np.pi * 1318 * t) + 0.2 * np.sin(2 * np.pi * 1975 * t)) * np.exp(-5 * t)
         i = max(0, int(t0 * SR))
         s = s[: len(x) - i] * g
+        x[i:i + len(s)] += s
+    for arq, t0, d in faixas:
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(arq), "-t", str(d), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True)
+        s, i = np.frombuffer(r.stdout, np.float32), int(t0 * SR)
+        s = s[: len(x) - i]
         x[i:i + len(s)] += s
     wf.write(saida, SR, (np.clip(x, -1, 1) * 32767).astype(np.int16))
 

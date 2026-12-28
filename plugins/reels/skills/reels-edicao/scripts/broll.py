@@ -10,7 +10,7 @@ Uso:
   python broll.py <peca> registrar <arquivo> --licenca "gravação própria" [--credito ""]
 
 --licenca diz por que você pode usar: a licença livre, "gravação própria", "autorizado por ..." ou "citação: ...".
-Pexels exige a chave gratuita na variável de ambiente PEXELS_API_KEY. A chave nunca vai para arquivo da peça.
+Pexels exige a chave gratuita PEXELS_API_KEY (chaves.py). A chave nunca vai para arquivo da peça.
 """
 import argparse
 import datetime as dt
@@ -24,6 +24,7 @@ import time
 import urllib.parse
 import urllib.request
 
+from chaves import chave as segredo
 from comum import IMAGENS, VIDEOS, Peca, gravar_json, ler_json, navegador
 
 AGENTE = {"User-Agent": "reels-edicao/1.0 (Claude skill)"}
@@ -76,9 +77,7 @@ def commons(busca, tipo, n):
 
 
 def pexels(busca, tipo, n):
-    chave = os.environ.get("PEXELS_API_KEY")
-    if not chave:
-        sys.exit("falta PEXELS_API_KEY no ambiente (chave gratuita em pexels.com/api). Sem ela, use --fonte commons")
+    chave = segredo("PEXELS_API_KEY")
     u = "https://api.pexels.com/" + ("v1/videos/search" if tipo == "video" else "v1/search")
     d = json.load(abrir(u + "?" + urllib.parse.urlencode(dict(query=busca, per_page=n, orientation="portrait", locale="pt-BR")), {"Authorization": chave}))
     for it in d["videos" if tipo == "video" else "photos"]:

@@ -8,7 +8,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 SK = RAIZ / "plugins" / "reels" / "skills"
-TEXTO = {".md", ".py", ".json", ".html", ".txt", ".yml"}
+TEXTO = {".md", ".py", ".json", ".html", ".txt", ".yml", ".ts", ".tsx", ".mjs"}
 
 
 def arquivos():
@@ -55,9 +55,12 @@ def main():
         for c in set(re.findall(r"`((?:references|assets)/[\w./-]+)`", todos)):
             if not (sk / c).exists():
                 erros.append(f"{sk.name}: cita {c}, que não existe")
-        for c in set(re.findall(r"<skill>/scripts/([\w]+\.py)", todos)):
+        for c in set(re.findall(r"<skill>/scripts/(\w+\.(?:py|mjs))", todos)):
             if not (sk / "scripts" / c).exists():
                 erros.append(f"{sk.name}: cita scripts/{c}, que não existe")
+        for c in set(re.findall(r"<edicao>/scripts/(\w+\.py)", todos)):
+            if not (SK / "reels-edicao" / "scripts" / c).exists():
+                erros.append(f"{sk.name}: cita scripts/{c} da reels-edicao, que não existe")
         for p in sk.glob("references/*.md"):
             if p.name not in s:
                 erros.append(f"{sk.name}: references/{p.name} não é citado no SKILL.md")
