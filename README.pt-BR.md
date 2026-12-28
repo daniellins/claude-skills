@@ -1,7 +1,7 @@
 # reels-kit
 
 [![testes](https://github.com/daniellins/reels-kit/actions/workflows/testes.yml/badge.svg)](https://github.com/daniellins/reels-kit/actions/workflows/testes.yml)
-[![versão](https://img.shields.io/badge/vers%C3%A3o-0.3.0%20beta-f59e0b)](CHANGELOG.md)
+[![versão](https://img.shields.io/badge/vers%C3%A3o-0.4.0%20beta-f59e0b)](CHANGELOG.md)
 [![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-6366f1)](https://agentskills.io)
 
@@ -57,6 +57,18 @@ Roteiro e edição se ligam por um arquivo, o `roteiro.json`. Dá para usar só 
 
 No primeiro uso, um onboarding de 10 a 15 minutos cria o `reels-perfil.json`, com objetivo, público, voz e as quatro cores da marca. Não há cor padrão: a escolha é de quem usa.
 
+## Estilos de animação
+
+Antes de criar as cenas, a skill sugere um estilo para aquele Reel, com o motivo e o tempo estimado. Você escolhe, e ela pode guardar a sua escolha.
+
+| Estilo | Como fica | Tempo de render* |
+|---|---|---|
+| Padrão | cenas gráficas com a sua marca: listas, números, comparações, ícones | cerca de 1 min |
+| 3D simples | pessoas e objetos em ação, com movimento captado, expressão no rosto e foco de câmera | cerca de 6 min |
+| 3D premium | a mesma cena com roupa que se mexe, luz mais suave, pele mais viva e grama mais densa | cerca de 28 min |
+
+<sub>* Reel de 42 segundos com 21 segundos de cenas 3D, num Apple M4 com 16 GB. Computador sem placa de vídeo pode demorar muito mais. Nenhum dos três tem cobrança por uso: tudo é desenhado no seu computador.</sub>
+
 ## Como o kit trabalha
 
 - **O perfil vem primeiro.** Objetivo, público, voz e marca são levantados numa conversa curta antes do primeiro roteiro. Sem isso, a skill não começa.
@@ -93,8 +105,8 @@ O restante é instalado pela `reels-preparar` em `~/.reels-kit/`, com autorizaç
 
 O kit está em **beta**.
 
-- **Testado:** edição completa no Mac, com gravação real de celular e com narração sintética; instalação do zero e desenho de motions no Linux; testes automáticos nos três sistemas.
-- **Ainda não testado de ponta a ponta:** edição completa no Windows e no Linux, ElevenLabs, fal.ai, Pexels, geração de imagem pelo Codex e abertura do projeto no aplicativo do CapCut.
+- **Testado:** edição completa no Mac, com gravação real de celular e com narração sintética; cenas 3D no Mac; instalação do zero e desenho de motions no Linux; testes automáticos nos três sistemas.
+- **Ainda não testado de ponta a ponta:** edição completa e cenas 3D no Windows e no Linux, ElevenLabs, fal.ai, Pexels, geração de imagem pelo Codex e abertura do projeto no aplicativo do CapCut.
 - **Formato:** uma pessoa falando para a câmera, ou narração sem rosto, até cerca de 90 segundos. Corte de podcast e cobertura de evento ainda não têm processo próprio.
 - **Revisão humana:** o Claude mede o vídeo e olha quadros parados, mas não assiste nem ouve. A aprovação final é sua, com som.
 - **Resultado:** nenhum modelo de gancho garante alcance. As regras são hipóteses a comparar com os números do seu perfil. Os sinais das plataformas foram pesquisados em dezembro de 2026 e mudam.
@@ -122,4 +134,4 @@ Criado e mantido por **[Daniel Lins da Silva](https://github.com/daniellins)**. 
 [MIT](LICENSE) para o código e os textos deste repositório. O material de terceiros mantém as próprias licenças, e cabe a quem usa conferir se cada uma serve ao seu caso.
 
 - **No repositório:** fontes Montserrat, Baloo 2, Inter e Fraunces (SIL OFL), sons de motion (CC0 e MIT) e o sistema 2.5D, adaptado da skill epic-design (MIT). Detalhes em [LICENCAS.md](skills/reels-edicao/assets/motions/LICENCAS.md) e em [assets/fontes](skills/reels-edicao/assets/fontes).
-- **Instalado no seu computador:** Remotion ([licença própria](https://www.remotion.dev/license): grátis para pessoas e empresas pequenas, paga para as maiores), PyMuPDF (AGPL ou comercial), VectCutAPI (Apache-2.0), Robust Video Matting (GPL-3.0) e os demais pacotes.
+- **Instalado no seu computador:** personagens Microsoft Rocketbox (MIT) e captação de movimento da CMU (uso livre), só para cenas 3D com pessoas, Remotion ([licença própria](https://www.remotion.dev/license): grátis para pessoas e empresas pequenas, paga para as maiores), PyMuPDF (AGPL ou comercial), VectCutAPI (Apache-2.0), Robust Video Matting (GPL-3.0) e os demais pacotes.

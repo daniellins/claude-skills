@@ -178,7 +178,7 @@
     <div class="hero-meta">
       <div><span class="label">Para quem</span><span class="value">Iniciantes</span></div>
       <div><span class="label">Funciona em</span><span class="value">Mac, Windows e Linux</span></div>
-      <div><span class="label">Versão</span><span class="value">0.3.0 · Dezembro 2026</span></div>
+      <div><span class="label">Versão</span><span class="value">0.4.0 · Dezembro 2026</span></div>
       <div><span class="label">Criado por</span><span class="value">Daniel Lins da Silva</span></div>
     </div>
   </div>
@@ -347,6 +347,7 @@
       <tbody>
         <tr><td>CapCut</td><td>receber a edição como projeto aberto, para mexer no aplicativo</td></tr>
         <tr><td>Troca de fundo</td><td>trocar a parede atrás de você por um cenário</td></tr>
+        <tr><td>Pessoas em 3D</td><td>ter jogador, figurante e movimento real nas cenas 3D (baixa 230 MB)</td></tr>
         <tr><td>Medição de presença</td><td>saber se você olhou para a lente, gesticulou e variou o tom</td></tr>
         <tr><td>Pexels</td><td>usar fotos e vídeos de banco (cadastro grátis)</td></tr>
         <tr><td>ElevenLabs e fal.ai</td><td>gerar voz, trilha, imagem e vídeo (pagos)</td></tr>
@@ -489,17 +490,21 @@
   <div class="container">
     <div class="section-number">Passo 6 · a cada vídeo</div>
     <h2>Edição</h2>
-    <p class="section-lead">O Claude faz o trabalho e para em três momentos para você decidir.</p>
+    <p class="section-lead">O Claude faz o trabalho e para nos momentos em que a decisão é sua.</p>
 
     <p>Troque <span class="mono">AAAA-MM-DD-nome</span> pelo nome da pasta do seu vídeo, como <span class="mono">2026-12-28-lente-suja</span>:</p>
     <div class="code"><span class="onde">Dentro do Claude</span><pre>/reels:reels-edicao A gravação da peça AAAA-MM-DD-nome está pronta. Edita para mim.</pre></div>
 
     <div class="workflow">
       <div class="workflow-step"><div class="step-number">1</div><div class="step-content">
-        <h4>Aprove o plano</h4>
-        <p>O Claude transcreve a sua fala, corta erros e pausas e mostra o que vai aparecer em cada momento do vídeo. Aprove ou peça mudanças. Na primeira vez, ele baixa mais 1,5 GB para transcrever a sua voz.</p>
+        <h4>Escolha o estilo de animação</h4>
+        <p>O Claude transcreve a sua fala e corta erros e pausas. Na primeira vez, ele baixa mais 1,5 GB para isso. Se o vídeo tiver animações, ele sugere um dos <a href="#estilos">três estilos</a> e diz quanto demora. Na dúvida, aceite a sugestão.</p>
       </div></div>
       <div class="workflow-step"><div class="step-number">2</div><div class="step-content">
+        <h4>Aprove o plano</h4>
+        <p>Ele mostra o que vai aparecer em cada momento do vídeo. Aprove ou peça mudanças.</p>
+      </div></div>
+      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
         <h4>Assista à prévia, com som</h4>
         <p>O Claude mede o vídeo e olha imagens paradas, mas <strong>não assiste nem escuta</strong>. Ritmo, graça e som dependem de você. Diga o segundo e o problema:</p>
         <ul class="fala">
@@ -510,11 +515,27 @@
         </ul>
         <p>Peça quantos ajustes quiser. A sua gravação original nunca é alterada.</p>
       </div></div>
-      <div class="workflow-step"><div class="step-number">3</div><div class="step-content">
+      <div class="workflow-step"><div class="step-number">4</div><div class="step-content">
         <h4>Aprove o final e escolha a capa</h4>
         <p>Quando gostar, responda: <strong>"Aprovado, gera o final."</strong> Ele cria o vídeo e mostra opções de capa.</p>
       </div></div>
     </div>
+
+    <h3 id="estilos">Os três estilos de animação</h3>
+    <div class="rolar"><table>
+      <thead><tr><th>Estilo</th><th>Como fica</th><th>Escolha quando</th><th>Tempo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Padrão</strong></td><td>desenho gráfico com as suas cores: lista, número, comparação</td><td>o vídeo explica uma ideia, uma notícia ou um passo a passo</td><td>cerca de 1 min</td></tr>
+        <tr><td><strong>3D simples</strong></td><td>pessoas e objetos em ação, com movimento real</td><td>é preciso ver a coisa acontecendo, como um lance de futebol</td><td>cerca de 6 min</td></tr>
+        <tr><td><strong>3D premium</strong></td><td>a mesma cena, com roupa que se mexe, luz e pele mais vivas</td><td>é um vídeo de destaque, com imagens de perto</td><td>cerca de 28 min</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tempos medidos num Mac com chip M4, num vídeo de 42 segundos com 21 segundos de cenas 3D. Sem placa de vídeo, pode demorar muito mais. Nenhum dos três tem cobrança por uso.</p>
+    <ul class="fala">
+      <li>"Usa sempre o padrão e não pergunta mais."</li>
+      <li>"Volta a perguntar o estilo a cada vídeo."</li>
+      <li>"Faz este também em 3D premium."</li>
+    </ul>
 
     <div class="deve"><b>O que você recebe, na pasta <span class="mono">saida</span> deste vídeo</b><p>O vídeo final em <span class="mono">.mp4</span>, a capa em <span class="mono">capa.jpg</span> e um relatório com o texto de todas as legendas, para você conferir a escrita.</p></div>
     <label class="concluir"><input type="checkbox" data-passo="6"><span>Terminei o passo 6: assisti com som e aprovei</span></label>
@@ -739,7 +760,7 @@ Copy-Item -Recurse -Force "$HOME\.reels-skills\skills\*" .agents\skills\</pre></
 
 <footer class="footer">
   <div class="container">
-    <p><strong>Manual do plugin reels</strong> · versão 0.3.0<br>
+    <p><strong>Manual do plugin reels</strong> · versão 0.4.0<br>
     Skills e manual criados por <a href="https://github.com/daniellins">Daniel Lins da Silva</a><br><br>
     Botões das redes sociais conferidos em 28/12/2026 nas centrais de ajuda do
     <a href="https://help.instagram.com/225190788256708/?cms_platform=iphone-app&amp;locale=pt_BR">Instagram</a>, do

@@ -87,6 +87,7 @@ Crie onde preferir, de preferência fora de pastas sincronizadas com a nuvem. Us
 | Troca de fundo | trocar a parede atrás de você por um cenário |
 | Medição de presença | medir olhar, gesto e tom da gravação |
 | CapCut | receber a edição como projeto aberto no CapCut |
+| Pessoas em 3D | ter jogador, figurante e movimento real nas cenas 3D (baixa 230 MB) |
 | Pexels | buscar fotos e vídeos de banco (chave grátis) |
 | ElevenLabs e fal.ai | gerar voz, trilha, imagem e vídeo (pagos) |
 
@@ -115,7 +116,7 @@ Crie onde preferir, de preferência fora de pastas sincronizadas com a nuvem. Us
 | Voz | como você fala e o que nunca diria | mande um texto ou uma transcrição sua |
 | Formato | duração, quantos por semana, como o vídeo termina | prefira pouco e constante |
 | **Marca** | **quatro cores: fundo, texto, destaque e texto em cima do destaque** | veja abaixo |
-| Produção | onde grava, trilha, de onde podem vir imagens | |
+| Produção | onde grava, trilha, de onde podem vir imagens, estilo de animação | na dúvida sobre o estilo, deixe ele perguntar a cada vídeo |
 
 **Cores.** Não existe cor padrão: a escolha é sua, e a edição não começa sem ela.
 
@@ -210,9 +211,22 @@ Tem fotos ou vídeos seus que ajudam? Coloque em `broll/`, dentro da pasta da pe
 **Deve acontecer:**
 
 1. **Fala.** Ele transcreve, escolhe a melhor leitura de cada trecho e corta erros e pausas. Na primeira vez, baixa o modelo de voz (1,5 GB). Se alguma frase não ficou boa, pede para você regravar só aquela.
-2. **Plano.** Ele mostra o que aparece em cada momento e as imagens escolhidas, com a origem. **Você aprova ou muda.**
-3. **Prévia.** Ele monta, confere e corrige sozinho o que consegue medir. Depois, entrega a prévia. **Você assiste.**
-4. **Final e capa.** Com o seu sim, gera o vídeo final e mostra opções de capa.
+2. **Estilo de animação.** Se o vídeo tiver motions, ele sugere um dos três estilos e diz quanto demora. **Você escolhe** (veja abaixo).
+3. **Plano.** Ele mostra o que aparece em cada momento e as imagens escolhidas, com a origem. **Você aprova ou muda.**
+4. **Prévia.** Ele monta, confere e corrige sozinho o que consegue medir. Depois, entrega a prévia. **Você assiste.**
+5. **Final e capa.** Com o seu sim, gera o vídeo final e mostra opções de capa.
+
+**Os três estilos de animação:**
+
+| Estilo | Como fica | Escolha quando | Tempo* |
+|---|---|---|---|
+| Padrão | desenho gráfico com as suas cores: lista, número, comparação | o vídeo explica uma ideia, uma notícia ou um passo a passo | cerca de 1 min |
+| 3D simples | pessoas e objetos em ação, com movimento real | é preciso ver a coisa acontecendo, como um lance de futebol | cerca de 6 min |
+| 3D premium | a mesma cena, com roupa que se mexe, luz e pele mais vivas | é uma peça de destaque, com imagens de perto | cerca de 28 min |
+
+*Medido num Mac com chip M4, num vídeo de 42 segundos com 21 segundos de cenas 3D. Sem placa de vídeo, pode demorar muito mais. Nenhum dos três tem cobrança por uso.
+
+Quer sempre o mesmo? Diga: *"Usa sempre o padrão e não pergunta mais."* Mudou de ideia? *"Volta a perguntar o estilo a cada vídeo."* Para comparar: *"Faz este também em 3D premium."*
 
 **Assista à prévia com som, no celular se puder.** O Claude mede o vídeo e olha quadros parados, mas não assiste nem ouve: ritmo, graça e som dependem de você. Aponte pelo segundo:
 
