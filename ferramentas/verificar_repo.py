@@ -11,6 +11,7 @@ SK = RAIZ / "plugins" / "reels" / "skills"
 AUTOR = "Daniel Lins da Silva"      # a autoria só aparece nestes arquivos; dentro das skills, nenhuma menção
 CREDITO = {"README.md", "docs/reels/manual.md", "docs/reels/index.html", ".claude-plugin/marketplace.json", "plugins/reels/.claude-plugin/plugin.json",
            "ferramentas/verificar_repo.py"}
+REDE = "eudanielins"                # o perfil do autor só aparece no README da raiz
 TEXTO = {".md", ".py", ".json", ".html", ".txt", ".yml", ".ts", ".tsx", ".mjs"}
 
 
@@ -30,6 +31,8 @@ def main():
             continue
         s = f.read_text(encoding="utf-8")
         privado = s.replace(AUTOR, "") if rel.as_posix() in CREDITO else s
+        if rel.as_posix() in ("README.md", "ferramentas/verificar_repo.py"):
+            privado = privado.replace(REDE, "")
         for t in termos:
             if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", privado, re.I):
                 erros.append(f"{rel}: termo privado '{t}'")

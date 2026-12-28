@@ -11,7 +11,7 @@ Skills em português para o [Claude Code](https://claude.com/claude-code). Cada 
   <img src="docs/img/reel-ia-negocios.webp" alt="Quatro trechos de um Reel sobre IA para negócios: gancho com título, documento com a frase grifada, cartões conferidos um a um e chamada final com checklist, sempre com o autor falando e legenda na tela">
 </picture>
 
-<sub>Trechos de um Reel publicado pelo autor, feito com o processo que deu origem ao plugin <code>reels</code>. As cores são da marca do autor; nos seus vídeos, elas vêm do seu perfil.</sub>
+<sub>Trechos de um Reel publicado em <a href="https://www.instagram.com/eudanielins/">@eudanielins</a>, feito com o processo que deu origem ao plugin <code>reels</code>. As cores são da marca do autor; nos seus vídeos, elas vêm do seu perfil.</sub>
 
 ## Plugins
 
@@ -61,7 +61,7 @@ Dúvidas, problemas e ideias são bem-vindos nas [issues](https://github.com/dan
 
 ## Autor
 
-Criado e mantido por **[Daniel Lins da Silva](https://github.com/daniellins)**.
+Criado e mantido por **[Daniel Lins da Silva](https://github.com/daniellins)**. No Instagram: [@eudanielins](https://www.instagram.com/eudanielins/).
 
 ## Licença
 
