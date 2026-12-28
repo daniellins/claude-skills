@@ -83,17 +83,10 @@ def main():
         ops.append(("video", dict(video_url=str(arq), start=0, end=(s["q1"] - s["q0"]) / FPS, target_start=s["q0"] / FPS, volume=0, track_name="motions", relative_index=2)))
     chaves = {norm(x) for y in plano.get("palavras_destaque", []) for x in y.split()}
     cor, dest = pc.cor("texto"), pc.cor("destaque")
-    pags, est = montar.paginas(pal, ps)
-    corte = next((p["q0"] / FPS for p in ps if p["bloco"] == "(fecho)"), fim)
-    for i, pg in enumerate(pags):
-        p = est(pg[0]["ini"])
-        t0 = max(0, pg[0]["ini"] - 0.05)
-        t1 = min(pags[i + 1][0]["ini"] - 0.05 if i + 1 < len(pags) else corte, pg[-1]["fim"] + 0.7, corte)
-        if p.get("sem_legenda") or t1 - t0 < 0.05:
-            continue
+    for t0, t1, p, pg in montar.falas(plano, ps, pal, fim):
         txt, marcas, n = " ".join(w["p"] for w in pg), [], 0
         for w in pg:
-            if norm(w["p"]) in chaves:
+            if any(norm(x) in chaves for x in [w["p"], *w.get("fala", [])]):
                 marcas.append((n, n + len(w["p"])))
             n += len(w["p"]) + 1
         ops.append(("text", dict(text=txt, start=t0, end=t1, font_size=11.0, font_color=cor, border_color="#000000", border_width=40.0, track_name="legenda",

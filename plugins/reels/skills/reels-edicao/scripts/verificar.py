@@ -15,6 +15,16 @@ import som
 from comum import FPS, Peca, argumentos, ff, info, ler_json, narrado, norm
 
 
+NUMEROS = dict(zip("zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove vinte "
+                   "trinta quarenta cinquenta sessenta setenta oitenta noventa cem".split(), [*range(21), *range(30, 101, 10)]))
+
+
+def igual(p):
+    """a mesma palavra escrita de dois jeitos (quinze e 15, pra e para) não é divergência"""
+    n = norm(p)
+    return str(NUMEROS.get(n, "para" if n == "pra" else n))
+
+
 def main():
     a = argumentos(__doc__, [("--arquivo", {}), ("--sem-transcricao", dict(action="store_true")), ("--modelo", dict(default="medium"))])
     pc = Peca(a.peca)
@@ -99,9 +109,9 @@ def main():
         from transcrever import transcrever
         wav = pc.trab / "conferir.wav"
         ff("-i", v, "-ac", "1", "-ar", "16000", wav)
-        ouv = [norm(w["p"]) for w in transcrever(wav, a.modelo)]
+        ouv = [igual(w["p"]) for w in transcrever(wav, a.modelo)]
         rot = [w["p"] for w in pc.json("palavras.json")]
-        ops = SequenceMatcher(None, [norm(w) for w in rot], ouv, autojunk=False).get_opcodes()
+        ops = SequenceMatcher(None, [igual(w) for w in rot], ouv, autojunk=False).get_opcodes()
         sumiu = [(" ".join(rot[i1:i2]), " ".join(ouv[j1:j2])) for op, i1, i2, j1, j2 in ops if op in ("delete", "replace")]
         nota = 100 * sum(i2 - i1 for op, i1, i2, *_ in ops if op == "equal") / max(len(rot), 1)
         ok(nota >= 88, "fala audível", f"{nota:.0f}% das palavras reconhecidas no vídeo pronto")

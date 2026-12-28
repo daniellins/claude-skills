@@ -104,6 +104,24 @@ def norm(s):
     return re.sub(r"[^\w]", "", "".join(c for c in s if unicodedata.category(c) != "Mn"))
 
 
+def grafar(pal, trocas):
+    """aplica a grafia da legenda ({"sub-doze": "sub-12", "dois a um": "2 a 1"}) às palavras faladas, sem mudar os tempos"""
+    regras = sorted((([norm(x) for x in k.split()], v) for k, v in (trocas or {}).items() if k.strip()), key=lambda r: -len(r[0]))
+    out, i = [], 0
+    while i < len(pal):
+        for chave, novo in regras:
+            n = len(chave)
+            if [norm(w["p"]) for w in pal[i:i + n]] == chave:
+                fim = re.search(r"[.,?!:;]*$", pal[i + n - 1]["p"])[0]
+                out.append(dict(pal[i], p=novo + fim, fim=pal[i + n - 1]["fim"], fala=[w["p"] for w in pal[i:i + n]]))
+                i += n
+                break
+        else:
+            out.append(pal[i])
+            i += 1
+    return out
+
+
 def fonte_marca(peca, pasta=None):
     """(arquivo, família) da fonte dos textos; copia para `pasta` se pedido"""
     from PIL import ImageFont

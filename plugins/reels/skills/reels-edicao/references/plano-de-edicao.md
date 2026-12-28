@@ -6,6 +6,7 @@
   "trilha": "calma",
   "fecho": "cartao",
   "palavras_destaque": ["gordura", "pano"],
+  "grafia": {"quinze": "15"},
   "planos": [
     {"bloco": "gancho", "estado": "A", "zoom": 1.0},
     {"bloco": "gancho", "em": "Calma", "estado": "A", "zoom": 1.12},
@@ -47,3 +48,6 @@ Texto da tela rotula o que a fala explica. Até 7 palavras por item.
 
 ## Destaques
 `palavras_destaque` ganham a cor da marca na legenda. Uma a cada 1 ou 2 frases: se tudo é destaque, nada é.
+
+## Números e siglas na legenda
+A fala do roteiro vai por extenso, porque é para ler em voz alta. Na tela, algarismo se lê mais rápido. `grafia` troca só o que aparece na legenda, sem mexer no tempo nem nas âncoras: `{"sub-doze": "sub-12", "quinze": "15", "dois a um": "2 a 1", "i á": "IA"}`. Passe pelas falas e preencha idade, placar, valor, porcentagem, data e sigla. Deixe por extenso o "um" que é artigo e o número que faz parte de uma expressão ("mil vezes melhor").

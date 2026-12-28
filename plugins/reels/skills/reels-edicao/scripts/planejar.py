@@ -66,7 +66,7 @@ def main():
                 planos.append(p)
     plano = dict(titulo=dict(linhas=r.get("gancho_tela", []), selo=r.get("selo", ""), segundos=3.0),
                  trilha=pc.cfg("producao.trilha", "calma"), fecho=r.get("fecho") or pc.cfg("formato.fecho", "cartao"),
-                 palavras_destaque=r.get("palavras_destaque", []), planos=planos)
+                 palavras_destaque=r.get("palavras_destaque", []), grafia={}, planos=planos)
     gravar_json(destino, plano)
     print(f"plano.json criado com {len(planos)} planos")
     for f in falta:

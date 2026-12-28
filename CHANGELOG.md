@@ -2,6 +2,16 @@
 
 As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## 0.2.4, 28/12/2026
+
+Ajustes do primeiro teste completo com gravação real.
+
+- **Novo:** campo `grafia` no plano de edição, para a legenda mostrar "sub-12", "15" e "2 a 1" enquanto a fala continua por extenso.
+- **Corrigido:** a legenda some junto com a troca de cena, sem sobrar alguns quadros em cima da cena seguinte.
+- **Corrigido:** a capa usa a mesma fonte do vídeo.
+- **Mudou:** o relatório não aponta mais como divergência "quinze" e "15", nem "pra" e "para".
+- **Mudou:** o onboarding orienta como conduzir o perfil de uma pessoa menor de idade, com o responsável presente.
+
 ## Documentação, 28/12/2026
 
 - Repositório público, com página do manual, README por plugin, guia de contribuição e modelos de issue.

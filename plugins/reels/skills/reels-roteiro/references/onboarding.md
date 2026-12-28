@@ -35,6 +35,7 @@ O perfil (`reels-perfil.json`) fica na pasta de trabalho da pessoa, não na skil
 
 ## Cuidados
 
+- **Perfil de menor de idade:** conduza com o responsável presente e registre em `regras.aprovacao` que ele aprova roteiro, vídeo final e contatos. Escola, endereço, rotina com lugar e hora, e rosto de colegas vão para `conteudo.proibidos`.
 - Perfil de empresa: confirme quem aprova, a marca oficial e o que não pode ser citado.
 - Quem fala por um empregador: pergunte o que é público e o que não pode aparecer. Registre em `conteudo.proibidos`.
 - Chave de API, senha ou documento pessoal nunca vai para o perfil. Chaves são digitadas pela pessoa no terminal dela (`chaves.py`, na reels-edicao).

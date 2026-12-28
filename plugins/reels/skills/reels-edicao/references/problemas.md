@@ -6,6 +6,7 @@
 | Leitura errada foi escolhida | nota parecida entre takes | troque pela opção de `outras` em `selecao.json` |
 | Pausa longa ou fala atropelada | limite de pausa | `cortar.py --pausa 0.7` (mais ar) ou `0.35` (mais seco) |
 | Palavra errada na legenda | grafia do roteiro | corrija em `roteiro.json` e rode `cortar.py` e `montar.py` |
+| Número por extenso ou sigla estranha na legenda | a fala é escrita para o ouvido | preencha `grafia` no plano e rode `montar.py` |
 | Falou diferente do roteiro | improviso | atualize o bloco no roteiro, ou regrave a frase |
 | Pulo visível no rosto | emenda dentro do plano A | outra imagem nesse ponto, ou mude o `zoom` |
 | Rosto cortado ou torto | rosto detectado errado | corrija `centro` em `trabalho/cortes.json` (x, y e altura, de 0 a 1) |

@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from comum import FONTES, VIDEOS, H, W, Peca, argumentos, narrado
+from comum import FONTES, VIDEOS, H, W, Peca, argumentos, fonte_marca, narrado
 
 TOPO = 920                                    # altura da imagem do assunto na capa dividida
 
@@ -73,10 +73,9 @@ def main():
     r = rosto(im)
     capa = im
     partes = [[(t.strip("[]"), t.startswith("[")) for t in re.split(r"(\[[^\]]+\])", l) if t] for l in frase]
-    tam = 100
+    letra, tam = str(fonte_marca(pc)[0]), 100              # a mesma fonte do vídeo
     while True:
-        f = ImageFont.truetype(str(FONTES / "Montserrat.ttf"), tam)
-        f.set_variation_by_axes([800])
+        f = ImageFont.truetype(letra, tam)
         larg = [sum(f.getlength(t) for t, _ in ps) for ps in partes]
         if max(larg) <= 860 or tam <= 44:
             break
@@ -117,8 +116,7 @@ def main():
             x += w
     selo = pc.roteiro.get("selo")
     if selo:
-        g = ImageFont.truetype(str(FONTES / "Montserrat.ttf"), 38)
-        g.set_variation_by_axes([700])
+        g = ImageFont.truetype(letra, 38)
         w = d.textlength(selo, font=g)
         d.rounded_rectangle(((W - w) / 2 - 28, y0 - 82, (W + w) / 2 + 28, y0 - 18), 32, fill=dest)
         d.text((W / 2, y0 - 50), selo, font=g, fill=sobre, anchor="mm")

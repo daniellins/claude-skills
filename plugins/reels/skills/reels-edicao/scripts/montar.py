@@ -16,7 +16,7 @@ import cenas
 import imagens
 import motion
 import som
-from comum import COR, FPS, TAGS, VIDEOS, H, W, Peca, argumentos, ff, fonte_marca, gravar_json, info, ler_json, narrado, norm
+from comum import COR, FPS, TAGS, VIDEOS, H, W, Peca, argumentos, ff, fonte_marca, grafar, gravar_json, info, ler_json, narrado, norm
 
 PTS = f"settb=1/{FPS},setpts=N"                # mesmo relógio para todos: cada fonte chega com uma base de tempo diferente
 MIN = 0.6                                     # plano mais curto que isso parece erro
@@ -222,6 +222,26 @@ def paginas(pal, ps):
     return out + ([cur] if cur else []), est
 
 
+def falas(plano, ps, pal, fim):
+    """cada legenda com começo, fim e o plano dela; troca de enquadramento ou de cena corta a legenda junto"""
+    pags, est = paginas(grafar(pal, plano.get("grafia")), ps)
+    corte = next((p["q0"] / FPS for p in ps if p["bloco"] == "(fecho)"), None)
+    for i, pg in enumerate(pags):
+        p, dita = est(pg[0]["ini"]), pg[-1]["fim"]
+        a = max(0, pg[0]["ini"] - 0.05)
+        b = min(pags[i + 1][0]["ini"] - 0.05 if i + 1 < len(pags) else fim, dita + 0.7)
+        if p["q0"] / FPS - a < 0.12:
+            a = max(a, p["q0"] / FPS)                      # não aparece antes da cena a que pertence
+        troca = next((x["q0"] / FPS for x in ps if x["q0"] / FPS > pg[-1]["ini"] and x["q0"] > p["q0"]
+                      and (x["estado"] != "A" or p["estado"] != "A")), None)
+        if troca and troca >= dita - 0.12:
+            b = min(b, troca - 0.01)                       # nem sobra em cima da cena seguinte (o ASS arredonda para 0,01 s)
+        if corte and pg[0]["ini"] < corte - 0.1:
+            b = min(b, corte)                              # a última legenda não sobra em cima do cartão
+        if not p.get("sem_legenda") and b - a >= 0.05:
+            yield a, b, p, pg
+
+
 def legenda(pc, plano, ps, pal, fim, cortes):
     arq_f, fam = fonte_marca(pc, pc.trab / "fontes")
     fundo, texto = ass_cor(pc.cor("fundo")), ass_cor(pc.cor("texto"))
@@ -242,19 +262,12 @@ def legenda(pc, plano, ps, pal, fim, cortes):
          est_("Credito", 26, "&H30FFFFFF", "&H80000000", 2, 1, 3), est_("Nome", px(46), texto, fundo, 14, 3, 1), est_("Cargo", px(32), sobre, dest, 10, 3, 1),
          "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     ev = lambda cam, a, b, est, txt: L.append(f"Dialogue: {cam},{ts(a)},{ts(b)},{est},,0,0,0,,{txt}")
-    pags, est = paginas(pal, ps)
-    texto_leg, corte = [], next((p["q0"] / FPS for p in ps if p["bloco"] == "(fecho)"), None)
-    for i, pg in enumerate(pags):
-        a = max(0, pg[0]["ini"] - 0.05)
-        b = min(pags[i + 1][0]["ini"] - 0.05 if i + 1 < len(pags) else fim, pg[-1]["fim"] + 0.7)
-        p = est(pg[0]["ini"])
-        if p.get("sem_legenda"):
-            continue
-        if corte and pg[0]["ini"] < corte - 0.1:
-            b = min(b, corte)                              # a última legenda não sobra em cima do cartão
+    texto_leg = []
+    eh_chave = lambda w: any(norm(x) in chaves for x in [w["p"], *w.get("fala", [])])
+    for a, b, p, pg in falas(plano, ps, pal, fim):
         y = 960 if p["estado"] == "B" else 1450           # na tela dividida, fica sobre a divisa e livra o rosto
         tam = cabe(" ".join(w["p"] for w in pg), 74, 900)
-        t = " ".join(f"{{\\c{dest}&}}{limpa(w['p'])}{{\\c{texto}&}}" if norm(w["p"]) in chaves else limpa(w["p"]) for w in pg)
+        t = " ".join(f"{{\\c{dest}&}}{limpa(w['p'])}{{\\c{texto}&}}" if eh_chave(w) else limpa(w["p"]) for w in pg)
         ev(2, a, b, "Fala", f"{{\\pos(540,{y})\\fs{px(tam)}}}{t}")
         texto_leg.append(f"{a:6.2f}  " + " ".join(w["p"] for w in pg))
     (pc.trab / "legenda.txt").write_text("\n".join(texto_leg) + "\n", encoding="utf-8")

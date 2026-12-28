@@ -53,8 +53,8 @@ O restante é instalado pela `reels-preparar` em `~/.reels-kit/`, com autorizaç
 
 O plugin está em **beta**.
 
-- **Testado:** edição completa no Mac, com gravação simulada e voz sintética; instalação do zero e desenho de motions no Linux; testes automáticos nos três sistemas.
-- **Ainda não testado de ponta a ponta:** gravação real, edição completa no Windows e no Linux, ElevenLabs, fal.ai, Pexels, geração de imagem pelo Codex e abertura do projeto no aplicativo do CapCut.
+- **Testado:** edição completa no Mac, com gravação real de celular e com narração sintética; instalação do zero e desenho de motions no Linux; testes automáticos nos três sistemas.
+- **Ainda não testado de ponta a ponta:** edição completa no Windows e no Linux, ElevenLabs, fal.ai, Pexels, geração de imagem pelo Codex e abertura do projeto no aplicativo do CapCut.
 - **Formato:** uma pessoa falando para a câmera, ou narração sem rosto, até cerca de 90 segundos. Corte de podcast e cobertura de evento ainda não têm processo próprio.
 - **Revisão humana:** o Claude mede o vídeo e olha quadros parados, mas não assiste nem ouve. A aprovação final é sua, com som.
 - **Resultado:** nenhum modelo de gancho garante alcance. As regras são hipóteses a comparar com os números do seu perfil. Os sinais das plataformas foram pesquisados em dezembro de 2026 e mudam.

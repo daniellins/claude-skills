@@ -126,6 +126,18 @@ class Roteiro(Base):
                 self.assertEqual(self.confere(m)[0], 1)
 
 
+class Legenda(unittest.TestCase):
+    def test_grafia_troca_o_texto_e_mantem_o_tempo(self):
+        sys.path.insert(0, str(SK.parent / "reels-edicao" / "scripts"))
+        self.addCleanup(sys.path.pop, 0)
+        from comum import grafar
+        pal = [dict(p=x, ini=i, fim=i + 0.5) for i, x in enumerate("Final sub-doze. Dois a um, e um abraço".split())]
+        r = grafar(pal, {"sub-doze": "sub-12", "dois a um": "2 a 1"})
+        self.assertEqual([w["p"] for w in r], ["Final", "sub-12.", "2 a 1,", "e", "um", "abraço"])
+        self.assertEqual((r[2]["ini"], r[2]["fim"]), (2, 4.5))
+        self.assertEqual(grafar(pal, None), pal)
+
+
 class Repositorio(unittest.TestCase):
     def test_verificador(self):
         r = subprocess.run([sys.executable, RAIZ / "ferramentas" / "verificar_repo.py"], capture_output=True, text=True, encoding="utf-8")
