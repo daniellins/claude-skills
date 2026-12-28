@@ -81,16 +81,48 @@ export const peleViva = (o: THREE.MeshPhysicalMaterialParameters) => {
 };
 
 /** De onde vem a luz do ambiente: cores (lineares) do alto, do horizonte e do que o chão devolve */
-export type Ceu = {alto: THREE.Color; horizonte: THREE.Color; chao: THREE.Color; forca: number};
+export type Ceu = {alto: THREE.Color; horizonte: THREE.Color; chao: THREE.Color; forca: number; paineis?: Painel[]};
+/** painel de luz do ambiente, visto da origem: centro, lados em metros, cor linear e ângulo sólido */
+export type Painel = {centro: THREE.Vector3; lado: THREE.Vector3; alto: THREE.Vector3; cor: THREE.Color; angulo: number};
+const claro = (c: THREE.Color) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
 const RAZ = (i: number, b: number) => { let f = 1, r = 0; for (let n = i; n > 0; n = Math.floor(n / b)) { f /= b; r += f * (n % b); } return r; };
 /** direção e cor da i-ésima fatia da luz do ambiente: a média de todas é a luz do céu e do chão, com sombra de verdade */
-export const fatiaDoCeu = (l: THREE.DirectionalLight, c: Ceu, i: number, n: number) => {
+export const fatiaDoCeu = (l: THREE.DirectionalLight, c: Ceu, i: number, total: number) => {
+  // painel forte e pequeno quase nunca seria sorteado: ele recebe fatias próprias, conforme a luz que manda
+  const ps = c.paineis ?? [], forcas = ps.map((p) => claro(p.cor) * p.angulo), soma = forcas.reduce((a, b) => a + b, 0), ceu = 4 * Math.PI * (0.35 * claro(c.alto) + 0.3 * claro(c.horizonte) + 0.35 * claro(c.chao));
+  const cotas = forcas.map((f) => Math.max(1, Math.round(total * Math.min(0.6, soma / (soma + ceu)) * (f / soma)))), n = total - cotas.reduce((a, b) => a + b, 0);
+  for (let k = 0, resto = i; k < ps.length; k++) {
+    if (resto >= cotas[k]) { resto -= cotas[k]; continue; }
+    const p = ps[k], d = p.centro.clone().addScaledVector(p.lado, RAZ(resto + 1, 2) - 0.5).addScaledVector(p.alto, RAZ(resto + 1, 3) - 0.5).normalize();
+    l.color.copy(p.cor); l.intensity = (p.angulo * c.forca * total) / cotas[k]; l.position.copy(l.target.position).addScaledVector(d, 30); l.updateMatrixWorld(); return d;
+  }
+  i -= total - n;
   const y = 1 - (2 * (i + 0.5)) / n, a = RAZ(i + 1, 2) * Math.PI * 2, r = Math.sqrt(1 - y * y), d = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
-  l.color.copy(c.horizonte); if (y > 0) l.color.lerp(c.alto, Math.min(1, y * 1.6)); else l.color.lerp(c.chao, Math.min(1, -y * 5)); l.intensity = 4 * Math.PI * c.forca;
+  l.color.copy(c.horizonte); if (y > 0) l.color.lerp(c.alto, Math.min(1, y * 1.6)); else l.color.lerp(c.chao, Math.min(1, -y * 5)); l.intensity = (4 * Math.PI * c.forca * total) / n;
   l.position.copy(l.target.position).addScaledVector(d, 30); l.updateMatrixWorld(); return d;
 };
+/** marca a luz da fatia no shader */
+export const RAIO_DA_FATIA = 2.5;
 /** o ambiente deixa de iluminar por igual (quem ilumina são as fatias) e fica só nos reflexos */
-export const ambienteSoNoReflexo = (sim: boolean) => { const k = 'lights_fragment_maps' as const, cru = 'iblIrradiance += getIBLIrradiance( geometryNormal );', c = THREE.ShaderChunk as unknown as Record<string, string>; c[k] = sim ? c[k].replace(cru, 'iblIrradiance += vec3( 0.0 );') : c[k].replace('iblIrradiance += vec3( 0.0 );', cru); };
+export const ambienteSoNoReflexo = (sim: boolean) => { const k = 'lights_fragment_maps' as const, cru = 'iblIrradiance += getIBLIrradiance( geometryNormal );', c = THREE.ShaderChunk as unknown as Record<string, string>; c[k] = sim ? c[k].replace(cru, 'iblIrradiance += vec3( 0.0 );') : c[k].replace('iblIrradiance += vec3( 0.0 );', cru);
+  // a fatia só espalha luz: o reflexo já vem do ambiente, e dela sairia um pontinho em cada superfície lisa
+  const q = 'lights_fragment_begin' as const, bate = 'RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );', acha = (t: string) => c[q].indexOf(t, c[q].indexOf('getDirectionalLightInfo('));
+  const novo = `{ vec3 semBrilho = reflectedLight.directSpecular;
+    #ifdef USE_CLEARCOAT
+    vec3 semVerniz = clearcoatSpecularDirect;
+    #endif
+    ${bate}
+    #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )
+    if ( directionalLightShadow.shadowRadius == ${RAIO_DA_FATIA.toFixed(1)} ) { reflectedLight.directSpecular = semBrilho;
+      #ifdef USE_CLEARCOAT
+      clearcoatSpecularDirect = semVerniz;
+      #endif
+    }
+    #endif
+    }`;
+  const de = sim ? bate : novo, para = sim ? novo : bate, onde = acha(de); if (onde < 0 && acha(para) < 0) throw new Error('o Three.js mudou o laço de luzes: reveja ambienteSoNoReflexo em premium.ts');
+  if (onde >= 0 && (sim ? acha(novo) < 0 : true)) c[q] = c[q].slice(0, onde) + para + c[q].slice(onde + de.length);
+};
 
 /** luzes que aparecem no ar: posição no mundo e cor linear já com a força. `densidade`: quanto o ar espalha por metro */
 export type Ar = {luzes: {pos: THREE.Vector3; cor: THREE.Color}[]; densidade: number};

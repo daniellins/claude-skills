@@ -128,7 +128,7 @@ const torcida = (g: THREE.Group, renderer: THREE.WebGLRenderer, elenco: Elenco, 
 export const campo = (renderer: THREE.WebGLRenderer, o: OpcoesCampo) => {
   const L = o.largura ?? 56, C = o.comprimento ?? 86, s = o.semente ?? 'campo', cena = new THREE.Scene(), g = new THREE.Group(); cena.add(g);
   const torres = [[-L / 2 - 13, -C / 2 - 2], [L / 2 + 13, -C / 2 - 2], [-L / 2 - 13, C / 2 + 2], [L / 2 + 13, C / 2 + 2]] as const, alt = 21;
-  cena.environment = ambiente(renderer, {alto: '#05080C', horizonte: '#1A2624', chao: '#16240F', paineis: torres.map(([x, z]) => ({pos: [x, alt, z] as [number, number, number], w: 13, h: 9, cor: '#F2F7FF', forca: 34}))}); cena.environmentIntensity = 0.42;
+  cena.environment = ambiente(renderer, {alto: '#05080C', horizonte: '#1A2624', chao: '#16240F', paineis: torres.map(([x, z]) => ({pos: [x, alt, z] as [number, number, number], w: 13, h: 9, cor: '#F2F7FF', forca: 34, soReflexo: true}))}); cena.environmentIntensity = 0.42;
   cena.fog = new THREE.FogExp2('#0A1211', 0.0062);
   const ceu = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 20), new THREE.ShaderMaterial({side: THREE.BackSide, fog: false, depthWrite: false, vertexShader: 'varying float y; void main(){ y = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: 'varying float y; void main(){ vec3 a = vec3(0.022, 0.040, 0.040), b = vec3(0.0025, 0.0045, 0.0075); gl_FragColor = vec4(mix(a, b, pow(clamp(y * 2.2, 0.0, 1.0), 0.6)), 1.0); }'})); g.add(ceu);

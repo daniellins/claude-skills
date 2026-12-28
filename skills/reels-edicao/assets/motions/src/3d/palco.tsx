@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import {TexturePass} from 'three/examples/jsm/postprocessing/TexturePass.js';
-import {ATRASO_PANO, Ar, Ceu, acertarAntes, ambienteSoNoReflexo, ehPremium, fatiaDoCeu, guardarAntes, passeDoAr, porAr} from './premium';
+import {ATRASO_PANO, Ar, Ceu, Painel, acertarAntes, RAIO_DA_FATIA, ambienteSoNoReflexo, ehPremium, fatiaDoCeu, guardarAntes, passeDoAr, porAr} from './premium';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
 export type Cor3D = {exposicao?: number; contraste?: number; saturacao?: number; temperatura?: number; vinheta?: number; grao?: number;
@@ -93,9 +93,9 @@ class Motor {
     const l = c.luzes?.find((x) => (x as THREE.DirectionalLight).isDirectionalLight && x.castShadow) as THREE.DirectionalLight | undefined, cores = c.cena.environment?.userData?.ceu as THREE.Color[] | undefined, forca = c.cena.environmentIntensity;
     c.cena.traverse((o) => { if (o.userData.antes) this.panos.push(o as THREE.SkinnedMesh); });
     if (!l || !cores) { ambienteSoNoReflexo(false); return; }
-    const f = this.fatia = new THREE.DirectionalLight('#FFFFFF', 1), a = l.shadow.camera; f.castShadow = true; f.shadow.mapSize.set(1024, 1024); f.shadow.bias = -0.0006; f.shadow.normalBias = 0.03; f.shadow.radius = 2;
+    const f = this.fatia = new THREE.DirectionalLight('#FFFFFF', 1), a = l.shadow.camera; f.castShadow = true; f.shadow.mapSize.set(1024, 1024); f.shadow.bias = -0.0006; f.shadow.normalBias = 0.03; f.shadow.radius = RAIO_DA_FATIA;
     Object.assign(f.shadow.camera, {left: a.left, right: a.right, top: a.top, bottom: a.bottom, near: 0.5, far: 60}); c.cena.add(f, f.target);
-    this.ceu = {alto: cores[0], horizonte: cores[1], chao: c.rebate ? c.rebate.clone().multiplyScalar(1 / Math.max(0.01, forca)) : cores[2], forca};
+    this.ceu = {alto: cores[0], horizonte: cores[1], chao: c.rebate ? c.rebate.clone().multiplyScalar(1 / Math.max(0.01, forca)) : cores[2], forca, paineis: c.cena.environment!.userData.paineis as Painel[] | undefined};
   }
   desenhar(c: Cena3D, t: number, fps: number, quadro: number, amostras: number, obturador: number, abertura: number, cor: Cor3D) {
     const {renderer: r, w, h} = this, cam = c.camera;
