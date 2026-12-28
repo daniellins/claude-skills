@@ -9,9 +9,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 SK = RAIZ / "skills"
 AUTOR = "Daniel Lins da Silva"      # a autoria só aparece nestes arquivos; dentro das skills, nenhuma menção
-CREDITO = {"README.md", "docs/manual.md", "docs/index.html", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json",
+LEIAME = ("README.md", "README.pt-BR.md", "README.es.md")
+CREDITO = {*LEIAME, "docs/manual.md", "docs/index.html", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json",
            "ferramentas/verificar_repo.py"}
-REDE = "eudanielins"                # o perfil do autor só aparece no README da raiz
+REDE = "eudanielins"                # o perfil do autor só aparece nos READMEs
 TEXTO = {".md", ".py", ".json", ".html", ".txt", ".yml", ".ts", ".tsx", ".mjs"}
 
 
@@ -31,7 +32,7 @@ def main():
             continue
         s = f.read_text(encoding="utf-8")
         privado = s.replace(AUTOR, "") if rel.as_posix() in CREDITO else s
-        if rel.as_posix() in ("README.md", "ferramentas/verificar_repo.py"):
+        if rel.as_posix() in (*LEIAME, "ferramentas/verificar_repo.py"):
             privado = privado.replace(REDE, "")
         for t in termos:
             if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", privado, re.I):
@@ -90,8 +91,13 @@ def main():
     titulos = {re.sub(r"[^\w\s-]", "", x.lower()).strip().replace(" ", "-") for x in re.findall(r"^#+ (.+)$", man, re.M)}
     for c in set(re.findall(r"\]\(#([^)]+)\)", man)) - titulos:
         erros.append(f"docs/manual.md: link para #{c}, que não existe")
-    if f"-{v}%20" not in (RAIZ / "README.md").read_text(encoding="utf-8"):
-        erros.append(f"README.md: a versão do selo não é a do plugin ({v})")
+    forma = lambda s: (re.findall(r"```.*?```", s, re.S), [len(x) for x in re.findall(r"^#+(?= )", s, re.M)], len(re.findall(r"^\|", s, re.M)), len(re.findall(r"^(?:-|\d\.) ", s, re.M)))
+    ler = {k: (RAIZ / k).read_text(encoding="utf-8") for k in LEIAME}
+    for k, s in ler.items():
+        if f"-{v}%20" not in s:
+            erros.append(f"{k}: a versão do selo não é a do plugin ({v})")
+        if forma(s) != forma(ler["README.md"]):
+            erros.append(f"{k}: comandos, seções, tabelas ou listas diferentes do README.md")
     for f in [f for f in fs if f.suffix == ".md" and "skills" not in f.relative_to(RAIZ).parts]:
         t = f.read_text(encoding="utf-8")
         for c in re.findall(r"\]\((?!https?:|#)([^)#]+)", t) + re.findall(r'(?:src|srcset)="(?!https?:)([^"]+)"', t):

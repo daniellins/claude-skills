@@ -2,6 +2,10 @@
 
 As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## Documentação, 28/12/2026 (idiomas)
+
+- README em inglês, português e espanhol. As skills e o manual continuam em português.
+
 ## 0.3.0, 28/12/2026
 
 - **Mudou de nome:** o repositório `claude-skills` agora é `reels-kit`, só deste plugin. Os comandos `/reels:...` continuam iguais.

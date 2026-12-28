@@ -30,6 +30,7 @@ Para mudanças grandes, abra uma issue antes, para combinar o caminho. Depois:
 - **Afirmação sobre plataforma tem fonte e data.**
 - **Cópias iguais.** `perfil.py` e o roteiro de exemplo existem nas duas skills e precisam ser idênticos.
 - **Manuais juntos.** Todo comando que estiver em `docs/index.html` precisa estar em `docs/manual.md`, e o contrário também.
+- **README em três idiomas.** `README.md` (inglês), `README.pt-BR.md` e `README.es.md` dizem a mesma coisa. Mudou um, mude os outros.
 - **Material de terceiros** só entra com licença compatível e registro em `LICENCAS.md`.
 
 O `verificar_repo.py` confere boa parte disso. Ele também procura termos pessoais listados em `ferramentas/termos-privados.txt`, um por linha. Esse arquivo é local e não vai para o repositório.
