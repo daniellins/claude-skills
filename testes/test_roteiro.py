@@ -223,9 +223,9 @@ class Som(unittest.TestCase):
 
     def test_sobra_antes_da_primeira_palavra(self):
         f = self.verificar.sobra_no_comeco
-        self.assertEqual(f(["que", "um", "panda", "de"], ["Um", "panda", "de"]), "que")
-        self.assertEqual(f(["Um", "panda", "de"], ["Um", "panda", "de"]), "")
-        self.assertEqual(f(["Hum", "panda", "de"], ["Um", "panda", "de"]), "")   # erro de reconhecimento não é sobra
+        self.assertEqual(f(["que", "o", "café", "coado"], ["O", "café", "coado"]), "que")
+        self.assertEqual(f(["O", "café", "coado"], ["O", "café", "coado"]), "")
+        self.assertEqual(f(["Ao", "café", "coado"], ["O", "café", "coado"]), "")   # erro de reconhecimento não é sobra
 
 
 class Repositorio(unittest.TestCase):
