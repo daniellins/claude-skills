@@ -10,14 +10,14 @@ import {Ambiente, fase, useT} from './desenho';
 type Caixa = [number, number, number, number];
 const CL = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-/** `grifosEm`: segundo em que cada trecho é falado. Caixas em pixels da imagem, uma por linha de texto. */
-export const DocumentoCena: React.FC<{src: string; largura: number; altura: number; trechos: {caixas: Caixa[]}[]; grifosEm?: number[]; escuro?: boolean; som?: boolean}> = ({src, largura: IW, altura: IH, trechos, grifosEm = [], escuro, som = true}) => {
+/** `grifosEm`: segundo em que cada trecho é falado. Caixas em pixels da imagem, uma por linha de texto. `traducoes`: uma por trecho, num cartão preso à página, com [destaque]. */
+export const DocumentoCena: React.FC<{src: string; largura: number; altura: number; trechos: {caixas: Caixa[]}[]; grifosEm?: number[]; traducoes?: string[]; escuro?: boolean; som?: boolean}> = ({src, largura: IW, altura: IH, trechos, grifosEm = [], traducoes = [], escuro, som = true}) => {
   const t = useT(), {width: W, height: H, durationInFrames, fps} = useVideoConfig(), fim = durationInFrames / fps, a = areaDe(H);
-  const passo = Math.max(1.2, (fim - 1.2) / Math.max(1, trechos.length)), meio = a.topo + a.alto * 0.46;
+  const passo = Math.max(1.2, (fim - 1.2) / Math.max(1, trechos.length)), traduz = traducoes.some(Boolean), meio = a.topo + a.alto * (!traduz ? 0.46 : H >= 1500 ? 0.36 : 0.27);
   const alvos = trechos.map((tr, i) => {
     const x0 = Math.min(...tr.caixas.map((c) => c[0])), x1 = Math.max(...tr.caixas.map((c) => c[2])), y0 = Math.min(...tr.caixas.map((c) => c[1])), y1 = Math.max(...tr.caixas.map((c) => c[3]));
     // aproxima só até a linha ficar legível no celular: mais que isso corta o texto em volta
-    const linha = Math.max(...tr.caixas.map((c) => c[3] - c[1])), z = Math.min(Math.max(41 / linha, W / IW), (W * 0.9) / Math.max(x1 - x0, 1), (a.alto * 0.62) / Math.max(y1 - y0, 1));
+    const linha = Math.max(...tr.caixas.map((c) => c[3] - c[1])), z = Math.min(Math.max(41 / linha, W / IW), (W * 0.9) / Math.max(x1 - x0, 1), (a.alto * (traduz ? 0.4 : 0.62)) / Math.max(y1 - y0, 1));
     // fica no meio da página e só anda para o lado o que faltar para o trecho caber
     const meia = W / z / 2 - 30 / z, x = Math.min(Math.max(IW / 2, x1 - meia), x0 + meia);
     return {em: grifosEm[i] ?? 0.9 + i * passo, x, y: (y0 + y1) / 2, z, y0, y1, caixas: tr.caixas};
@@ -54,6 +54,15 @@ export const DocumentoCena: React.FC<{src: string; largura: number; altura: numb
           </div>
         </AbsoluteFill>
       </AbsoluteFill>
+      {/* a página some antes da faixa da legenda e do crédito: nenhum dos dois cobre o texto */}
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, top: a.topo + a.alto - 90, background: `linear-gradient(${rgba(tema.escuro, 0)} 0, ${rgba(tema.escuro, 0.96)} 120px)`}} />
+      {alvos.map((q, i) => { if (!traducoes[i]) return null;
+        const p = fase(t, q.em + 0.15, 0.45, MOV.entrada), sai = alvos[i + 1] ? 1 - fase(t, alvos[i + 1].em - 0.35, 0.25) : 1, n = traducoes[i].replace(/[[\]]/g, '').length;
+        const y = Math.min(meio + ((q.y1 - q.y0) / 2) * q.z + 44, a.topo + a.alto * 0.62);
+        return p > 0 && <div key={`t${i}`} style={{position: 'absolute', left: 64, right: 64, top: y, opacity: p * sai, translate: `0px ${(1 - p) * 40}px`, background: tema.escuro, border: `3px solid ${rgba(tema.claro, 0.16)}`, borderLeft: `14px solid ${tema.destaque}`,
+          borderRadius: 22, padding: '20px 34px 26px', boxShadow: '0 24px 60px rgba(0,0,0,0.55)', fontFamily: tema.fonteTexto, color: tema.claro}}>
+          <div style={{fontSize: 30, fontWeight: 700, opacity: 0.7}}>Tradução</div>
+          <div style={{fontSize: n <= 48 ? 62 : n <= 90 ? 52 : 44, fontWeight: 800, lineHeight: 1.16, textWrap: 'balance'}}><Rico>{traducoes[i]}</Rico></div></div>; })}
       {som && <Som em={0} />}{som && alvos.map((q, i) => <Som key={i} em={q.em} volume={0.14} />)}
     </AbsoluteFill>
   );

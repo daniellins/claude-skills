@@ -25,6 +25,36 @@ def igual(p):
     return str(NUMEROS.get(n, "para" if n == "pra" else n))
 
 
+def atraso(jan, ref):
+    """onde `ref` está dentro de `jan`, em amostras. Compensa o volume: sem isso, uma fala alta perto de uma pausa ganha do lugar certo"""
+    c = np.correlate(jan, ref, "valid")
+    s = np.concatenate([[0], np.cumsum(jan.astype(np.float64) ** 2)])
+    return int(np.argmax(c / np.sqrt(np.maximum(s[len(ref):] - s[:-len(ref)], 1e-9))))
+
+
+def sobra_no_comeco(ouvidas, esperadas):
+    """palavras ouvidas antes da primeira do roteiro: sobra de corte. "" se começa certo"""
+    o, e = [igual(x) for x in ouvidas[:6]], [igual(x) for x in esperadas[:3]]
+    for n in range(1, len(o)):
+        if e and o[0] != e[0] and o[n:n + len(e)] == e[:len(o) - n]:
+            return " ".join(ouvidas[:n])
+    return ""
+
+
+def comeco(video, esperadas, pasta, modelo="medium"):
+    """sobra confirmada antes da primeira palavra. O reconhecimento inventa um "que" ou "e" quando a fala começa colada: sobra de verdade
+    continua lá quando o trecho começa 40 ms depois"""
+    from transcrever import transcrever
+    achadas = []
+    for ini in (0, 0.04):
+        wav = pasta / "comeco.wav"
+        ff("-ss", ini, "-i", video, "-t", "4", "-vn", "-ac", "1", "-ar", "16000", wav)
+        achadas.append(sobra_no_comeco([w["p"] for w in transcrever(wav, modelo)], esperadas))
+        if not achadas[-1]:
+            return ""
+    return achadas[0]
+
+
 def mesmo_quadro(q, r, p, reg):
     """Plano curto com rosto quase parado engana a medida de movimento. Tira a dúvida pela imagem: o quadro certo é o que mais se parece?"""
     import cv2
@@ -60,8 +90,8 @@ def main():
     for t in np.arange(1, min(len(x), len(y)) / 16000 - 2, 3):
         s = int(t * 16000)
         ref, jan = y[s:s + 8000], x[s - 3200:s + 11200]
-        if ref.std() > 1e-3 and len(jan) == 14400:
-            atrasos.append((int(np.argmax(np.correlate(jan, ref, "valid"))) - 3200) / 16)
+        if ref.std() > max(1e-3, y.std() * 0.15) and len(jan) == 14400:
+            atrasos.append((atraso(jan, ref) - 3200) / 16)
     if atrasos:
         ok(max(atrasos) - min(atrasos) < 12 and abs(np.median(atrasos)) < 60, "sincronia", f"desvio de {min(atrasos):.0f} a {max(atrasos):.0f} ms em {len(atrasos)} pontos")
 
@@ -126,6 +156,8 @@ def main():
         sumiu = [(" ".join(rot[i1:i2]), " ".join(ouv[j1:j2])) for op, i1, i2, j1, j2 in ops if op in ("delete", "replace")]
         nota = 100 * sum(i2 - i1 for op, i1, i2, *_ in ops if op == "equal") / max(len(rot), 1)
         ok(nota >= 88, "fala audível", f"{nota:.0f}% das palavras reconhecidas no vídeo pronto")
+        sobra = comeco(v, [w["p"] for w in pc.json("palavras.json")], pc.trab, a.modelo)
+        ok(not sobra, "começo da fala", "na primeira palavra do roteiro" if not sobra else f"ouvi \"{sobra}\" antes da primeira palavra: parece sobra de corte. Ajuste o início em selecao.json", False)
         for r, o in sumiu[:15]:
             L.append(("ler", "legenda x ouvido", f"\"{r}\" foi ouvido como \"{o}\""))
     div = pc.json("cortes.json").get("divergencias", [])

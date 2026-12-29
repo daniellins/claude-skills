@@ -37,19 +37,34 @@ class Audio:
         t = self.e[max(0, i): max(0, i) + n]
         return len(t) == n and (t < self.lim).all()
 
-    def inicio(self, t, folga=0.4):
-        i = int(t / PASSO)
-        for j in range(i, max(12, i - int(folga / PASSO)), -1):
-            if self.quieto(j - 12, 12):
-                return max(j * PASSO - 0.08, t - folga)
-        return max(0, t - 0.12)
+    def vale(self, a, b, lado):
+        """ponto baixo do som entre duas palavras coladas; `lado` -1 é o começo desse vale e 1 é o fim, junto da palavra que fica"""
+        i, j = max(0, int(a / PASSO)), min(len(self.e), int(b / PASSO) + 1)
+        if j - i < 3:
+            return max(0, (a + b) / 2)
+        m = np.convolve(np.pad(self.e[i:j], 1, mode="edge"), np.ones(3) / 3, "valid")
+        k = n = int(np.argmin(m))
+        while 0 <= k + lado < len(m) and m[k + lado] < m[n] + 4:
+            k += lado
+        return (i + k + 0.5) * PASSO
 
-    def fim(self, t, folga=0.4):
-        i = int(t / PASSO)
-        for j in range(i, i + int(folga / PASSO)):
+    def inicio(self, t, antes=None, folga=0.4):
+        """`antes`: fim da palavra anterior, que ficou de fora. Sem ela, "que um" vira um pedaço de "que" no começo"""
+        colada, i = antes is not None and t - antes < folga, int(t / PASSO)
+        limite = min(antes, t) - 0.05 if colada else t - folga
+        for j in range(i, max(12, int(limite / PASSO)), -1):
+            if self.quieto(j - 12, 12):
+                return max(j * PASSO - 0.08, limite, 0)
+        return self.vale(limite, t + 0.05, 1) if colada and t - antes < 0.3 else max(0, t - 0.12)
+
+    def fim(self, t, depois=None, folga=0.4):
+        """`depois`: começo da palavra seguinte, que ficou de fora"""
+        colada, i = depois is not None and depois - t < folga, int(t / PASSO)
+        limite = max(depois, t) + 0.05 if colada else t + folga
+        for j in range(i, int(limite / PASSO)):
             if self.quieto(j, 15):
-                return min(j * PASSO + 0.10, t + folga, self.dur)
-        return min(t + 0.2, self.dur)
+                return min(j * PASSO + 0.10, limite, self.dur)
+        return self.vale(t - 0.05, limite, -1) if colada and depois - t < 0.3 else min(t + 0.2, self.dur)
 
     def pausas(self, a, b, minimo):
         """silêncios de pelo menos `minimo` s dentro de [a, b]"""
@@ -137,7 +152,10 @@ def main():
     trechos = []
     for s in sel:
         A = aud[s["tomada"]]
-        ini, fim = A.inicio(s["ini"]), A.fim(s["fim"])
+        ws = ler_json(pc.trab / "tomadas" / f"{s['tomada']}.json")
+        antes = max((w["fim"] for w in ws if w["ini"] < s["ini"] - 0.03), default=None)
+        depois = min((w["ini"] for w in ws if w["fim"] > s["fim"] + 0.03), default=None)
+        ini, fim = A.inicio(s["ini"], antes), A.fim(s["fim"], depois)
         pontos = [ini]
         for p0, p1 in A.pausas(s["ini"], s["fim"], a.pausa):
             pontos += [p0 + 0.12, p1 - 0.10]

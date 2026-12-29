@@ -88,6 +88,7 @@ Também vale HTML (`"html": "cenas/nome.html"`), a partir de `assets/cenas.html`
 | `mundo.Mundo` | `chaves: [segundo, x, y, zoom][]`: o ponto do cenário que fica no centro da tela. Duas chaves iguais fazem a câmera esperar |
 | `mundo.Plano` | `p`: 1 anda junto com a câmera, menos de 1 fica ao fundo. O que está em `x * p` aparece centralizado quando a câmera chega a `x` |
 | `Celular` | 580 x 1160, origem no canto de cima. `lado` `costas` ou `frente`; em `frente`, os filhos são a tela, em 540 x 1120. `sujeira` de 0 a 1 |
+| `Veto` | X grande riscado por cima do que se deve evitar, na palavra (`x`, `y`, `em`, `r`) |
 | `Volume` | dentro de `<defs>`, com `id` e `cor`; pinte com `fill="url(#id)"` |
 | `Traco` | `d`, `em`, `dur`, `cor`, `largura`, `ponta` |
 | `Particulas` | `x`, `y`, `w`, `em`, `ate`, `n`, `vx`, `vy`, `cor`, `r`, `gota` |

@@ -99,6 +99,13 @@ export const Selo: React.FC<{x: number; y: number; em: number; r?: number; tipo?
   );
 };
 
+/** Recusa: um X grande riscado por cima do que se deve evitar, sem esconder o que é. `r` é a metade do tamanho */
+export const Veto: React.FC<{x: number; y: number; em: number; r?: number; cor?: string}> = ({x, y, em, r = 220, cor = '#E5383B'}) => {
+  const t = useT(), a = fase(t, em, 0.16), b = fase(t, em + 0.14, 0.16);
+  const risco = (d: string, p: number) => p > 0 && <g fill="none" strokeLinecap="round"><path d={d} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - p} stroke={tema.escuro} strokeOpacity={0.55} strokeWidth={r * 0.27} /><path d={d} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - p} stroke={cor} strokeWidth={r * 0.18} /></g>;
+  return <g transform={`translate(${x} ${y}) scale(${1 + 0.1 * (1 - fase(t, em + 0.28, 0.25))})`}>{risco(`M${-r} ${-r}L${r} ${r}`, a)}{risco(`M${r} ${-r}L${-r} ${r}`, b)}</g>;
+};
+
 /** Lupa que percorre `chaves`: [segundo, x, y]. Entra e sai por `em` e `ate` */
 export const Lupa: React.FC<{chaves: [number, number, number][]; em: number; ate?: number; r?: number}> = ({chaves, em, ate, r = 92}) => {
   const t = useT(), v = fase(t, em, 0.35, MOV.entrada) * (ate ? 1 - fase(t, ate, 0.25, MOV.saida) : 1), k = chaves.length > 1 ? chaves : [chaves[0], [chaves[0][0] + 1, chaves[0][1], chaves[0][2]] as [number, number, number]];

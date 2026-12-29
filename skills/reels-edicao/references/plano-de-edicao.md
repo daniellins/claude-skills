@@ -70,7 +70,7 @@ São pontos de partida, não promessa de resultado: confira com os números do p
 Vale para os três estilos de animação. A tabela que liga a fala à forma está em `references/qualidade.md`.
 
 1. **Existe a coisa real?** O lugar, o objeto, a tela, a reportagem, a página da pesquisa. Se cabe na fala, ela entra, sozinha ou combinada com motion.
-2. **A fala cita uma fonte?** Mostre o documento com o trecho grifado na palavra: `{"tipo": "documento", "arquivo": "broll/prova-doc.png", "grifosEm": ["gordura", "a luz se espalha"]}`, uma âncora por trecho.
+2. **A fala cita uma fonte?** Mostre o documento com o trecho grifado na palavra: `{"tipo": "documento", "arquivo": "broll/prova-doc.png", "grifosEm": ["gordura", "a luz se espalha"]}`, uma âncora por trecho. Página em outro idioma: some `"traducoes": ["[gordura] na lente", "a luz se espalha"]`.
 3. **É ação, causa ou ideia abstrata?** Cena própria (TSX), com a ação acontecendo.
 4. **O texto é o conteúdo?** Lista, número, citação: cena pronta ou desenhada.
 5. Banco de imagem genérico (pessoa sorrindo no computador) quase nunca ajuda.

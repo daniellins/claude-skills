@@ -2,6 +2,16 @@
 
 As versões são do plugin `reels`. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## 0.5.2, 28/12/2026
+
+- **Novo:** a cena precisa terminar com a conclusão da fala. Se a fala diz para evitar algo, o quadro final mostra isso recusado: riscado (peça nova, `Veto`) ou fora de cena (`qualidade.md`).
+- **Novo:** personagem é desenhado e aprovado sozinho, antes de entrar na cena.
+- **Novo:** documento em outro idioma com a tradução presa à página, uma por trecho grifado (`traducoes`).
+- **Novo:** a conferência avisa quando sobra um pedaço de palavra antes da primeira do roteiro, e confirma com um segundo corte antes de avisar.
+- **Mudou:** a página do documento some antes da faixa da legenda e do crédito, para nenhum dos dois cobrir o texto.
+- **Corrigido:** o corte entre duas palavras coladas levava o fim da palavra anterior. Agora ele cai no ponto mais baixo do som entre as duas.
+- **Corrigido:** falso alarme de sincronia em pausa perto de fala alta.
+
 ## 0.5.1, 28/12/2026
 
 - **Mudou:** o tempo de rosto, de tela dividida e de imagem cheia sai do roteiro, do objetivo do vídeo e do momento do perfil, e não da animação. A tabela do plano mostra os segundos de cada formato, sem meta.

@@ -177,6 +177,57 @@ class Composicao(unittest.TestCase):
         self.assertEqual(self.ler([(0, 14, dict(estado="A"))])[1], [])
 
 
+try:
+    import numpy as np
+    import scipy  # noqa: F401
+except ImportError:
+    np = None
+
+
+@unittest.skipUnless(np, "precisa do Python da skill de edição (numpy e scipy)")
+class Som(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(RAIZ / "skills" / "reels-edicao" / "scripts"))
+        import cortar
+        import verificar
+        cls.cortar, cls.verificar = cortar, verificar
+
+    def audio(self, niveis):
+        """nível por trecho: [(segundos, dB)]"""
+        a = self.cortar.Audio.__new__(self.cortar.Audio)
+        a.e = np.concatenate([np.full(round(s * 100), float(db)) for s, db in niveis])
+        a.lim, a.dur = -50, len(a.e) / 100
+        return a
+
+    def test_palavra_colada_nao_entra_no_corte(self):
+        a = self.audio([(1, -70), (0.6, -15), (0.04, -35), (1, -15), (1, -70)])   # "que" até 1,60 e "um" a partir de 1,64
+        self.assertAlmostEqual(a.inicio(1.66, 1.58), 1.62, delta=0.025)
+        self.assertAlmostEqual(a.fim(1.58, 1.66), 1.62, delta=0.025)
+
+    def test_palavra_curta_anterior_nao_entra_mesmo_com_silencio_antes_dela(self):
+        a = self.audio([(1, -70), (0.15, -15), (0.04, -35), (1, -15)])
+        self.assertGreater(a.inicio(1.2, 1.15), 1.1)
+
+    def test_com_silencio_guarda_a_folga(self):
+        a = self.audio([(1, -70), (1, -15), (1, -70)])
+        self.assertAlmostEqual(a.inicio(1.02), 0.92, delta=0.03)
+        self.assertAlmostEqual(a.fim(1.98), 2.10, delta=0.03)
+
+    def test_sincronia_nao_se_engana_com_fala_alta_ao_lado(self):
+        r = np.random.default_rng(1)
+        y = r.normal(0, 1, 40000).astype(np.float32)
+        y[:20000] *= 0.05
+        s = 11500
+        self.assertEqual(self.verificar.atraso(y[s - 3200:s + 11200], y[s:s + 8000]), 3200)
+
+    def test_sobra_antes_da_primeira_palavra(self):
+        f = self.verificar.sobra_no_comeco
+        self.assertEqual(f(["que", "um", "panda", "de"], ["Um", "panda", "de"]), "que")
+        self.assertEqual(f(["Um", "panda", "de"], ["Um", "panda", "de"]), "")
+        self.assertEqual(f(["Hum", "panda", "de"], ["Um", "panda", "de"]), "")   # erro de reconhecimento não é sobra
+
+
 class Repositorio(unittest.TestCase):
     def test_verificador(self):
         r = subprocess.run([sys.executable, RAIZ / "ferramentas" / "verificar_repo.py"], capture_output=True, text=True, encoding="utf-8")

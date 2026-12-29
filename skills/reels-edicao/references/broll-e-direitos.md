@@ -17,7 +17,7 @@ Comece pelo campo `visual.busca` de cada bloco. Dê o `--bloco` para o plano ach
 - **Olhe cada arquivo** antes de usar. O nome engana. Procure marca d'água, logotipo, rosto de criança e dado pessoal.
 - Prefira 1080 de largura ou mais. Vídeo curto é esticado até 2 vezes e depois congela: escolha trecho mais longo que o plano.
 - `pagina` e `pdf` guardam a página e a posição do trecho. No vídeo, ela entra inteira, a câmera vai ao trecho e o marca-texto passa na palavra falada (`grifosEm` no plano). É a melhor prova para notícia, pesquisa, lei e contrato: **se a fala cita, mostre.**
-- Mais de um trecho da mesma página: repita `--trecho`, na ordem da fala, e dê uma âncora para cada um. Escolha o pedaço que prova o que é dito, com as palavras próximas da fala. Página em outro idioma: grife o original e deixe a legenda com a fala.
+- Mais de um trecho da mesma página: repita `--trecho`, na ordem da fala, e dê uma âncora para cada um. Escolha o pedaço que prova o que é dito, com as palavras próximas da fala. Página em outro idioma: grife o original e ponha a tradução curta de cada trecho em `traducoes`, na mesma ordem dos grifos, com `[destaque]`. Traduza o que está escrito, sem melhorar.
 - A pessoa mandou o print pronto? `registrar print.png --caixa x0,y0,x1,y1`, em pixels da imagem, uma `--caixa` por linha de texto.
 - Faltou imagem? Peça à pessoa um vídeo de 5 segundos do celular. Quase sempre é melhor que banco.
 

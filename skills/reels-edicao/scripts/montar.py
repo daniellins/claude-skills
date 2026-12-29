@@ -160,7 +160,8 @@ def documento(arq, f):
     g = f.get("grifosEm") or []
     larg, alt, escuro = imagens.medidas(arq, [c for t in trechos for c in t["caixas"]])
     return dict(tipo="cena", cena="documento", dados=dict(src=str(arq), largura=larg, altura=alt, escuro=escuro,
-                                                         trechos=[dict(caixas=t["caixas"]) for t in trechos], grifosEm=g if isinstance(g, list) else [g]))
+                                                         trechos=[dict(caixas=t["caixas"]) for t in trechos], grifosEm=g if isinstance(g, list) else [g],
+                                                         traducoes=[t] if isinstance(t := f.get("traducoes") or [], str) else t))
 
 
 def fontes_visuais(pc, ps):

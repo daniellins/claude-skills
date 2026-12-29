@@ -30,6 +30,22 @@ Uma linha por momento forte da fala. Leva um minuto e decide quase tudo.
 
 Se a coluna do meio só tem "aparece o texto", falta ideia: qual objeto faz isso na vida real?
 
+**Última linha da folha: o quadro final.** Em que imagem a cena termina, e que recado ela dá sozinha?
+
+## A cena conclui o que a fala conclui
+Objetos que a fala não cita são bem-vindos: ilustram, dão contexto, mostram a alternativa. O que não pode é a cena contar outra história, ou parar no meio dela.
+
+| A fala conclui... | A cena termina com... |
+|---|---|
+| evite, não compre, não use | o que se evita **recusado à vista de todos**: riscado com um X grande (`Veto`), empurrado para fora ou tirado da prateleira |
+| troque isto por aquilo | o primeiro fora de cena e **só o segundo**, inteiro, com o destaque |
+| faça assim | a ação feita, com o resultado visível |
+| cuidado com isto | a consequência, e não só o objeto |
+
+O erro comum: mostrar os dois lado a lado e deixar o recusado ali, murcho ou de olho fechado. Quem criou a cena entende; quem assiste vê duas opções. Mudança sutil não conclui nada. O título acompanha: "nenhum" parado em cima da alternativa que sobrou diz o contrário.
+
+**Teste:** tampe a legenda e olhe só o último quadro. Quem não ouviu a fala sabe o que é para fazer? A conclusão precisa de uns 0,8 s na tela antes do corte.
+
 ## O que separa a versão simples da versão pronta
 
 | Simples | Pronta |
@@ -44,9 +60,12 @@ Se a coluna do meio só tem "aparece o texto", falta ideia: qual objeto faz isso
 
 ## Acabamento: vale para toda forma
 - **Desenho:** silhueta reconhecível sem o texto. Volume (`Volume`), sombra de contato (`Sombra`), detalhe de fabricação: costura, parafuso, reflexo, dobra. Mão, pano, papel e folha têm curva, não retângulo.
+- **Personagem** (bicho, boneco, pessoa, robô): desenhe e aprove **sozinho, antes da cena**. Tire uma amostra do rosto grande e outra no tamanho do celular. Ele é simpático, ou estranho? Olhos com pupila grande, brilho e contraste com o que está em volta; expressão que combina com a fala; cabeça, braços e mãos em proporção nas poses extremas; textura leve, que não vira ruído quando diminui. Se causa estranheza sem o roteiro pedir, refaça: ele aparece no vídeo todo.
 - **Movimento:** antecipação, ação, acomodação. Objetos diferentes têm pesos e tempos diferentes. Nada para de vez: `vento` dá a respiração.
 - **Foto e vídeo:** boa resolução, enquadrados para o vertical, com aproximação ou deslize com destino. Cor coerente com o resto. Corte antes de a imagem cansar.
 - **Documento:** a página entra inteira, para a pessoa reconhecer o que é. A câmera chega ao trecho e o marca-texto passa **na palavra falada**.
+- **Documento em outro idioma:** o original grifado e a tradução curta **presa a ele**, no mesmo cartão e em letra grande (`traducoes` no plano). Tradução solta no fundo parece erro. Trecho que vira uma tira fina na tela: capture mais página em volta, ou mostre só a tradução com a fonte.
+- **Crédito e etiqueta:** pequenos, numa faixa livre. Nunca em cima do texto do documento, do cartão ou do título. Nada passa na frente do título, nem de passagem.
 - **Texto e lista:** hierarquia clara, um destaque, ritmo na fala, algo acontecendo junto. Lista também merece cenário.
 - **Duas opções lado a lado:** quando a segunda entra, a câmera volta ao plano aberto e fica. Câmera aproximada corta uma delas.
 - **Pessoa pública citada numa crítica:** a foto entra como citação, com crédito e data. Quem reage é o número ou a ideia: nada de rosto cinza, escurecido ou com seta vermelha.
@@ -54,7 +73,7 @@ Se a coluna do meio só tem "aparece o texto", falta ideia: qual objeto faz isso
 
 ## A segunda passada é sua, não da pessoa
 1. Tire a tira: `motion.py --amostra ... --tira 8 --dur 5`, com `--alto` no plano C. Olhe **com os olhos de quem vai publicar**.
-2. Responda: dá para entender sem som? Os quadros são diferentes entre si? Algo cobre o título? Há mão solta, objeto torto, buraco vazio, cena parada? Está à altura do melhor Reel que você já viu sobre isso?
+2. Responda: dá para entender sem som? Os quadros são diferentes entre si? Algo cobre o título, o documento ou o cartão? O último quadro diz a conclusão da fala? Há mão solta, objeto torto, buraco vazio, cena parada? Está à altura do melhor Reel que você já viu sobre isso?
 3. **Escreva os três pontos mais fracos e conserte.** Toda primeira versão tem três. Faça isso antes da Parada 1, sem esperar pedido.
 4. Só então mostre.
 
